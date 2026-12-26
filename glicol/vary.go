@@ -94,11 +94,11 @@ func Vary(code string) (string, []Mistake) {
 		case math.Abs(speed*float64(ev.Bars)-1) < 1e-6 && len(steps)%ev.Bars == 0:
 			bar = steps[:len(steps)/ev.Bars] // written by Vary before: its first bar is the chain's own
 		default:
-			bad = append(bad, Mistake{ev.Line, fmt.Sprintf("%s's seq already spans several bars (speed %g); every varies a seq of one bar", ev.Chain, speed)})
+			bad = append(bad, Mistake{ev.Line, fmt.Sprintf("every is for a seq of one bar, and %s's has several (speed %g)", ev.Chain, speed)})
 			continue
 		}
 		if len(ev.Steps) != len(bar) {
-			bad = append(bad, Mistake{ev.Line, fmt.Sprintf("the bar after every has %d steps and %s's has %d: they need the same, so the beat stays where it was", len(ev.Steps), ev.Chain, len(bar))})
+			bad = append(bad, Mistake{ev.Line, fmt.Sprintf("every: the bar has %d steps and %s's seq %d: write as many", len(ev.Steps), ev.Chain, len(bar))})
 			continue
 		}
 		var all []string
@@ -135,7 +135,7 @@ func (s *Set) varyHints() []Mistake {
 		for _, ev := range evs {
 			for _, c := range s.Chains {
 				if c.Name == ev.Chain && c.First == c.Last && was[c.First-1] != now[c.First-1] {
-					out = append(out, Mistake{ev.Line, fmt.Sprintf("%s does not play this bar yet: susynth vary -w writes it into the chain (a seq of %d bars, this one last)", ev.Chain, ev.Bars)})
+					out = append(out, Mistake{ev.Line, fmt.Sprintf("%s does not play this bar yet: susynth vary -w writes it into the chain", ev.Chain)})
 				}
 			}
 		}

@@ -55,7 +55,7 @@ func TestUnmatchedSetLines(t *testing.T) {
 	s := Parse("// a through ZamComp\n// set \"ZamComp\" \"Ratio\" 4\n// set \"ZamCmp\" \"Knee\" 2\n// set \"clap:ZamComp\" \"Knee\" 2\n// move 4 set \"Nobody\" \"Gain\" 1\na: sin 440\n")
 	var lines []int
 	for _, h := range s.hints() {
-		if strings.Contains(h.Text, "changes nothing") {
+		if strings.Contains(h.Text, "no plug-in called that") {
 			lines = append(lines, h.Line)
 		}
 	}

@@ -38,19 +38,19 @@ func TestWhatASetSaysOfItsGroove(t *testing.T) {
 	for line, why := range map[string]string{
 		"// swing 40":                   "swing is from 50",
 		"// swing 80":                   "swing is from 50",
-		"// swing 60 12":                "swing reads // swing 58",
+		"// swing 60 12":                "write // swing 58",
 		"// nope swing 60":              "swing: the code has no chain called nope",
 		"// humanise 80":                "up to 50 ms off",
 		"// humanise 8 level 90":        "up to 50% quieter",
 		"// hat vel 127 200":            "a level is from 1 to 127",
 		"// hat vel 0":                  "a level is from 1 to 127",
 		"// hat vel loud":               "", // only words
-		"// hat vel 12o":                "a chain's levels read",
+		"// hat vel 12o":                "write // lead vel 127",
 		"// hat len 0":                  "a length is from 1/64",
 		"// hat len 100":                "a length is from 1/64",
 		"// nope vel 100":               "vel: the code has no chain called nope",
 		"// ~lfo vel 100":               "is not heard by itself",
-		"// pad vel 100":                "pad has no one seq",
+		"// pad vel 100":                "one seq of its own, and pad has none",
 		"// hat swign 60":               "did you mean // hat swing 60?",
 		"// swnig 60":                   "did you mean // swing 60?",
 		"// Humanise 5":                 "did you mean // humanise 5?",
@@ -113,9 +113,9 @@ func TestSwingMovesTheOffBeats(t *testing.T) {
 	}
 	// what cannot be swung plays straight, and says why
 	for code, why := range map[string]string{
-		"// swing 60\nhat: speed 8.0 >> seq 60 61 >> hh 0.03\n":             "does not hold a whole number of pairs of 8ths",
-		"// swing 60\nhat: speed 3.0 >> seq 60 61 >> hh 0.03\n":             "does not hold a whole number",
-		"// swing 60\nhat: speed ~s >> seq 60 61 >> hh 0.03\n~s: sig 1.0\n": "a speed that is not a number",
+		"// swing 60\nhat: speed 8.0 >> seq 60 61 >> hh 0.03\n":             "no whole number of pairs of 8ths",
+		"// swing 60\nhat: speed 3.0 >> seq 60 61 >> hh 0.03\n":             "no whole number",
+		"// swing 60\nhat: speed ~s >> seq 60 61 >> hh 0.03\n~s: sig 1.0\n": "its speed has to be a number",
 	} {
 		s := Parse(code)
 		if len(s.Mistakes()) != 1 || !strings.Contains(s.Mistakes()[0].Text, why) || Grooved(code, 120) != code {

@@ -198,7 +198,7 @@ func (s *Set) playedChain(name string) (playedChain, error) {
 		}
 		p.source = append(p.source, strings.TrimSpace(n))
 	}
-	return p, fmt.Errorf("%s: a take is written for a chain whose first line has its notes and what they start (seq … >> sawsynth …, a drum or sp)", name)
+	return p, fmt.Errorf("%s: for a take, its first line should start seq … >> and a synth, a drum or sp", name)
 }
 
 // KeptTake is a take kept in the set.

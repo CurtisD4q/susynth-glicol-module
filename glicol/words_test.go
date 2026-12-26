@@ -137,8 +137,8 @@ func TestVersion(t *testing.T) {
 		t.Error("fixed beside a version is not read")
 	}
 	for code, why := range map[string]string{
-		"// glicol: 0.14.0\no: sin 440":       "carries Glicol 0.13.4 and 0.13.5",
-		"// glicol: next\no: sin 440":         "carries Glicol",
+		"// glicol: 0.14.0\no: sin 440":       "not here: name 0.13.4 or 0.13.5",
+		"// glicol: next\no: sin 440":         "not here: name",
 		"// glicol: loud\no: sin 440":         "is not known",
 		"// glicol: 0.13.5 fixed\no: sin 440": "fixed is for Glicol 0.13.4",
 		"// glicol: 0.13.5\no: sin 440":       "",
@@ -159,7 +159,7 @@ func TestFixedFilters(t *testing.T) {
 		t.Error("fixed filters with no // glicol: fixed line")
 	}
 	m := Mistakes("// glicol: 0.14\no: sin 440")
-	if len(m) != 1 || m[0].Line != 1 || !strings.Contains(m[0].Text, "0.14: this program carries Glicol 0.13.4 and 0.13.5") {
+	if len(m) != 1 || m[0].Line != 1 || !strings.Contains(m[0].Text, "0.14 is not here: name 0.13.4 or 0.13.5") {
 		t.Errorf("%v", m)
 	}
 }

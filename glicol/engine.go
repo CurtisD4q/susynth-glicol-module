@@ -74,7 +74,6 @@ var looksLikeVersion = regexp.MustCompile(`^[0-9]+(\.[0-9]+)+([-+.][0-9a-z]+)*$`
 func (s *Set) engineMistakes() []Mistake {
 	var out []Mistake
 	words, lines := s.engineWords()
-	have := strings.Join(Versions, " and ")
 	fixedAt := 0
 	for i, w := range words {
 		switch {
@@ -82,13 +81,13 @@ func (s *Set) engineMistakes() []Mistake {
 			fixedAt = lines[i]
 		case slices.Contains(Versions, w):
 		case w == "next" || w == "main" || w == "dev" || looksLikeVersion.MatchString(w):
-			out = append(out, Mistake{lines[i], "// glicol: " + w + ": this program carries Glicol " + have + " (" + DefaultVersion + " plays a set that names none)"})
+			out = append(out, Mistake{lines[i], "Glicol " + w + " is not here: name " + strings.Join(Versions, " or ") + ", or take the line out for " + DefaultVersion})
 		default:
-			out = append(out, Mistake{lines[i], "// glicol: " + w + " is not known: // glicol: fixed has hpf and lpf filter as Glicol has fixed them and its synths in tune, and // glicol: 0.13.5 has that release play the set"})
+			out = append(out, Mistake{lines[i], "glicol: " + w + " is not known: write // glicol: fixed, or // glicol: 0.13.5"})
 		}
 	}
 	if v := s.Version; fixedAt > 0 && v != DefaultVersion {
-		out = append(out, Mistake{fixedAt, "// glicol: fixed is for Glicol " + DefaultVersion + ": " + v + " is played as it was released, before the filters were fixed"})
+		out = append(out, Mistake{fixedAt, "fixed is for Glicol " + DefaultVersion + ", so " + v + " plays without it: take one of the two out"})
 	}
 	return out
 }
