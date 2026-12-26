@@ -156,8 +156,8 @@ func TestOneReadingOfASet(t *testing.T) {
 	if len(s.Song.Sections) != 1 || len(s.Buses) != 1 || len(s.Sends) != 1 || len(s.Ducks) != 1 || len(s.Plugs) != 1 || len(s.Moves) != 1 || len(s.MidiMaps) != 1 || len(s.Samples) != 1 {
 		t.Errorf("%+v", s)
 	}
-	if len(s.Mistakes) != 0 {
-		t.Errorf("mistakes: %+v", s.Mistakes)
+	if len(s.Mistakes()) != 0 {
+		t.Errorf("mistakes: %+v", s.Mistakes())
 	}
 	if got := s.Said(KindBus); len(got) != 1 || got[0].Line != 4 || got[0].Text != "bus hall reverb" {
 		t.Errorf("bus comments: %+v", got)
@@ -198,8 +198,8 @@ func TestASetSaysHowLoudItIsExported(t *testing.T) {
 		"// master -30\n// master -12": {LUFS: -12, Peak: -1, Line: 2},
 	} {
 		s := Parse(line + twoChains)
-		if s.Master == nil || *s.Master != want || len(s.Mistakes) != 0 {
-			t.Errorf("%q: %+v, mistakes %+v", line, s.Master, s.Mistakes)
+		if s.Master == nil || *s.Master != want || len(s.Mistakes()) != 0 {
+			t.Errorf("%q: %+v, mistakes %+v", line, s.Master, s.Mistakes())
 		}
 		if m := MasterOf(line + twoChains); m == nil || *m != want {
 			t.Errorf("%q: MasterOf gives %+v", line, m)
@@ -215,13 +215,13 @@ func TestASetSaysHowLoudItIsExported(t *testing.T) {
 		"// mastr -14":              "did you mean // master -14?",
 	} {
 		s := Parse(line + twoChains)
-		if s.Master != nil || len(s.Mistakes) != 1 || !strings.Contains(s.Mistakes[0].Text, why) {
-			t.Errorf("%q: %+v, mistakes %+v, want %q", line, s.Master, s.Mistakes, why)
+		if s.Master != nil || len(s.Mistakes()) != 1 || !strings.Contains(s.Mistakes()[0].Text, why) {
+			t.Errorf("%q: %+v, mistakes %+v, want %q", line, s.Master, s.Mistakes(), why)
 		}
 	}
 	for _, line := range []string{"// master of puppets", "// master", "// the master is loud", "// masters of the art"} {
-		if s := Parse(line + twoChains); s.Master != nil || len(s.Mistakes) != 0 {
-			t.Errorf("%q: %+v %+v", line, s.Master, s.Mistakes)
+		if s := Parse(line + twoChains); s.Master != nil || len(s.Mistakes()) != 0 {
+			t.Errorf("%q: %+v %+v", line, s.Master, s.Mistakes())
 		}
 	}
 	if MasterOf("a: sin 440") != nil {

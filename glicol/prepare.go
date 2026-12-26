@@ -38,7 +38,7 @@ type Prepared struct {
 // and say is told what the set plays without (warn: it is worth a
 // warning).
 func Prepare(a Asked, try func(code string) error, say func(text string, warn bool)) Prepared {
-	scored := ScoreFor(a.Code, a.Section, a.BPM, a.At, a.Before, a.NextBar)
+	scored := scoreFor(a.Code, a.Section, a.BPM, a.At, a.Before, a.NextBar)
 	if scored.Code != a.Code {
 		if err := try(scored.Code); err != nil {
 			say("the chords and patterns could not be given to Glicol, so the set plays as it is written: "+firstLine(err.Error()), true)
@@ -58,7 +58,11 @@ func Prepare(a Asked, try func(code string) error, say func(text string, warn bo
 			say("the section's key could not be given to Glicol, so it plays as written"+why, true)
 		}
 	}
-	scored.Key = key
+	if scored.Key != key { // scoreFor's is not to be changed
+		in := *scored
+		in.Key = key
+		scored = &in
+	}
 	played := Grooved(keyed, GlicolBPM(a.Set, a.BPM))
 	if played != keyed {
 		if err := try(played); err != nil {

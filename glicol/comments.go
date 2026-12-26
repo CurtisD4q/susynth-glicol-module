@@ -5,6 +5,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
 
 	"github.com/CurtisD4q/susynth/kit/score"
 	"github.com/CurtisD4q/susynth/kit/songmodel"
@@ -83,7 +84,79 @@ var commentKinds = func() []songmodel.KindOf {
 // rest. mark is what the lines' comments start with; names are the chains
 // and buses a line for several chains may name.
 func readComments(lines []string, mark string, names map[string]bool) (said, words []Comment) {
-	return songmodel.Sort(score.Comments(lines, mark), commentKinds, names, IsFX)
+	for _, l := range score.Comments(lines, mark) {
+		got := lineSaid(l.Text)
+		if got.group { // what it says is for the names there are
+			s, w := songmodel.Sort([]score.Line{l}, commentKinds, names, IsFX)
+			said, words = append(said, s...), append(words, w...)
+			continue
+		}
+		for _, c := range got.said {
+			c.Line = l.No
+			said = append(said, c)
+		}
+		if len(got.said) == 0 {
+			words = append(words, Comment{Line: l.No, Text: l.Text})
+		}
+	}
+	return said, words
+}
+
+// lineRead is what one comment says, whatever set it is in: its fields are
+// shared, so change nothing in them.
+type lineRead struct {
+	said  []Comment
+	group bool // it may be a line for each of several names
+	bus   string
+	rule  score.Rule // what it says to the score
+	ruled bool
+}
+
+// linesRead are the comments read last, by their text: from one text of a
+// set to the next, or from one question to the next, most are the same.
+var linesRead struct {
+	sync.Mutex
+	at map[string]*lineRead
+}
+
+const linesKept = 1 << 13
+
+func lineSaid(text string) *lineRead {
+	linesRead.Lock()
+	defer linesRead.Unlock()
+	if got, had := linesRead.at[text]; had {
+		return got
+	}
+	text = strings.Clone(text) // and not the whole set it is a part of
+	got := &lineRead{}
+	got.said, _ = songmodel.Sort([]score.Line{{Text: text}}, commentKinds, nil, IsFX)
+	if len(got.said) == 0 {
+		names, _ := songmodel.GroupNames(text)
+		got.group = len(names) > 1
+	}
+	if m := songmodel.BusFields(text); m != nil {
+		got.bus = m[1]
+	}
+	got.rule, got.ruled = score.ReadLine(score.Line{Text: text})
+	if linesRead.at == nil || len(linesRead.at) >= linesKept {
+		linesRead.at = map[string]*lineRead{}
+	}
+	linesRead.at[text] = got
+	return got
+}
+
+// scoreRules are the lines for the score among the comments of lines, as
+// score.Read has them.
+func scoreRules(lines []score.Line) []score.Rule {
+	var out []score.Rule
+	for _, l := range lines {
+		if got := lineSaid(l.Text); got.ruled {
+			r := got.rule
+			r.Line = l.No
+			out = append(out, r)
+		}
+	}
+	return out
 }
 
 // groupNames are the names a comment gives before what it says of each,
@@ -141,8 +214,10 @@ func (s *Set) names() map[string]bool {
 		names[c.Name] = true
 	}
 	for _, line := range s.Lines {
-		if m := fieldsOf(line, songmodel.BusFields); m != nil {
-			names[m[1]] = true
+		if text, ok := commentOf(line); ok {
+			if bus := lineSaid(text).bus; bus != "" {
+				names[bus] = true
+			}
 		}
 	}
 	return names

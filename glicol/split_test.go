@@ -113,3 +113,21 @@ func TestWhatPlaysStaysInItsEngine(t *testing.T) {
 		}
 	}
 }
+
+// A swung step names a chain and goes on: the chain that is named plays in
+// the engine of the one that names it.
+func TestSplitKeepsAChainNamedInASwungStep(t *testing.T) {
+	code := "lead: seq ~n_60 ~n____ >> squsynth 0.005 0.15\n~n: choose 72 75\npad: saw 110 >> plate 0.2\npads: saw 220 >> plate 0.2\nwash: saw 330 >> plate 0.2"
+	was := SplitBudget
+	SplitBudget = 1
+	defer func() { SplitBudget = was }()
+	parts, _ := Split(code, 4, nil)
+	if len(parts) < 2 {
+		t.Fatalf("not split: %q", parts)
+	}
+	for _, p := range parts {
+		if strings.Contains(p, "lead:") != strings.Contains(p, "~n:") {
+			t.Errorf("lead and ~n are apart:\n%s", p)
+		}
+	}
+}

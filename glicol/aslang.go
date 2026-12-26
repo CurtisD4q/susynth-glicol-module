@@ -103,7 +103,7 @@ func (asLang) WritePart(code, part string, notes score.Part) ([]lang.Edit, error
 func (asLang) SongSet(code string) *songmodel.Set { return &Parse(code).Set }
 
 // Mistakes, Hints and Aimless are the Glicol set's own (lang.Checker).
-func (asLang) Mistakes(code string) []lang.Mistake { return asMistakes(Parse(code).Mistakes) }
+func (asLang) Mistakes(code string) []lang.Mistake { return asMistakes(Parse(code).Mistakes()) }
 func (asLang) Hints(code string) []lang.Mistake    { return asMistakes(Parse(code).hints()) }
 func (asLang) Aimless(code string) []lang.Mistake  { return asMistakes(Parse(code).midiAimless()) }
 

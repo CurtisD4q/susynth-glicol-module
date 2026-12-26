@@ -99,7 +99,7 @@ type Mistake struct {
 // Mistakes are the comments of code that name what is not there: a bus
 // sent to that the set does not make, a chain that is not heard, an
 // effect that is not one, an option without its number.
-func Mistakes(code string) []Mistake { return slices.Clone(Parse(code).Mistakes) }
+func Mistakes(code string) []Mistake { return slices.Clone(Parse(code).Mistakes()) }
 
 func (s *Set) mistakes() []Mistake {
 	out := s.engineMistakes()

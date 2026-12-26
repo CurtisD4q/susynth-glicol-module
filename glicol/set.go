@@ -4,6 +4,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	"github.com/CurtisD4q/susynth/kit/lang"
 	"github.com/CurtisD4q/susynth/kit/score"
@@ -33,16 +34,29 @@ type Set struct {
 	Samples []SampleUse
 	Input   bool // it plays the audio input (~input)
 
-	Mistakes []Mistake // the comments that cannot be done, or nearly say something
+	shapes struct { // the score's lines, sorted, once (shaping)
+		once  sync.Once
+		lines *shapes
+	}
+	keep sync.Mutex // for what is kept
+	kept kept
 
-	here       map[string][]score.Rule  // the score lines that hold in each section (holding)
-	abouts     map[string][]*score.Rule // and those about each chain (about)
-	shaped     []string                 // the chains they shape (ShapedChains)
-	unshapedAt int                      // the line of a score that is left out, being too much (unshaped); 0: it is not
-
-	taken struct { // its seqs taken apart, once (seqs)
+	keys struct { // the notes a key moves, once (cannotKey)
+		once  sync.Once
+		notes []keyNote
+	}
+	wrong struct { // its mistakes, once (Mistakes)
 		once sync.Once
-		seqs []seqNode
+		all  []Mistake
+	}
+	taken struct { // its seqs taken apart, once (seqs)
+		once  sync.Once
+		seqs  []seqNode
+		steps atomic.Int64 // how many they have
+	}
+	placed struct { // and where their steps are played (played)
+		sync.Mutex
+		at map[placedAt]placedSeq
 	}
 }
 
@@ -53,12 +67,45 @@ var parsed struct {
 	sets []*Set
 }
 
-const parsedKept = 8
+// How many are kept, and how many steps of theirs: a set as Glicol is given
+// it can have very many.
+const (
+	parsedKept  = 8
+	parsedSteps = 1 << 15
+)
 
 // Parse reads code. The same code asked for again is not read again.
 func Parse(code string) *Set {
 	parsed.Lock()
 	defer parsed.Unlock()
+	if s := parsedAt(code); s != nil {
+		return s
+	}
+	s := read(code)
+	if len(parsed.sets) < parsedKept {
+		parsed.sets = append(parsed.sets, nil)
+	}
+	copy(parsed.sets[1:], parsed.sets)
+	parsed.sets[0] = s
+	steps := int64(0)
+	for i, s := range parsed.sets {
+		if steps += s.taken.steps.Load(); steps > parsedSteps && i > 2 {
+			clear(parsed.sets[i:])
+			parsed.sets = parsed.sets[:i]
+			break
+		}
+	}
+	return s
+}
+
+// parsedBefore is the set of code if it is still at hand, or nil.
+func parsedBefore(code string) *Set {
+	parsed.Lock()
+	defer parsed.Unlock()
+	return parsedAt(code)
+}
+
+func parsedAt(code string) *Set {
 	for i, s := range parsed.sets {
 		if s.Code == code {
 			if i > 0 {
@@ -68,26 +115,17 @@ func Parse(code string) *Set {
 			return s
 		}
 	}
-	s := read(code)
-	if len(parsed.sets) < parsedKept {
-		parsed.sets = append(parsed.sets, nil)
-	}
-	copy(parsed.sets[1:], parsed.sets)
-	parsed.sets[0] = s
-	return s
+	return nil
 }
 
 func read(code string) *Set {
 	s := &Set{Code: code}
-	s.Lines = strings.Split(code, "\n")
-	for i, l := range s.Lines {
-		s.Lines[i] = strings.TrimSuffix(l, "\r")
-	}
+	s.Lines = linesOf(code)
 	s.readChains()
 	said, words := readComments(s.Lines, CommentMark, s.names())
 	s.Model = songmodel.Read(said, words, inGlicol, IsFX)
 	s.In, s.Missing = inGlicol, chainMissing
-	s.CanKey = func(key int) string { _, why := s.keyed(key); return why }
+	s.CanKey = s.cannotKey
 	s.Settable = func(name string) bool { return s.has(name) || s.has("~"+name) }
 	s.Own = func(name string) string {
 		c, ok := s.Chain(name)
@@ -100,20 +138,24 @@ func read(code string) *Set {
 	for _, c := range s.Chains {
 		s.Parts = append(s.Parts, lang.Part{Name: c.Name, First: c.First, Last: c.Last, Heard: slices.Contains(s.Heard, c.Name)})
 	}
-	s.Score = score.Score{Rules: score.Read(score.Comments(s.Lines, CommentMark)), Num: s.Num, Den: s.Den, Bars: map[string]int{}}
+	s.Score = score.Score{Rules: scoreRules(score.Comments(s.Lines, CommentMark)), Num: s.Num, Den: s.Den, Bars: map[string]int{}}
 	for _, sec := range s.Song.Sections {
 		s.Score.Bars[sec.Name] = sec.Bars
-	}
-	if !s.holdRules() {
-		s.unshaped()
 	}
 	s.readEngine()
 	s.readSamples()
 	for _, u := range s.Samples {
 		s.SampleNames = append(s.SampleNames, u.Name)
 	}
-	s.Mistakes = s.mistakes()
 	return s
+}
+
+// Mistakes are the comments that cannot be done, or nearly say something.
+// They are found when they are first asked for: a set is made ready and
+// played without them.
+func (s *Set) Mistakes() []Mistake {
+	s.wrong.once.Do(func() { s.wrong.all = s.mistakes() })
+	return s.wrong.all
 }
 
 // Said are the comments of one kind, in the order of their lines.

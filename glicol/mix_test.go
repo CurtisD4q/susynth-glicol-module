@@ -1,6 +1,9 @@
 package glicol
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestMixOut(t *testing.T) {
 	code := "// bpm 100\n// lead plays Surge XT\nlead: seq 60 >> sawsynth 0.01 0.2 >> mul ~amp // ~amp is the level\n~amp: sig 0.3\nin: ~input >> mul ~amp\n// move 1 level lead 0.5\n  >> lpf 800.0 1.0"
@@ -39,5 +42,22 @@ func TestMixOutMixing(t *testing.T) {
 	want := "// bus hall reverb room 1\n// " + OldPrefix + "pad sends 0.3 to space\n// " + OldPrefix + "pad ducks under " + OldPrefix + "kick 0.5\n// " + OldPrefix + "pad through compressor sidechain " + OldPrefix + "kick\n" + OldPrefix + "kick: seq 60 >> bd 0.1\n" + OldPrefix + "pad: saw 110"
 	if got != want {
 		t.Errorf("got:\n%s\nwant:\n%s", got, want)
+	}
+}
+
+// A step of a seq can go on after a chain's letter, as a swung one does:
+// the letter is the chain, and is given the letter it plays as.
+func TestMixOutKeepsWhatFollowsALetter(t *testing.T) {
+	old := "melody: speed 2.0 >> seq ~m_60 _~m____ ~m~m >> squsynth 0.01 0.1\n~m: choose 76 79\n~m_a: sin 1.0\nbass: saw 40 >> mul ~m_a"
+	got := MixOut(old, "hat: seq ~a >> hh 0.02\n~a: choose 60")
+	want := OldPrefix + "melody: speed 2.0 >> seq ~b_60 _~b____ ~b~b >> squsynth 0.01 0.1\n~b: choose 76 79\n~" + OldPrefix + "m_a: sin 1.0\n" + OldPrefix + "bass: saw 40 >> mul ~" + OldPrefix + "m_a"
+	if got != want {
+		t.Errorf("got:\n%s\nwant:\n%s", got, want)
+	}
+	// and as it is given with its swing
+	set := "// swing 56\nlead: speed 2.0 >> seq ~n _ ~n ~n >> squsynth 0.005 0.15\n~n: choose 72 75"
+	code := MixOut(Grooved(set, 120), "beat: seq 60 >> bd 0.2")
+	if s := Parse(code); len(s.Chains) != 2 || strings.Contains(code, "~n") {
+		t.Errorf("a swung set still names ~n:\n%s", code)
 	}
 }
