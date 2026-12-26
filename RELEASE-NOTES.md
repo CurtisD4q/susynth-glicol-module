@@ -34,7 +34,14 @@ with JavaScript is read.
   refused, with "there is no chain called ~t..".
 - While two sets are mixed, a `mix ~m..` of the new set takes none of the old set's chains, and a
   key of the new set's section moves none of the notes the old set picks from a `~a`.
-- Limits for sections.
+- A set with swing or humanise whose `seq` picks notes from a chain (`~n: choose 72 75`) can be
+  mixed out, and so can one that writes `~n_60`. Both were refused, with "there is no chain
+  called ~n".
+- A song is made ready many times sooner, and the keys wait less at Alt+Enter: for one of 48
+  sections and 28 chains up to 30 seconds before, and about 1 now. A song of 128 sections and
+  34 chains plays with all its chords, patterns and drums, and the keys wait about 2.
+- Limits for sections. A set past them plays as it is written, and is told what there is too
+  much of: sections, chords and patterns, or the drummer's notes.
 
 Every set plays the same sound as with 0.4.1.
 

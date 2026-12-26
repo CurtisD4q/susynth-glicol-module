@@ -17,7 +17,7 @@ func TestNoNumberInASetIsNaNOrEndless(t *testing.T) {
 			t.Errorf("%s: moves %+v", w, set.Moves)
 		}
 		said := false
-		for _, m := range set.Mistakes {
+		for _, m := range set.Mistakes() {
 			said = said || strings.Contains(m.Text, w)
 		}
 		if !said {

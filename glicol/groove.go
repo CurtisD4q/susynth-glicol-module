@@ -130,16 +130,17 @@ type seqNode struct {
 	chain    string
 	line     int
 	from, to int     // its words, in bytes of the line
-	words    []word  // of the line without its comment
+	words    int     // how many they are
 	speed    float64 // of the chain, 0 when it is not a number
 	steps    []Step
 	whole    bool // every part of every word is a note, a ~chain or a rest
+	n        int  // which of the set's seqs it is
 }
 
 // swings reports whether the seq can be swung by g: it goes round in a
 // whole number of the pairs of notes swung.
 func (q seqNode) swings(g Groove, bar float64) bool {
-	if q.speed <= 0 || !q.whole || len(q.words) == 0 {
+	if q.speed <= 0 || !q.whole || q.words == 0 {
 		return false
 	}
 	pairs := float64(g.Unit) / 2 * bar / 4 / q.speed // in one time round
@@ -161,12 +162,20 @@ func (q seqNode) why(g Groove) string {
 // a long set taking its seqs apart is most of the work. What is given is
 // shared: change nothing in it.
 func (s *Set) seqs() []seqNode {
-	s.taken.once.Do(func() { s.taken.seqs = s.readSeqs() })
+	s.taken.once.Do(func() {
+		s.taken.seqs = s.readSeqs()
+		n := 0
+		for _, q := range s.taken.seqs {
+			n += len(q.steps)
+		}
+		s.taken.steps.Store(int64(n))
+	})
 	return s.taken.seqs
 }
 
 func (s *Set) readSeqs() []seqNode {
 	var out []seqNode
+	var words, parts []word
 	for _, c := range s.Chains {
 		speed := 1.0
 		for ln := c.First; ln <= c.Last; ln++ {
@@ -176,7 +185,7 @@ func (s *Set) readSeqs() []seqNode {
 				start = strings.Index(line, ":") + 1
 			}
 			for _, node := range splitNodes(line, start) {
-				words := fieldsAt(line, node.from, node.to)
+				words = appendFields(words[:0], line, node.from, node.to)
 				if len(words) == 0 {
 					continue
 				}
@@ -192,17 +201,21 @@ func (s *Set) readSeqs() []seqNode {
 					if len(words) < 2 {
 						continue
 					}
-					q := seqNode{chain: c.Name, line: ln, from: words[1].from, to: words[len(words)-1].to, words: words[1:], speed: speed, whole: true}
-					q.steps = seqSteps(line, ln, q.words)
+					q := seqNode{chain: c.Name, line: ln, from: words[1].from, to: words[len(words)-1].to, words: len(words) - 1, speed: speed, whole: true}
+					q.steps = seqSteps(line, ln, words[1:])
 					notes := 0
-					for _, w := range q.words {
-						for _, p := range splitCompound(w.text) {
+					for _, w := range words[1:] {
+						if w.text == "_" {
+							continue
+						}
+						parts = appendCompound(parts[:0], w.text)
+						for _, p := range parts {
 							if p.text != "_" {
 								notes++
 							}
 						}
 					}
-					q.whole = notes == len(q.steps)
+					q.whole, q.n = notes == len(q.steps), len(out)
 					out = append(out, q)
 				}
 			}
@@ -252,8 +265,35 @@ func (s *Set) moved(q seqNode, bpm float64) []float64 {
 // played is a seq as it is given to Glicol under the chain's groove at a
 // tempo: its words written anew, and where each of its steps is then
 // played, from 0 up to 1 of its time round. Not moved: the seq is left as
-// it is written, and its steps are where it writes them.
+// it is written, and its steps are where it writes them. It is found once
+// for a tempo, and what is given is shared: change nothing in it.
 func (s *Set) played(q seqNode, bpm float64) (words []string, at []float64, moved bool) {
+	k, p := placedAt{q.n, bpm}, &s.placed
+	p.Lock()
+	defer p.Unlock()
+	got, had := p.at[k]
+	if !had {
+		got.words, got.at, got.moved = s.place(q, bpm)
+		if p.at == nil || len(p.at) > 4*len(s.seqs()) {
+			p.at = map[placedAt]placedSeq{}
+		}
+		p.at[k] = got
+	}
+	return got.words, got.at, got.moved
+}
+
+type placedAt struct {
+	seq int
+	bpm float64
+}
+
+type placedSeq struct {
+	words []string
+	at    []float64
+	moved bool
+}
+
+func (s *Set) place(q seqNode, bpm float64) (words []string, at []float64, moved bool) {
 	at = make([]float64, len(q.steps))
 	for i, st := range q.steps {
 		at[i] = st.At
@@ -270,7 +310,7 @@ func (s *Set) played(q seqNode, bpm float64) (words []string, at []float64, move
 	if !moved {
 		return nil, at, false
 	}
-	words, at = seqWords(q.steps, want, len(q.words))
+	words, at = seqWords(q.steps, want, q.words)
 	return words, at, true
 }
 
@@ -281,11 +321,23 @@ func (s *Set) played(q seqNode, bpm float64) (words []string, at []float64, move
 // that what is given is moved no further if it is given again. Every line
 // keeps its number, and a set that moves nothing is given as it is.
 func Grooved(code string, bpm float64) string {
+	return grooveds.of(grooveAsked{code, bpm}, func() string { return grooved(code, bpm) })
+}
+
+type grooveAsked struct {
+	code string
+	bpm  float64
+}
+
+var grooveds = memo[grooveAsked, string]{most: 4}
+
+func grooved(code string, bpm float64) string {
 	s := Parse(code)
 	if len(s.Said(KindSwing))+len(s.Said(KindHumanise)) == 0 {
 		return code
 	}
 	r := s.Rewrite()
+	var spans []Span
 	for _, q := range s.seqs() {
 		if !q.whole || q.speed <= 0 || s.GrooveOf(q.chain).Straight() {
 			continue
@@ -295,8 +347,9 @@ func Grooved(code string, bpm float64) string {
 			continue
 		}
 		line := s.Lines[q.line-1]
-		r.SetSpan(q.line, runeCol(line, q.from), runeCol(line, q.to), strings.Join(words, " "))
+		spans = append(spans, Span{Line: q.line, From: runeCol(line, q.from), To: runeCol(line, q.to), Text: strings.Join(words, " ")})
 	}
+	r.setSpans(spans)
 	if !r.Changed() {
 		return code
 	}
@@ -328,25 +381,64 @@ func seqWords(steps []Step, at []float64, n int) (words []string, placed []float
 		step int
 	}
 	placed = make([]float64, len(steps))
-	in := make([][]note, n)
-	for i, st := range steps {
+	// which notes are in each word: the first, and after each the next (each
+	// is its place and one, 0 is none)
+	list := make([]int32, 2*n+len(steps))
+	first, last, next := list[:n], list[n:2*n], list[2*n:]
+	in := func(i int) (word int, f float64) {
 		x := at[i] * float64(n)
 		w := int(math.Floor(x + 1e-9))
 		if w >= n {
 			w = n - 1
 		}
-		in[w] = append(in[w], note{math.Max(0, x-float64(w)), st.Span.Text, i})
+		return w, math.Max(0, x-float64(w))
+	}
+	for i := range steps {
+		w, _ := in(i)
+		if first[w] == 0 {
+			first[w] = int32(i) + 1
+		} else {
+			next[last[w]-1] = int32(i) + 1
+		}
+		last[w] = int32(i) + 1
 	}
 	out := make([]string, n)
-	for w, notes := range in {
-		if len(notes) == 0 {
+	single := map[float64][2]int{} // the cut, and the part of it, of a note alone in its word: a swung seq has many alike
+	var notes []note
+	for w := range out {
+		if first[w] == 0 {
 			out[w] = "_"
 			continue
 		}
+		notes = notes[:0]
+		for i := first[w]; i > 0; i = next[i-1] {
+			_, f := in(int(i) - 1)
+			notes = append(notes, note{f, steps[i-1].Span.Text, int(i) - 1})
+		}
+		if len(notes) == 1 {
+			nt := notes[0]
+			at, had := single[nt.f]
+			for q := 1; q <= maxCut && !had; q++ {
+				p := int(math.Round(nt.f * float64(q)))
+				if had = p < q && (q == maxCut || math.Abs(float64(p)/float64(q)-nt.f) <= cutSlack); had {
+					at = [2]int{q, p}
+					single[nt.f] = at
+				}
+			}
+			if had {
+				out[w] = nt.text
+				if at[0] > 1 {
+					out[w] = strings.Repeat("_", at[1]) + nt.text + strings.Repeat("_", at[0]-1-at[1])
+				}
+				placed[nt.step] = (float64(w) + float64(at[1])/float64(at[0])) / float64(n)
+				continue
+			}
+		}
 		// the coarsest cut that has every note near its place, each on a part of its own
 		cut, parts := maxCut, []int(nil)
+		at := make([]int, len(notes))
 		for q := 1; q <= maxCut; q++ {
-			at, used, fits := make([]int, len(notes)), map[int]bool{}, true
+			used, fits := [maxCut + 1]bool{}, true
 			for i, nt := range notes {
 				p := int(math.Round(nt.f * float64(q)))
 				if p >= q || used[p] || (q < maxCut && math.Abs(float64(p)/float64(q)-nt.f) > cutSlack) {

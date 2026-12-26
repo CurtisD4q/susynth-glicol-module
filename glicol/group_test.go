@@ -35,7 +35,7 @@ func TestProseIsNotAPlugin(t *testing.T) {
 		t.Errorf("plug-ins %v, want the one of line 2", s.Plugs)
 	}
 	found := false
-	for _, m := range s.Mistakes {
+	for _, m := range s.Mistakes() {
 		found = found || m.Line == 1
 	}
 	if !found {
@@ -46,8 +46,8 @@ func TestProseIsNotAPlugin(t *testing.T) {
 func TestChordsFor(t *testing.T) {
 	code := ChordsFor("keys", "Am  F", "sfz piano", "x _", [][]int{{57, 60, 64}, {53, 57, 60}})
 	s := Parse(code)
-	if len(s.Mistakes) != 0 || len(s.Heard) != 3 || len(s.Plugs) != 3 {
-		t.Errorf("mistakes %v, %d heard, %d plug lines; want none, 3, 3\n%s", s.Mistakes, len(s.Heard), len(s.Plugs), code)
+	if len(s.Mistakes()) != 0 || len(s.Heard) != 3 || len(s.Plugs) != 3 {
+		t.Errorf("mistakes %v, %d heard, %d plug lines; want none, 3, 3\n%s", s.Mistakes(), len(s.Heard), len(s.Plugs), code)
 	}
 }
 
@@ -95,18 +95,18 @@ func TestGroupLinesMakeCopies(t *testing.T) {
 	if c := s.Copies["kars"]; fmt.Sprint(c) != "[Kars#2 Kars#3]" {
 		t.Errorf("copies %v", c)
 	}
-	if len(s.Mistakes) != 0 || len(s.hints()) != 0 {
-		t.Errorf("mistakes %v, hints %v", s.Mistakes, s.hints())
+	if len(s.Mistakes()) != 0 || len(s.hints()) != 0 {
+		t.Errorf("mistakes %v, hints %v", s.Mistakes(), s.hints())
 	}
 	r := Parse("// a plays Kars\n// b plays Kars\na: sin 1\nb: sin 2\n")
-	if len(r.Mistakes) != 1 || !strings.Contains(r.Mistakes[0].Text, "name it Kars#2") {
-		t.Errorf("repeat message %v", r.Mistakes)
+	if len(r.Mistakes()) != 1 || !strings.Contains(r.Mistakes()[0].Text, "name it Kars#2") {
+		t.Errorf("repeat message %v", r.Mistakes())
 	}
 }
 
 func TestPresetWithACommaIsNotProse(t *testing.T) {
 	s := Parse("// a plays Surge XT preset Lead, Saw\na: sin 1\n")
-	if len(s.Plugs) != 1 || len(s.Mistakes) != 0 {
-		t.Errorf("plugs %v, mistakes %v", s.Plugs, s.Mistakes)
+	if len(s.Plugs) != 1 || len(s.Mistakes()) != 0 {
+		t.Errorf("plugs %v, mistakes %v", s.Plugs, s.Mistakes())
 	}
 }

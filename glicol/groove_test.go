@@ -12,8 +12,8 @@ const eighths = "hat: seq 60 61 62 63 64 65 66 67 >> hh 0.03\n"
 func TestWhatASetSaysOfItsGroove(t *testing.T) {
 	s := Parse("// swing 60\n// hat swing 66.7 16\n// humanise 8 level 20\n// pad humanize 0\n// kick swing 50\n" +
 		"// lead vel 127 - 64\n// lead len 0.5 - 2\n" + eighths + "pad: seq 60 >> sawsynth 0.1 0.1\nkick: seq 60 60 >> bd 0.1\nlead: seq 60 62 64 65 >> sawsynth 0.1 0.1\n")
-	if len(s.Mistakes) != 0 {
-		t.Fatalf("mistakes: %+v", s.Mistakes)
+	if len(s.Mistakes()) != 0 {
+		t.Fatalf("mistakes: %+v", s.Mistakes())
 	}
 	for name, want := range map[string]Groove{
 		"hat":  {Swing: 66.7, Unit: 16, Human: 8, HumanLevel: 20},
@@ -57,7 +57,7 @@ func TestWhatASetSaysOfItsGroove(t *testing.T) {
 		"// hat swing gently, as it is": "",
 		"// swing low, sweet chariot":   "",
 	} {
-		ms := Parse(line + "\n" + eighths + "pad: saw 110\n~lfo: sin 1\n").Mistakes
+		ms := Parse(line + "\n" + eighths + "pad: saw 110\n~lfo: sin 1\n").Mistakes()
 		if why == "" && len(ms) != 0 || why != "" && (len(ms) != 1 || !strings.Contains(ms[0].Text, why)) {
 			t.Errorf("%q: %+v, want %q", line, ms, why)
 		}
@@ -118,8 +118,8 @@ func TestSwingMovesTheOffBeats(t *testing.T) {
 		"// swing 60\nhat: speed ~s >> seq 60 61 >> hh 0.03\n~s: sig 1.0\n": "a speed that is not a number",
 	} {
 		s := Parse(code)
-		if len(s.Mistakes) != 1 || !strings.Contains(s.Mistakes[0].Text, why) || Grooved(code, 120) != code {
-			t.Errorf("%q: %+v", code, s.Mistakes)
+		if len(s.Mistakes()) != 1 || !strings.Contains(s.Mistakes()[0].Text, why) || Grooved(code, 120) != code {
+			t.Errorf("%q: %+v", code, s.Mistakes())
 		}
 	}
 }
@@ -163,7 +163,7 @@ func TestTheSeqGivenToGlicolIsTheStepsPlayed(t *testing.T) {
 					}
 				}
 			}
-			if ms := Parse(given).Mistakes; len(ms) != 0 {
+			if ms := Parse(given).Mistakes(); len(ms) != 0 {
 				t.Errorf("%q: what is given has mistakes: %+v", code, ms)
 			}
 		}

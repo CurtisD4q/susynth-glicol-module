@@ -48,16 +48,29 @@ func Keyed(code string, semitones int) (keyed string, why string) {
 	if semitones == 0 {
 		return code, ""
 	}
-	r, why := Parse(code).keyed(semitones)
-	if why != "" || !r.Changed() {
-		return code, why
-	}
-	return r.Text(), ""
+	got := keyeds.of(keyAsked{code, semitones}, func() keyGiven {
+		r, why := Parse(code).keyed(semitones)
+		if why != "" || !r.Changed() {
+			return keyGiven{code, why}
+		}
+		return keyGiven{r.Text(), ""}
+	})
+	return got.code, got.why
 }
+
+type keyAsked struct {
+	code      string
+	semitones int
+}
+
+type keyGiven struct{ code, why string }
+
+var keyeds = memo[keyAsked, keyGiven]{most: 4}
 
 // keyed is Keyed's change to the set, or why there cannot be one.
 func (s *Set) keyed(semitones int) (*Rewrite, string) {
 	r, old := s.Rewrite(), s.goesOut()
+	var spans []Span
 	for _, c := range s.Chains {
 		notes, drum, sample := s.chainNotes(c)
 		if drum || sample || old[c.Name] { // a set going out is in its own key
@@ -68,10 +81,37 @@ func (s *Set) keyed(semitones int) (*Rewrite, string) {
 			if to < 0 || to > 127 {
 				return nil, c.Name + ": " + strconv.Itoa(w.Note) + " cannot go to " + strconv.Itoa(to) + " (a note is from 0 to 127)"
 			}
-			r.SetSpan(w.Span.Line, w.Span.From, w.Span.To, strconv.Itoa(to))
+			spans = append(spans, Span{Line: w.Span.Line, From: w.Span.From, To: w.Span.To, Text: strconv.Itoa(to)})
 		}
+		r.setSpans(spans)
+		spans = spans[:0]
 	}
 	return r, ""
+}
+
+// cannotKey is why the set's notes cannot be moved by semitones, or "".
+func (s *Set) cannotKey(semitones int) string {
+	s.keys.once.Do(func() {
+		old := s.goesOut()
+		for _, c := range s.Chains {
+			if notes, drum, sample := s.chainNotes(c); !drum && !sample && !old[c.Name] {
+				for _, w := range notes {
+					s.keys.notes = append(s.keys.notes, keyNote{c.Name, w.Note})
+				}
+			}
+		}
+	})
+	for _, n := range s.keys.notes {
+		if to := n.note + semitones; to < 0 || to > 127 {
+			return n.chain + ": " + strconv.Itoa(n.note) + " cannot go to " + strconv.Itoa(to) + " (a note is from 0 to 127)"
+		}
+	}
+	return ""
+}
+
+type keyNote struct {
+	chain string
+	note  int
 }
 
 func (s *Set) songMistakes() []Mistake {
@@ -81,15 +121,7 @@ func (s *Set) songMistakes() []Mistake {
 		}
 		return chainMissing(chain)
 	}
-	whys := map[int]string{} // by the key: a song's sections share a few
-	keyed := func(sec Section) string {
-		why, had := whys[sec.Key]
-		if !had {
-			_, why = s.keyed(sec.Key)
-			whys[sec.Key] = why
-		}
-		return why
-	}
+	keyed := func(sec Section) string { return s.cannotKey(sec.Key) }
 	var out []Mistake
 	for _, m := range songmodel.SongMistakes(s.Song, s.saidOf(KindSecTempo, KindSecLevel, KindSecKey), inGlicol, missing, keyed) {
 		out = append(out, Mistake{m.Line, m.Text})

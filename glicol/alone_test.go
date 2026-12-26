@@ -70,8 +70,8 @@ func TestOneChainRunAlone(t *testing.T) {
 				t.Errorf("%s alone: line %d is %q, and the editor has %q", name, n, got[n-1], lines[n-1])
 			}
 		}
-		if len(Parse(code).Mistakes) != 0 {
-			t.Errorf("%s alone: %+v", name, Parse(code).Mistakes)
+		if len(Parse(code).Mistakes()) != 0 {
+			t.Errorf("%s alone: %+v", name, Parse(code).Mistakes())
 		}
 	}
 

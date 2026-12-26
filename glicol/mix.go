@@ -48,7 +48,9 @@ func (s *Set) goesOut() map[string]bool {
 	taken := map[string]bool{}
 	for _, c := range s.Chains {
 		for _, line := range s.Lines[c.First-1 : c.Last] {
-			for _, ref := range chainRef.FindAllString(stripComment(line), -1) {
+			line = stripComment(line)
+			for _, at := range chainRefs(line, func(n string) bool { _, ok := s.Chain(n); return ok }) {
+				ref := line[at[0]:at[1]]
 				if out[c.Name] {
 					taken[ref] = true
 				} else if ref != c.Name {
@@ -199,7 +201,7 @@ func MixOut(code, beside string) string {
 		}
 		var done strings.Builder
 		last := 0
-		for _, m := range refName.FindAllStringSubmatchIndex(body, -1) {
+		for _, m := range chainRefs(body, func(n string) bool { return names[strings.TrimPrefix(n, "~")] }) {
 			ref := body[m[0]:m[1]]
 			switch prefix, all := strings.CutSuffix(ref, ".."); {
 			case all:

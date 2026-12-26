@@ -17,6 +17,7 @@ type Written struct {
 // one of Glicol's drums (bd, sn, hh), whose pitch a note does not set, and
 // sample is sp.
 func (s *Set) chainNotes(c Chain) (notes []Written, drum, sample bool) {
+	var words []word
 	for ln := c.First; ln <= c.Last; ln++ {
 		line := stripComment(s.Lines[ln-1])
 		start := 0
@@ -24,7 +25,7 @@ func (s *Set) chainNotes(c Chain) (notes []Written, drum, sample bool) {
 			start = strings.Index(line, ":") + 1
 		}
 		for _, node := range splitNodes(line, start) {
-			words := fieldsAt(line, node.from, node.to)
+			words = appendFields(words[:0], line, node.from, node.to)
 			if len(words) == 0 {
 				continue
 			}
