@@ -31,8 +31,8 @@ Or without git, from [its releases](https://github.com/CurtisD4q/susynth-glicol-
 which hold the same as one archive with the licences beside it:
 
 ```sh
-curl -fLO https://github.com/CurtisD4q/susynth-glicol-module/releases/download/v0.4.1/glicol-0.4.1.tar.gz
-tar xzf glicol-0.4.1.tar.gz
+curl -fLO https://github.com/CurtisD4q/susynth-glicol-module/releases/download/v0.4.2/glicol-0.4.2.tar.gz
+tar xzf glicol-0.4.2.tar.gz
 susynth modules add glicol
 ```
 
