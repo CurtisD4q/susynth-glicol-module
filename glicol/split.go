@@ -2,7 +2,6 @@ package glicol
 
 import (
 	"regexp"
-	"slices"
 	"strings"
 )
 
@@ -47,6 +46,9 @@ var costly = regexp.MustCompile(`\b(plate|reverb)\b`)
 // ChainCost is about how much work a chain's text is to play, where an
 // ordinary chain (a seq, a synth, a filter) is 1.
 func ChainCost(text string) int {
+	if !strings.Contains(text, "plate") && !strings.Contains(text, "reverb") {
+		return 1
+	}
 	return 1 + 4*len(costly.FindAllString(text, -1))
 }
 
@@ -84,7 +86,7 @@ func splittable(code string) bool {
 // Code that cannot be cut safely goes whole to the first engine.
 func Split(code string, n int, home map[string]int) (parts []string, homes map[string]int) {
 	parts, homes = make([]string, max(n, 1)), map[string]int{}
-	chains := Chains(code)
+	chains := chainsIn(code)
 	whole := func() ([]string, map[string]int) {
 		parts[0] = code
 		for _, c := range chains {
@@ -120,9 +122,13 @@ func Split(code string, n int, home map[string]int) (parts []string, homes map[s
 	}
 	join := func(a, b int) { group[find(a)] = find(b) }
 	usesInput := make([]bool, len(chains))
-	is := func(name string) bool {
-		return slices.ContainsFunc(chains, func(c Chain) bool { return c.Name == name })
+	named := map[string]bool{}
+	for _, c := range chains {
+		named[c.Name] = true
 	}
+	is := func(name string) bool { return named[name] }
+	first := map[string]int{}
+	meant := map[string]int{} // one of the chains each name in the text stands for, -1 for none
 	for i := range chains {
 		for _, at := range chainRefs(text[i], is) {
 			ref := text[i][at[0]:at[1]]
@@ -130,16 +136,27 @@ func Split(code string, n int, home map[string]int) (parts []string, homes map[s
 				usesInput[i] = true
 			}
 			prefix, all := strings.CutSuffix(ref, "..")
+			if j, had := meant[ref]; had { // those it names are joined already
+				if j >= 0 {
+					join(i, j)
+				}
+				continue
+			}
+			meant[ref] = -1
+			if !all && !named[ref] {
+				continue
+			}
 			for j, d := range chains {
 				if d.Name == ref || all && strings.HasPrefix(d.Name, prefix) {
 					join(i, j)
+					meant[ref] = j
 				}
 			}
 		}
-		for j := range chains[:i] { // one name written twice is one chain
-			if chains[j].Name == chains[i].Name {
-				join(i, j)
-			}
+		if j, twice := first[chains[i].Name]; twice { // one name written twice is one chain
+			join(i, j)
+		} else {
+			first[chains[i].Name] = i
 		}
 	}
 	type set struct {

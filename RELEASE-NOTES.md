@@ -37,7 +37,11 @@ with JavaScript is read.
 - A set with swing or humanise whose `seq` picks notes from a chain (`~n: choose 72 75`) can be
   mixed out, and so can one that writes `~n_60`. Both were refused, with "there is no chain
   called ~n".
-- Limits for sections.
+- A song is made ready many times sooner, and the keys wait less at Alt+Enter: for one of 48
+  sections and 28 chains up to 30 seconds before, and under 1 now. A song of 128 sections and
+  34 chains plays with all its chords, patterns and drums, and the keys wait 2 seconds at most.
+- Limits for sections. A set past them plays as it is written, and is told what there is too
+  much of: sections, chords and patterns, or the drummer's notes.
 
 Every set plays the same sound as with 0.4.1.
 

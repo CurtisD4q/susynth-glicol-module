@@ -47,7 +47,7 @@ func (s *Set) Grid(name string) Grid {
 	line := stripComment(s.Lines[q.line-1])
 	played := s.steps(0)[name].Steps
 	n := 0
-	for _, w := range q.words {
+	for _, w := range fieldsAt(line, q.from, q.to) {
 		cell := GridCell{Text: w.text, Index: -1, Line: q.line, From: runeCol(line, w.from), To: runeCol(line, w.to)}
 		parts := splitCompound(w.text)
 		notes := 0
