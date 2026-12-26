@@ -37,6 +37,9 @@ with JavaScript is read.
 - A set with swing or humanise whose `seq` picks notes from a chain (`~n: choose 72 75`) can be
   mixed out, and so can one that writes `~n_60`. Both were refused, with "there is no chain
   called ~n".
+- In a song with sections, `// humanise` no longer plays the first note of a `seq` early. Early,
+  it fell in the section before: a section could begin with that one's chord, and the first
+  notes of the song could be missing. A set with no sections plays as it did.
 - A song is made ready many times sooner, and the keys wait less at Alt+Enter: for one of 48
   sections and 28 chains up to 30 seconds before, and about 1 now. A song of 128 sections and
   34 chains plays with all its chords, patterns and drums, and the keys wait about 2.
