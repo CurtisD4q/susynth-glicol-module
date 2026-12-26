@@ -58,7 +58,7 @@ func TestMixingComments(t *testing.T) {
 	}
 	all := strings.Join(got, "\n")
 	for _, want := range []string{"a chain has that name", "no effect called revrb (did you mean reverb?)", "room needs a number",
-		"no bus is called that", "no chain called ghost", "no chain is called that", "phase needs a number", "no chain called nobody to listen to"} {
+		"no bus is called that", "no chain called ghost", "no chain is called that", "phase needs a number", "no chain called nobody for it to listen to"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("no %q in\n%s", want, all)
 		}
@@ -181,9 +181,9 @@ func TestMidiLinesAimedAtNothing(t *testing.T) {
 		got = append(got, fmt.Sprintf("%d %s", m.Line, m.Text))
 	}
 	all := strings.Join(got, "\n")
-	if len(got) != 4 || !strings.HasPrefix(got[0], `1 midi: no line in the set plays or goes through a plug-in called "Surge XT", so this cc 75 moves nothing`) ||
-		!strings.Contains(got[0], "Kars") || !strings.Contains(got[1], "4 midi: the set has no sections") || !strings.Contains(got[1], "note 36 (next section)") ||
-		!strings.HasPrefix(got[2], "5 ") || !strings.Contains(got[3], "note 38 (hold)") {
+	if len(got) != 4 || !strings.HasPrefix(got[0], `1 midi: the set has no plug-in called "Surge XT"`) ||
+		!strings.Contains(got[0], "Kars") || !strings.Contains(got[1], "4 midi: next section does nothing without sections") || !strings.Contains(got[1], "write // section") ||
+		!strings.HasPrefix(got[2], "5 ") || !strings.Contains(got[3], "hold does nothing") {
 		t.Errorf("aimless:\n%s", all)
 	}
 	with := "// section a 4 bars: all\n" + code

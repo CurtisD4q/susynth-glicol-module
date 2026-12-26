@@ -160,7 +160,7 @@ func agree(set *Set, p *plan.Plan) error {
 		return fmt.Errorf("the set is in %d/%d and the plan in %d/%d: change one", set.Num, set.Den, p.Num, p.Den)
 	}
 	if !set.Fixed {
-		return fmt.Errorf("the set has no line // glicol: fixed, and without it Glicol's synths are a semitone and a half sharp of everything else: add it")
+		return fmt.Errorf("add the line // glicol: fixed to the set: without it Glicol's synths play sharp of everything else")
 	}
 	return nil
 }

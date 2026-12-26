@@ -22,7 +22,7 @@ func TestGainLines(t *testing.T) {
 	if !strings.Contains(all, "no chain called ghost") || !strings.Contains(all, "plays at 24 dB") {
 		t.Errorf("mistakes:\n%s", all)
 	}
-	if m := Mistakes("// lead gain loud\nlead: sin 1"); len(m) != 1 || !strings.Contains(m[0].Text, "// CHAIN gain DB") {
+	if m := Mistakes("// lead gain loud\nlead: sin 1"); len(m) != 1 || !strings.Contains(m[0].Text, "write // lead gain +6 dB") {
 		t.Errorf("a gain line not read should say how one reads: %v", m)
 	}
 }

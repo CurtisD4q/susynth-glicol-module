@@ -201,7 +201,7 @@ func (s *Set) groupMistakes() []Mistake {
 			}
 		}
 		if len(group) >= 3 && len(missing) == 1 || len(group) == 2 && len(missing) == 1 && names[group[0]] && strings.ContainsAny(missing[0], "0123456789_") {
-			out = append(out, Mistake{c.Line, "// " + c.Text + " is not read: the code has no chain called " + missing[0]})
+			out = append(out, Mistake{c.Line, "not read: the code has no chain called " + missing[0]})
 		}
 	}
 	return out
@@ -315,12 +315,12 @@ var (
 )
 
 const (
-	howBPM     = "a tempo is a number from 20 to 999: // bpm 120 (or // bpm link)"
-	howSection = "a section reads // section NAME 8 bars: CHAINS (or all), its name in small letters"
-	howMove    = "a move reads // move BEAT level|filter|mute|mixer NAME VALUE, then over BEATS if it glides (mute: on or off), or // move BEAT snapshot NAME"
-	howSet     = "a control is set by // set \"PLUG-IN\" \"CONTROL\" NUMBER"
-	howTake    = "// record \\NAME 4 beats (from CHAIN, for a chain's own sound), and // fit \\NAME 4 beats (tones, for a melody)"
-	howMidi    = "// midi cc NUMBER or // midi note NUMBER (then channel 1 to 16, if only one), then sets ~chain FROM TO, level CHAIN, filter CHAIN, master, plugin \"PLUG-IN\" \"CONTROL\", next section, previous section, section NAME, hold, or toggles CHAIN · // midi notes play CHAIN"
+	howBPM     = "a tempo is from 20 to 999: write // bpm 120, or // bpm link"
+	howSection = "write // section verse 8 bars: bass lead (or all), its name in small letters"
+	howMove    = "write // move 16 level lead 0.5 over 8 (or filter, mute, mixer, snapshot for level)"
+	howSet     = "write // set \"Surge XT\" \"Cutoff\" 0.5"
+	howTake    = "write // record \\riff 4 beats from lead, or // fit \\riff 4 beats"
+	howMidi    = "write // midi cc 20 level lead, or // midi notes play lead (Help lists the rest)"
 )
 
 // nearlySaid are the comments that begin as one that says something and
@@ -337,11 +337,11 @@ func (s *Set) nearlySaid() []Mistake {
 		switch c.Kind {
 		case KindBPM, KindLinkBPM:
 			if _, ok := tempo(c.Fields[1]); !ok {
-				said(c.Line, "// %s: %s", c.Text, howBPM)
+				said(c.Line, "%s", howBPM)
 			}
 		case KindMove:
 			if _, ok := readMove(c); !ok {
-				said(c.Line, "// %s is not read: %s", c.Text, howMove)
+				said(c.Line, "not read: %s", howMove)
 			}
 		}
 	}
@@ -353,64 +353,64 @@ func (s *Set) nearlySaid() []Mistake {
 		low := strings.ToLower(f[0])
 		switch {
 		case nearBPM.MatchString(c.Text):
-			said(c.Line, "// %s: %s", c.Text, howBPM)
+			said(c.Line, "%s", howBPM)
 			continue
 		case nearLink.MatchString(c.Text):
-			said(c.Line, "// %s: // link bpm 128 gives the Link session a tempo, from 20 to 999", c.Text)
+			said(c.Line, "a Link session's tempo is from 20 to 999: write // link bpm 128")
 			continue
 		case len(f) == 2 && f[0] == "bpm" && f[1] != "link" && distance(strings.ToLower(f[1]), "link") <= 1:
-			said(c.Line, "// %s is not read: did you mean // bpm link?", c.Text)
+			said(c.Line, "not read: did you mean // bpm link?")
 			continue
 		case len(f) == 2 && f[0] == "song" && f[1] != "repeat" && distance(strings.ToLower(f[1]), "repeat") <= 2:
-			said(c.Line, "// %s is not read: did you mean // song repeat?", c.Text)
+			said(c.Line, "not read: did you mean // song repeat?")
 			continue
 		case nearSection.MatchString(c.Text):
-			said(c.Line, "// %s is not read: %s", c.Text, howSection)
+			said(c.Line, "not read: %s", howSection)
 			continue
 		case nearMove.MatchString(c.Text):
-			said(c.Line, "// %s is not read: %s", c.Text, howMove)
+			said(c.Line, "not read: %s", howMove)
 			continue
 		case nearSet.MatchString(c.Text):
-			said(c.Line, "// %s is not read: %s", c.Text, howSet)
+			said(c.Line, "not read: %s", howSet)
 			continue
 		case nearTake.MatchString(c.Text):
-			said(c.Line, "// %s is not read: %s", c.Text, howTake)
+			said(c.Line, "not read: %s", howTake)
 			continue
 		case nearMidi.MatchString(c.Text):
-			said(c.Line, "// %s is not read: %s", c.Text, howMidi)
+			said(c.Line, "not read: %s", howMidi)
 			continue
 		case nearSwing.MatchString(c.Text):
-			said(c.Line, "// %s is not read: %s", c.Text, howSwing)
+			said(c.Line, "not read: %s", howSwing)
 			continue
 		case nearHumanise.MatchString(c.Text):
-			said(c.Line, "// %s is not read: %s", c.Text, howHumanise)
+			said(c.Line, "not read: %s", howHumanise)
 			continue
 		case s.has(f[0]) && f[1] == "swing" && numbered(f):
-			said(c.Line, "// %s is not read: %s", c.Text, howSwing)
+			said(c.Line, "not read: %s", howSwing)
 			continue
 		case s.has(f[0]) && (f[1] == "humanise" || f[1] == "humanize") && numbered(f):
-			said(c.Line, "// %s is not read: %s", c.Text, howHumanise)
+			said(c.Line, "not read: %s", howHumanise)
 			continue
 		case s.has(f[0]) && f[1] == "gain":
-			said(c.Line, "// %s is not read: %s", c.Text, howGain)
+			said(c.Line, "not read: %s", howGain)
 			continue
 		case s.has(f[0]) && f[1] == "vel" && numbered(f):
-			said(c.Line, "// %s is not read: %s", c.Text, howVel)
+			said(c.Line, "not read: %s", howVel)
 			continue
 		case s.has(f[0]) && f[1] == "len" && numbered(f):
-			said(c.Line, "// %s is not read: %s", c.Text, howLen)
+			said(c.Line, "not read: %s", howLen)
 			continue
 		case nearMaster.MatchString(c.Text):
-			said(c.Line, "// %s is not read: %s", c.Text, howMaster)
+			said(c.Line, "not read: %s", howMaster)
 			continue
 		case nearEngine.MatchString(c.Text):
-			said(c.Line, "// %s is not read: put a colon after glicol, // glicol: %s", c.Text, strings.Join(f[1:], " "))
+			said(c.Line, "not read: put a colon after glicol, // glicol: %s", strings.Join(f[1:], " "))
 			continue
 		case s.has(f[0]) && f[1] == "sends":
-			said(c.Line, "// %s is not read: a send reads // %s sends 0.3 to BUS", c.Text, f[0])
+			said(c.Line, "not read: write // %s sends 0.3 to BUS", f[0])
 			continue
 		case s.has(f[0]) && f[1] == "ducks":
-			said(c.Line, "// %s is not read: a duck reads // %s ducks under CHAIN 0.7 (and release 0.3)", c.Text, f[0])
+			said(c.Line, "not read: write // %s ducks under CHAIN 0.7", f[0])
 			continue
 		}
 		// a first word in capitals or a letter out, that would say
@@ -418,7 +418,7 @@ func (s *Set) nearlySaid() []Mistake {
 		if w, ok := s.meant(low, f[0], firstWords, func(w string) string {
 			return w + " " + strings.Join(f[1:], " ")
 		}); ok {
-			said(c.Line, "// %s is not read: did you mean // %s?", c.Text, w)
+			said(c.Line, "not read: did you mean // %s?", w)
 			continue
 		}
 		// and the word after a chain's name
@@ -426,7 +426,7 @@ func (s *Set) nearlySaid() []Mistake {
 			if w, ok := s.meant(strings.ToLower(f[1]), f[1], secondWords, func(w string) string {
 				return f[0] + " " + w + " " + strings.Join(f[2:], " ")
 			}); ok {
-				said(c.Line, "// %s is not read: did you mean // %s?", c.Text, strings.TrimSpace(w))
+				said(c.Line, "not read: did you mean // %s?", strings.TrimSpace(w))
 			}
 		}
 	}

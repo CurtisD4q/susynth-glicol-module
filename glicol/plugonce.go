@@ -50,20 +50,15 @@ func (s *Set) repeatMistakes() []Mistake {
 	slices.SortFunc(keys, func(a, b RepeatKey) int { return cmp.Or(a.Line-b.Line, strings.Compare(a.Name, b.Name)) })
 	for _, k := range keys {
 		r := repeats[k]
-		instead := "Glicol's own synth plays " + r.Part
-		switch {
-		case r.Bus != "":
-			instead = "bus " + r.Bus + " is silent"
-		case r.Effect:
-			instead = r.Part + "'s sound goes by unchanged"
-		}
-		share := "to share one effect, put it on a bus and send to it"
+		share := ""
 		if bus, ok := strings.CutPrefix(r.Owner, "bus "); ok {
 			first, _, _ := strings.Cut(strings.TrimSpace(bus), " ")
-			share = "to hear it here, send to " + first
+			share = ", or send to " + first
+		} else if r.Effect {
+			share = ", or put it on a bus"
 		}
 		copyName := s.freeCopy(r.Plugin)
-		out = append(out, Mistake{r.Line, fmt.Sprintf("%s: line %d has it already (%s), so this line is left out and %s; name it %s for a copy of its own, with its own controls (or %s)", r.Plugin, r.First, r.Owner, instead, copyName, share)})
+		out = append(out, Mistake{r.Line, fmt.Sprintf("%s is on line %d already, so this line is left out: name it %s for one more%s", r.Plugin, r.First, copyName, share)})
 	}
 	sortMistakes(out)
 	return out
@@ -111,13 +106,13 @@ func (s *Set) hints() []Mistake {
 		if synth == "" || after == "" || loneMul.MatchString(after) {
 			continue // nothing after the synth, or only the usual mul: nothing to say
 		}
-		out = append(out, Mistake{u.Line, fmt.Sprintf("%s plays %s: %s still says how long each note is held, but what follows it (%s) is Glicol's own sound's, heard only while %s loads; %s's level is its fader (up to %g), a // %s gain line in dB, and the plug-in's own controls", u.Part, u.Name, synth, after, u.Name, u.Name, maxLevel, u.Part)})
+		out = append(out, Mistake{u.Line, fmt.Sprintf("%s does not go through the chain's %s: use its fader, or // %s gain +6 dB", u.Name, after, u.Part)})
 	}
 	out = append(out, s.unmatchedSets()...)
 	out = append(out, s.varyHints()...)
 	for _, m := range s.Moves {
 		if m.Kind == "level" && m.Value > maxLevel {
-			out = append(out, Mistake{m.Line, fmt.Sprintf("level %s %g: a fader goes up to %g, so it plays at %g; for more, // %s gain +6 dB", m.Name, m.Value, maxLevel, maxLevel, m.Name)})
+			out = append(out, Mistake{m.Line, fmt.Sprintf("level %s %g: a fader goes up to %g: write // %s gain +6 dB for more", m.Name, m.Value, maxLevel, m.Name)})
 		}
 	}
 	sortMistakes(out)
@@ -142,11 +137,11 @@ func (s *Set) unmatchedSets() []Mistake {
 		}
 	}
 	say := func(line int, plug string) Mistake {
-		text := fmt.Sprintf("set %q: no line in the set plays or goes through a plug-in of that name, so this line changes nothing", plug)
+		text := fmt.Sprintf("set %q: the set has no plug-in called that", plug)
 		if near := nearestName(plug, names); near != "" {
 			text += fmt.Sprintf("; did you mean %q?", near)
 		} else if len(names) > 0 {
-			text += "; the set's plug-ins are " + strings.Join(names, ", ")
+			text += "; it has " + strings.Join(names, ", ")
 		}
 		return Mistake{line, text}
 	}
