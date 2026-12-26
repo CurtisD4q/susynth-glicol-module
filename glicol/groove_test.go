@@ -265,3 +265,31 @@ func TestASetGoingOutKeepsItsGrooveAndKey(t *testing.T) {
 		t.Errorf("keyed: %s\n%s", why, k)
 	}
 }
+
+// In a song the first note of a seq is played no earlier than its bar: the
+// end of the time round before it can be another section's, with other
+// chords, or with the chain left out. A set with no sections is as it was.
+func TestTheFirstNoteOfASongIsNotEarly(t *testing.T) {
+	const chains = "// humanise 40\nkick: seq 60 60 60 60 >> bd 0.1\nhat: seq 60 60 60 60 >> hh 0.1\nsnare: seq 60 60 60 60 >> sn 0.1\nbass: seq 36 40 43 48 >> sawsynth 0.01 0.1\n"
+	first := func(code string) (early, others int) {
+		s := Parse(code)
+		for _, q := range s.seqs() {
+			at := s.moved(q, 120)
+			if at[0] > 0.5 {
+				early++
+			}
+			for i := range at[1:] {
+				if at[i+1] < q.steps[i+1].At {
+					others++
+				}
+			}
+		}
+		return early, others
+	}
+	if early, others := first(chains); early == 0 || others == 0 {
+		t.Fatalf("no sections: %d of four first notes are early, and %d others, which shows nothing", early, others)
+	}
+	if early, others := first("// section a 2 bars: all\n" + chains); early != 0 || others == 0 {
+		t.Errorf("a song: %d of four first notes are early, and %d others", early, others)
+	}
+}
