@@ -12,7 +12,7 @@
   "files": {
     "reader": {
       "name": "reader.wasm",
-      "sha256": "af3f809507d8d80949f7a02f68b68920a3094c5d20666d0bca633a1adfd614f2"
+      "sha256": "52e252e8608098ffa2ea14d0687368b465ff613be31696eebbf99f2269f9ab17"
     },
     "expander": {
       "name": "expander.wasm",
