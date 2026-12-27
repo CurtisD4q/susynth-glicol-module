@@ -2,7 +2,7 @@
   "susynth": 1,
   "name": "glicol",
   "kind": "language",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "about": "Glicol 0.13.4: its reader, its engine and its samples, built from the source beside them.",
   "license": "MIT",
   "source": "https://github.com/CurtisD4q/susynth-glicol-module",
