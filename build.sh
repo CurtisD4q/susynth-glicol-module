@@ -7,11 +7,14 @@
 #   engine.wasm            Glicol 0.13.4's engine (engine/), Rust
 #   engine-0-13-5.wasm     Glicol 0.13.5's engine (engine/v0135), Rust
 #
-# and writes the SHA-256 of each, and of samples.zip, into module.json.
-# samples.zip is not built: it is kept as it is.
+# and writes the SHA-256 of each into module.json.
 #
-#   ./build.sh          build all four
+#   samples.zip            the samples a set can name (samples/), and SAMPLES.md,
+#                          the table of where each is from
+#
+#   ./build.sh          build all of them
 #   ./build.sh go       only the two Go files
+#   ./build.sh samples  only the samples
 #   ./build.sh engine   only the two engines
 #
 # What makes the files the same each time:
@@ -55,6 +58,10 @@ build_go() {
 	done
 }
 
+build_samples() {
+	(cd samples && GOTOOLCHAIN=$GO_VERSION GOFLAGS=-mod=readonly GOWORK=off go run .)
+}
+
 build_engine() {
 	rm -rf "$ENGINE_BUILD"
 	mkdir -p "$ENGINE_BUILD"
@@ -75,10 +82,11 @@ build_engine() {
 }
 
 case "$what" in
-all) build_go; build_engine ;;
+all) build_go; build_samples; build_engine ;;
 go) build_go ;;
+samples) build_samples ;;
 engine) build_engine ;;
-*) echo "usage: ./build.sh [go|engine]" >&2; exit 2 ;;
+*) echo "usage: ./build.sh [go|samples|engine]" >&2; exit 2 ;;
 esac
 
 # module.json: the sha256 of each file it names that is here

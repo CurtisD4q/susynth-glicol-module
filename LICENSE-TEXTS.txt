@@ -4,14 +4,15 @@ Written by license-texts.sh; do not change it by hand.
 What this holds: the licence files of Glicol, of this module's own code, of
 the Rust crates linked into its two engines (engine.wasm, engine-0-13-5.wasm),
 and of what is in its two Go files (reader.wasm, expander.wasm): Go, susynth's
-kit and the Go libraries named below. THIRD-PARTY.md says what was looked at.
+kit and the Go libraries named below. Then the licence of the samples
+(samples.zip). THIRD-PARTY.md says what was looked at.
 
 Each crate's files are those at the top of its package on crates.io. A text
 that several share is given once, under all their names.
 
 The Go libraries, as go.mod names them (of susynth, its kit/ only):
 
-  github.com/CurtisD4q/susynth v1.5.3-0.20261225002904-b0409005f5db
+  github.com/CurtisD4q/susynth v1.5.3-0.20261226133348-55a6e21135fa
   github.com/dlclark/regexp2/v2 v2.15.1
   github.com/dop251/goja v0.0.0-20261220122146-9812e7653544
   github.com/go-sourcemap/sourcemap v2.1.4+incompatible
@@ -225,6 +226,7 @@ SOFTWARE.
 
 ==============================================================================
 the table of sung vowels' formants in susynth's kit/ (in reader.wasm)
+github.com/CurtisD4q/susynth v1.5.3-0.20261226133348-55a6e21135fa: kit/voice/LICENSE-formants
 ==============================================================================
 
 This is the licence of one file of susynth's, kit/voice/formants.go, the table
@@ -549,6 +551,132 @@ version(s), and exceptions or additional permissions here}."
   You may add additional accurate notices of copyright ownership.
 
 ==============================================================================
+the samples in samples.zip (SAMPLES.md names their makers)
+==============================================================================
+
+Creative Commons Legal Code
+
+CC0 1.0 Universal
+
+    CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
+    LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN
+    ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS
+    INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES
+    REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS
+    PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM
+    THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED
+    HEREUNDER.
+
+Statement of Purpose
+
+The laws of most jurisdictions throughout the world automatically confer
+exclusive Copyright and Related Rights (defined below) upon the creator
+and subsequent owner(s) (each and all, an "owner") of an original work of
+authorship and/or a database (each, a "Work").
+
+Certain owners wish to permanently relinquish those rights to a Work for
+the purpose of contributing to a commons of creative, cultural and
+scientific works ("Commons") that the public can reliably and without fear
+of later claims of infringement build upon, modify, incorporate in other
+works, reuse and redistribute as freely as possible in any form whatsoever
+and for any purposes, including without limitation commercial purposes.
+These owners may contribute to the Commons to promote the ideal of a free
+culture and the further production of creative, cultural and scientific
+works, or to gain reputation or greater distribution for their Work in
+part through the use and efforts of others.
+
+For these and/or other purposes and motivations, and without any
+expectation of additional consideration or compensation, the person
+associating CC0 with a Work (the "Affirmer"), to the extent that he or she
+is an owner of Copyright and Related Rights in the Work, voluntarily
+elects to apply CC0 to the Work and publicly distribute the Work under its
+terms, with knowledge of his or her Copyright and Related Rights in the
+Work and the meaning and intended legal effect of CC0 on those rights.
+
+1. Copyright and Related Rights. A Work made available under CC0 may be
+protected by copyright and related or neighboring rights ("Copyright and
+Related Rights"). Copyright and Related Rights include, but are not
+limited to, the following:
+
+  i. the right to reproduce, adapt, distribute, perform, display,
+     communicate, and translate a Work;
+ ii. moral rights retained by the original author(s) and/or performer(s);
+iii. publicity and privacy rights pertaining to a person's image or
+     likeness depicted in a Work;
+ iv. rights protecting against unfair competition in regards to a Work,
+     subject to the limitations in paragraph 4(a), below;
+  v. rights protecting the extraction, dissemination, use and reuse of data
+     in a Work;
+ vi. database rights (such as those arising under Directive 96/9/EC of the
+     European Parliament and of the Council of 11 March 1996 on the legal
+     protection of databases, and under any national implementation
+     thereof, including any amended or successor version of such
+     directive); and
+vii. other similar, equivalent or corresponding rights throughout the
+     world based on applicable law or treaty, and any national
+     implementations thereof.
+
+2. Waiver. To the greatest extent permitted by, but not in contravention
+of, applicable law, Affirmer hereby overtly, fully, permanently,
+irrevocably and unconditionally waives, abandons, and surrenders all of
+Affirmer's Copyright and Related Rights and associated claims and causes
+of action, whether now known or unknown (including existing as well as
+future claims and causes of action), in the Work (i) in all territories
+worldwide, (ii) for the maximum duration provided by applicable law or
+treaty (including future time extensions), (iii) in any current or future
+medium and for any number of copies, and (iv) for any purpose whatsoever,
+including without limitation commercial, advertising or promotional
+purposes (the "Waiver"). Affirmer makes the Waiver for the benefit of each
+member of the public at large and to the detriment of Affirmer's heirs and
+successors, fully intending that such Waiver shall not be subject to
+revocation, rescission, cancellation, termination, or any other legal or
+equitable action to disrupt the quiet enjoyment of the Work by the public
+as contemplated by Affirmer's express Statement of Purpose.
+
+3. Public License Fallback. Should any part of the Waiver for any reason
+be judged legally invalid or ineffective under applicable law, then the
+Waiver shall be preserved to the maximum extent permitted taking into
+account Affirmer's express Statement of Purpose. In addition, to the
+extent the Waiver is so judged Affirmer hereby grants to each affected
+person a royalty-free, non transferable, non sublicensable, non exclusive,
+irrevocable and unconditional license to exercise Affirmer's Copyright and
+Related Rights in the Work (i) in all territories worldwide, (ii) for the
+maximum duration provided by applicable law or treaty (including future
+time extensions), (iii) in any current or future medium and for any number
+of copies, and (iv) for any purpose whatsoever, including without
+limitation commercial, advertising or promotional purposes (the
+"License"). The License shall be deemed effective as of the date CC0 was
+applied by Affirmer to the Work. Should any part of the License for any
+reason be judged legally invalid or ineffective under applicable law, such
+partial invalidity or ineffectiveness shall not invalidate the remainder
+of the License, and in such case Affirmer hereby affirms that he or she
+will not (i) exercise any of his or her remaining Copyright and Related
+Rights in the Work or (ii) assert any associated claims and causes of
+action with respect to the Work, in either case contrary to Affirmer's
+express Statement of Purpose.
+
+4. Limitations and Disclaimers.
+
+ a. No trademark or patent rights held by Affirmer are waived, abandoned,
+    surrendered, licensed or otherwise affected by this document.
+ b. Affirmer offers the Work as-is and makes no representations or
+    warranties of any kind concerning the Work, express, implied,
+    statutory or otherwise, including without limitation warranties of
+    title, merchantability, fitness for a particular purpose, non
+    infringement, or the absence of latent or other defects, accuracy, or
+    the present or absence of errors, whether or not discoverable, all to
+    the greatest extent permissible under applicable law.
+ c. Affirmer disclaims responsibility for clearing rights of other persons
+    that may apply to the Work or any use thereof, including without
+    limitation any person's Copyright and Related Rights in the Work.
+    Further, Affirmer disclaims responsibility for obtaining any necessary
+    consents, permissions or other rights required for any use of the
+    Work.
+ d. Affirmer understands and acknowledges that Creative Commons is not a
+    party to this document and has no duty or obligation with respect to
+    this CC0 or use of the Work.
+
+==============================================================================
 Go's standard library and runtime: LICENSE
 golang.org/x/text v0.45.0: LICENSE
 ==============================================================================
@@ -610,7 +738,7 @@ rights granted to you under this License for this implementation of Go
 shall terminate as of the date such litigation is filed.
 
 ==============================================================================
-github.com/CurtisD4q/susynth v1.5.3-0.20261225002904-b0409005f5db: LICENSE
+github.com/CurtisD4q/susynth v1.5.3-0.20261226133348-55a6e21135fa: LICENSE
 github.com/google/pprof v0.0.0-20261213200306-ca7c90aa472b: LICENSE
 static_assertions 1.1.0: LICENSE-APACHE
 ==============================================================================
@@ -816,6 +944,221 @@ static_assertions 1.1.0: LICENSE-APACHE
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+==============================================================================
+github.com/CurtisD4q/susynth v1.5.3-0.20261226133348-55a6e21135fa: LICENSES.md
+==============================================================================
+
+# Licences
+
+susynth is under the **Apache License 2.0** (`LICENSE`), copyright Curtis D4Q.
+
+Some parts of this repository are not, and are listed here, with the licence each is under.
+What came from Glicol and from Sonic Pi has left, into the modules, but for one table (see
+"What has left").
+
+This is a list of what is where, not legal advice.
+
+| Part | Where | Licence |
+| --- | --- | --- |
+| What runs an engine file of Glicol's (our own code) | `internal/glicolrun/`, `internal/glicolvm/` | MIT (each folder's `LICENSE`) |
+| Sets used as tests, 51 of 76 | `internal/live/testdata/compat/` | MIT, Qichao Lan (each of the 51 names one or both) |
+| Sets used as tests, 2 more | `internal/live/testdata/compat/ok/glicol_api_sp.glicol`, `glicol_welcome.glicol` | MIT, as Glicol is: they say they are Glicol's (see below) |
+| The table of sung vowels' formants | `kit/voice/formants.go` | Eclipse Public License 2.0 or, as its Secondary License, GPL 2.0 or later with the Classpath Exception; copyright Sam Aaron. It is copied from Sonic Pi, whose terms these are (`kit/voice/LICENSE-formants`; see below) |
+
+**The 25 test sets that name no licence.** Git gives "Claude", an AI, as the author of the
+commits that added all 25 (12 to 22 December 2026). The owner's answer (25 December 2026) is
+that they were made by AI and are under **Apache-2.0**. That is so of 23. Two say in their
+own first line that the music in them is Glicol's. The owner's rule is that what is copied
+from Glicol is under Glicol's licence, so those two are **MIT**, as Glicol is:
+
+| File, under `internal/live/testdata/compat/` | Its first line |
+| --- | --- |
+| `ok/glicol_api_sp.glicol` | `Glicol 0.13.5's own example for sp (js/src/glicol-api.json), as written` |
+| `ok/glicol_welcome.glicol` | `glicol.org's welcome song, as pldb.io keeps it: JavaScript between double and single hashes, a meta script, optional ;` |
+
+The first is word for word in Glicol's repository (`js/src/glicol-api.json`), which is MIT.
+The second was not found there. It is on https://pldb.io/concepts/glicol.html, which gives
+its source as the web and names no licence; that it is glicol.org's is what the file says.
+
+The 23, under Apache-2.0:
+
+- `ok/drums_builtin.glicol`
+- `ok/effects.glicol`
+- `ok/expr_eval.glicol`
+- `ok/fixed_filters.glicol`
+- `ok/fixed_synths.glicol`
+- `ok/glicol_0135.glicol`
+- `ok/glicol_org_samples.glicol`
+- `ok/oscillators.glicol`
+- `ok/pan_numbers.glicol`
+- `ok/psynth.glicol`
+- `ok/references.glicol`
+- `ok/reverb.glicol`
+- `ok/spec_style.glicol`
+- `refused/bad_expr.glicol`
+- `refused/bad_meta.glicol`
+- `refused/bad_psynth.glicol`
+- `refused/glicol_0135_reverb.glicol`
+- `refused/no_such_chain.glicol`
+- `refused/no_such_node.glicol`
+- `refused/no_such_sample.glicol`
+- `refused/pattern_no_bars.glicol`
+- `refused/sendpass.glicol`
+- `refused/several_missing.glicol`
+
+The 25 were compared, line by line, with Glicol's repository at commit `36873c2`. Of the 23,
+one line in one file is also there: `output.pad(128, 0.0);` in `refused/bad_meta.glicol` is
+in Glicol's `README.md`. Lines under 14 characters were left out, and glicol.org's own pages
+were not compared.
+
+## What has left
+
+Glicol was here under MIT: its engine, by Qichao Lan, with our wrapper round it, the two
+engine files built from them with the Rust crates in those, and our code that reads Glicol
+and runs its JavaScript. They are now in the Glicol module
+(https://github.com/CurtisD4q/susynth-glicol-module), which a person adds to susynth. None of
+it is in this repository, or in a copy of susynth built from it. That module's
+`THIRD-PARTY.md` and `LICENSE-TEXTS.txt` have the crates and the libraries in its files, one
+of them, smartstring, under MPL-2.0.
+
+The effects (reverb, echo, distortion, the filters and the rest), which were ported from
+Sonic Pi's and whose filters follow SuperCollider's, were here under GPL-3.0. They are now
+in the Sonic Pi module, in a repository of its own
+(https://github.com/CurtisD4q/susynth-sonicpi-module), and run in that module's own
+program beside susynth. None of their code is in this repository, or in a copy of susynth
+built from it, but for one filter of our own (below). susynth's tests fetch that module's source to run with (`internal/fxtest`);
+it is not kept here.
+
+Glicol's samples, the ones glicol.org loads, were here with no licence stated for the
+sounds (they come from the Dirt-Samples, whose repository gives none). They are now in the
+Glicol module (https://github.com/CurtisD4q/susynth-glicol-module), as one archive that
+susynth reads when a set asks for a sample. None of them is in this repository, or in a
+copy of susynth built from it; susynth's tests fetch that module to run with
+(`internal/modtest`).
+
+Three things of the effects' stay, as the program's own. `internal/synth/routing.go` records the
+sound that passes, or stands where a copy of it would be sent elsewhere, and changes no
+sound. `kit/voice/formants.go` is the table of sung vowels' formants the built-in
+singer is made with. `internal/synth/biquad.go` is a filter written for susynth, in this
+repository, on 22 December 2026. The same code is in `effects/fxfilter.go` in the Sonic Pi
+module, which is our own too: it is under Apache-2.0 here, and GPL-3.0 there.
+
+**Where the table of formants comes from.** The owner's answer (25 December 2026) is to keep the
+table, with the licence of what it is copied from. That is this one file: the rest of the
+folder, and of susynth, is under Apache-2.0. A module that is built with `kit/voice` holds the
+table too, and has to carry the same licence for it. This is what was found, on the same day:
+
+- Its 125 frequencies and 125 widths are those of Sonic Pi's vowel effect, in the same order
+  and with the widths written the same way, as one over the width
+  (`etc/synthdefs/designs/overtone/sonic-pi/src/sonic_pi/fx.clj` at commit `68a38d0`). Sonic
+  Pi's `LICENSE.md` puts the Overtone designs, which that file is one of, under the **Eclipse
+  Public License 2.0** or, as its Secondary License, the **GPL 2.0 or later with the Classpath
+  Exception**. The `README.md` in that folder says the same. The file has a notice of its own at
+  its head: "Permission is granted for use, copying, modification, and distribution of modified
+  versions of this work as long as this notice is included."
+- Sonic Pi's page has not always said so. On 21 July 2026 (`776ee4c1`) it put all the synth
+  designs under MIT but for four files, not this one, and did not mention the Overtone ones; the
+  line on them came on 4 August 2026 (`bbac35d4`). The `README.md` in their folder named the
+  Eclipse licence before that, by January 2024 at the latest (`78e91fe6`).
+- The table was copied on 28 November 2026, in the older repository `susynth-sonicpi` (commit
+  `641b9d8`), and came from there to this one on 10 December 2026. From which version of Sonic Pi is
+  not recorded. On 28 November Sonic Pi's page put the Overtone designs under the Eclipse Public
+  License 2.0, and did not name a Secondary License yet.
+- The file's comment says that Sonic Pi's figures are in turn those of the Csound manual's
+  table of formant values. The Canonical Csound Reference Manual is under the **GNU Free
+  Documentation License**; the version its page names is 1.2 or any later one
+  (https://csound.com/docs/manual/PrefaceCopy.html). That page also gives the notices of
+  older manuals, back to MIT's of 1986. Which manual Sonic Pi took the figures from is not
+  known. Compared with the table in the manual's source (`docs/misc/formants.md` at commit
+  `aef2820`), all 125 frequencies are the same, and 119 of the 125 widths. The six that differ
+  are of two rows, the widths of the soprano "o" and the tenor "o", which are each other's.
+- What is not known: whether Sonic Pi could give the table that licence, having taken the figures
+  from elsewhere, and what follows from the manual's licence for a table of measured figures.
+
+## Other people's libraries
+
+The 13 Go libraries under `vendor/` keep their own licences and notices there. By the text of
+each one's `LICENSE` file:
+
+- Apache-2.0: wazero, oto, purego, go-mp3 and the six min-* libraries. wazero alone
+  has a `NOTICE` file, and this repository's `NOTICE` carries it.
+- MIT: oggvorbis, pulse.
+- BSD-3-Clause, with a `PATENTS` file (Google's patent grant for Go): golang.org/x/sys.
+
+Two of them hold files under a second licence or from a second author, beside their own:
+
+- oto: `internal/oboe/LICENSE-oboe` (Apache-2.0; the files there name The Android Open
+  Source Project). Those files are for Android and are not compiled on Linux.
+- purego: 26 files name The Go Authors and "a BSD-style license that can be found in the
+  LICENSE file". The `LICENSE` file in purego's folder is Apache-2.0; Go's BSD text is not
+  in it.
+
+**Go itself.** Go's standard library and runtime are compiled into `susynth` and
+`susynth-plughost`. Go is under BSD-3-Clause, with a `PATENTS` file. It is not in `vendor/`,
+and neither file is in this repository.
+
+`THIRD-PARTY.md` lists every library with its version and copyright holder, and
+the files the program carries inside itself.
+
+## What a release archive carries
+
+`susynth`, `susynth-plughost`, `README.md`, `LICENSE`, and:
+
+| In the archive | What it is |
+| --- | --- |
+| `NOTICE`, `LICENSES.md`, `THIRD-PARTY.md` | susynth's notice, this file, and the list of third-party code |
+| `LICENSE-TEXTS.txt` | the licence of our two folders under MIT, that of the table of formants with Sonic Pi's notices, and Go's `LICENSE` and `PATENTS` |
+| `THIRD_PARTY/` | the `LICENSE` of each of the 13 Go libraries, and wazero's `NOTICE` |
+
+`scripts/dist.sh` puts in the last, `README.md` and `LICENSE`. The others are named in two
+places, which have to say the same: `FILES` in the `Makefile`, and `files` in
+`.github/workflows/release.yml`. `licenses/LICENSE-TEXTS.txt` is written by
+`scripts/license-texts.sh`, which has to be run again when Go's own licence files change.
+
+Not in the archive:
+
+| Not in the archive | Where it is |
+| --- | --- |
+| `vendor/golang.org/x/sys/PATENTS` | there; it is the same text as Go's, which is in `LICENSE-TEXTS.txt` (the script copies `LICENSE*`, `LICENCE*`, `COPYING*` and `NOTICE*` from a library's top folder only) |
+
+## Earlier versions
+
+**Up to 1.5.2, susynth was one program with everything inside it**, released under the MIT licence.
+What is our own in those versions stays under MIT. They also held what came from others, which was
+not ours to put under MIT, and is under its own licence there as it is here.
+
+**From 2.0.0, susynth is modular.** The program has no language, no effects and no samples in it.
+Each is in a module, which is a folder that a person adds and can take away, from a repository of
+its own and under a licence of its own:
+
+| Part | Up to 1.5.2 | From 2.0.0 | Its licence |
+| --- | --- | --- | --- |
+| The program, our own code | the whole of it, under MIT | susynth | Apache-2.0 |
+| Glicol: the language and its engine | inside the program | the Glicol module | MIT, as Glicol is |
+| Glicol's samples | inside the program | the Glicol module | not stated by those who made them |
+| The effects, nearly all ported from Sonic Pi's | inside the program | the Sonic Pi module, which runs beside susynth as a program of its own | GPL-3.0 as a whole; that module's `THIRD-PARTY.md` has what each came from, and under which licence |
+| The table of sung vowels' formants, copied from Sonic Pi | inside the program | still in susynth, and in the Glicol module's reader | EPL 2.0, or GPL 2.0 or later with the Classpath Exception |
+
+Taking a module away takes its code and its licence with it: what is left is susynth, under
+Apache-2.0, with the parts listed at the top of this page.
+
+==============================================================================
+github.com/CurtisD4q/susynth v1.5.3-0.20261226133348-55a6e21135fa: NOTICE
+==============================================================================
+
+susynth
+Copyright 2026 Curtis D4Q
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE),
+except for the parts listed in LICENSES.md, each of which carries the licence
+named there.
+
+It includes software from other projects, each under its own licence, kept
+with its notices under vendor/. Among them:
+
+wazero
+Copyright 2020-2023 wazero authors
 
 ==============================================================================
 github.com/dlclark/regexp2/v2 v2.15.1: ATTRIB

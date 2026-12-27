@@ -2,7 +2,8 @@
 # license-texts.sh writes LICENSE-TEXTS.txt: the licence files of what is
 # built into this module's files. That is Glicol, this repository's own code,
 # the Rust crates in the two engines, and, in reader.wasm and expander.wasm,
-# Go, susynth's kit and the Go libraries go.mod names.
+# Go, susynth's kit and the Go libraries go.mod names, and the licence of
+# the samples.
 #
 #   ./license-texts.sh
 #
@@ -67,6 +68,7 @@ for d in ("glicol_parser", "glicol_synth"):
         sys.exit(f"engine/vendor/{d}/LICENSE is no longer the same as glicol's")
 add("this module's own code", f"{root}/LICENSE")
 add("the table of sung vowels' formants in susynth's kit/ (in reader.wasm)", f"{root}/licenses/formants.txt")
+add("the samples in samples.zip (SAMPLES.md names their makers)", f"{root}/licenses/CC0-1.0.txt")
 add("Go's standard library and runtime: LICENSE", f"{golic}/LICENSE")
 add("Go's standard library and runtime: PATENTS", f"{golic}/PATENTS")
 
@@ -122,7 +124,8 @@ Written by license-texts.sh; do not change it by hand.
 What this holds: the licence files of Glicol, of this module's own code, of
 the Rust crates linked into its two engines (engine.wasm, engine-0-13-5.wasm),
 and of what is in its two Go files (reader.wasm, expander.wasm): Go, susynth's
-kit and the Go libraries named below. THIRD-PARTY.md says what was looked at.
+kit and the Go libraries named below. Then the licence of the samples
+(samples.zip). THIRD-PARTY.md says what was looked at.
 
 Each crate's files are those at the top of its package on crates.io. A text
 that several share is given once, under all their names.

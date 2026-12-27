@@ -45,13 +45,15 @@ susynth modules add glicol
 | `expander.wasm` | what runs a set's JavaScript (between `##` and `#`), as glicol.org does. It is apart from the reader because most of it is a JavaScript engine, and susynth loads it only for a set that has any |
 | `engine.wasm` | Glicol 0.13.4's engine, which makes the sound |
 | `engine-0-13-5.wasm` | Glicol 0.13.5's engine, for a set that asks for it (`// glicol: 0.13.5`) |
-| `samples.zip` | Glicol's 54 samples, the ones glicol.org loads, as FLAC files: `sp \808bd` plays what it plays there |
+| `samples.zip` | 53 samples, by the names glicol.org gives its own, as FLAC files: `sp \808bd` plays a bass drum, though not the one glicol.org plays |
+| `SAMPLES.md` | where each sample is from: its maker, its licence, a link, and what was done to it |
 | `glicol/`, `glicoljs/`, `reader/`, `expander/` | the Go source of the reader and of what runs JavaScript |
 | `engine/` | the Rust source of the engine: a plain C interface over Glicol (`engine/src`), Glicol 0.13.4 with the changes `engine/vendor/PATCHES.md` lists, and the crates for 0.13.5 and for Glicol's own repository |
-| `build.sh` | builds the four `.wasm` files from that source, and writes their sums into `module.json` |
+| `samples/` | the files the samples are made from, the table of them (`samples.tsv`), and the Go program that makes `samples.zip` and `SAMPLES.md` from it |
+| `build.sh` | builds the four `.wasm` files and the samples from that source, and writes their sums into `module.json` |
 | `pack.sh` | packs the module as a release holds it, with the licences, into `dist/` |
 | `RELEASE-NOTES.md` | the text of the next release; its first line names the version, and `release-notes.sh` checks it |
-| `THIRD-PARTY.md` | the Rust crates Glicol's engine is built with, and their licences |
+| `THIRD-PARTY.md` | what others made that is in here, and its licences: the Rust crates of Glicol's engine, the Go code, the samples |
 
 susynth gives the reader and the expander no files, no network, no arguments and no
 environment, bounds their memory and the time they may take, and checks what they answer. The
@@ -128,26 +130,38 @@ in `engine/testdata/events` are kept with what `events` says of them, and `cargo
   with this module.
 - **The source's own tests** run here on every push: the Go tests, and the engine's tests on
   each of the three Glicols.
+- **The samples have been changed since the sound was compared.** The sets among the 76 that use
+  a sample sound different now, and what they give has not been written down again.
 - Not tested: any system but Linux on x86-64, and a build of these files on another system.
+  Nobody has listened to the new samples.
 
 ## The samples
 
-`samples.zip` holds the samples glicol.org loads, with the names Glicol gives them, kept as
-FLAC, losslessly. They are from the Glicol repository (https://github.com/chaosprint/glicol,
-`js/assets`, at commit 36873c2), where they come from chaosprint's copy of the Dirt-Samples
-(https://github.com/chaosprint/Dirt-Samples).
+`samples.zip` holds 53 samples under the names glicol.org gives its own, so that a Glicol set
+finds them: `sp \808bd`, `sp \guitar`. **They are not glicol.org's sounds.** Those come from
+Dirt-Samples, which states no licence for them, and earlier versions of this module (0.4.2 and
+older) carried them. Each has been replaced by a sound of its kind, near it in length, level and
+pitch, whose maker has put it under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). A set that uses samples sounds
+different for it, and different from the same set at glicol.org.
 
-**Their licence is not stated.** The Glicol repository is under the MIT licence
-(Copyright (c) 2020-present Qichao Lan), but the Dirt-Samples repository gives no licence of
-its own for the sounds. They are here because they are Glicol's own set and a Glicol set
-is written with them; the MIT licence below covers this repository's code, and does not
-settle what the sounds may be used for.
+[`SAMPLES.md`](SAMPLES.md) has a row for each: the file it is from, its maker, its licence in the
+source's own words, a link, what was done to it, and how it differs from the one before. Some are
+not what the name says: `\moog`, `\sid` and the three `\casio…` are other synthesizers' sounds,
+and `\giveit` is a voice that says something else.
 
-The archive is made so that it is the same file every time: the files in order of name,
-stored as they are, with one fixed date.
+One of the 54 names is not here: `\latibro`. What it was is not known, so nothing could take its
+place. A set that names it does not play until you have a sample of your own called that, and the
+module says so.
+
+To change a sample: put its file in `samples/from/`, change its row in `samples/samples.tsv`, and
+run `./build.sh samples`. A row without a maker, a licence, its words or a link is refused, and so
+is a licence other than CC0 1.0. The archive is the same file every time it is made: the files in
+order of name, stored as they are, with one fixed date.
 
 ## Licence
 
 MIT, the licence Glicol itself has: see `LICENSE`. Glicol is by its own authors, under
 their MIT licence. One table of figures in `reader.wasm`, the sung vowels' formants, is Sonic
-Pi's, under the Eclipse Public License 2.0: `THIRD-PARTY.md` says where it is from.
+Pi's, under the Eclipse Public License 2.0: `THIRD-PARTY.md` says where it is from. The samples
+are under CC0 1.0, by the makers `SAMPLES.md` names.

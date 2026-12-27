@@ -25,7 +25,7 @@ rm -rf dist
 mkdir -p "$out"
 jq -r '.files[] | "\(.sha256)  \(.name)"' module.json > dist/sums
 sha256sum --strict -c dist/sums
-for f in $(jq -r '.files[].name' module.json) module.json LICENSE THIRD-PARTY.md LICENSE-TEXTS.txt; do
+for f in $(jq -r '.files[].name' module.json) module.json LICENSE THIRD-PARTY.md SAMPLES.md LICENSE-TEXTS.txt; do
 	cp "$f" "$out/$f"
 done
 rm dist/sums
