@@ -197,7 +197,7 @@ The samples in samples.zip, each with the maker of the file it is made from and 
   boip.flac: looppool, CC0-1.0
   bong.flac: Toto (uploaded by hullum), CC0-1.0
   bpblart.flac: The Motion Monkey, CC0-1.0
-  can.flac: Ben Burnes, CC0-1.0
+  can.flac: Versilian Studios LLC, CC0-1.0
   casiohigh.flac: looppool, CC0-1.0
   casiolow.flac: looppool, CC0-1.0
   casionoise.flac: TheEndOfACycle, CC0-1.0
