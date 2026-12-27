@@ -167,7 +167,7 @@ const notes = `
 
 | Name | Why |
 | --- | --- |
-| ` + "`latibro`" + ` | What it was is not known: a short, steady buzz on D sharp and A sharp, by its measurements. No sound could be called one of its kind. A set that names it is told so. |
+| ` + "`latibro`" + ` | What it was is not known: a short, steady buzz on D sharp and A sharp, by its measurements. No sound could be called one of its kind. The module says so of a set that names it. |
 
 ## The sources
 

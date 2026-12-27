@@ -151,8 +151,8 @@ not what the name says: `\moog`, `\sid` and the three `\casio…` are other synt
 and `\giveit` is a voice that says something else.
 
 One of the 54 names is not here: `\latibro`. What it was is not known, so nothing could take its
-place. A set that names it does not play until you have a sample of your own called that, and the
-module says so.
+place. A set that names it does not play until you have a folder of that name among your own
+samples. The module says so of the set: `susynth modules check glicol my-set.glicol`.
 
 To change a sample: put its file in `samples/from/`, change its row in `samples/samples.tsv`, and
 run `./build.sh samples`. A row without a maker, a licence, its words or a link is refused, and so
