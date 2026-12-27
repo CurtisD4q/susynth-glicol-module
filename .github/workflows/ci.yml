@@ -12,6 +12,9 @@ name: ci
 #   - the Go source's tests and the engine's tests pass. One of them reads
 #     the table of the samples, and fails if a file in samples.zip has no
 #     row in it, or a row no licence or no link.
+#   - everything in that archive has an entry in the lists of licences, or is
+#     named in licenses/missing.txt as known to have none (check-licences.py),
+#     and LICENSE-TEXTS.txt is what license-texts.sh writes.
 on:
   push:
   pull_request:
@@ -71,6 +74,21 @@ jobs:
           git status --short
           git diff --exit-code -- reader.wasm expander.wasm engine.wasm engine-0-13-5.wasm samples.zip SAMPLES.md module.json
           test -z "$(git status --porcelain -- reader.wasm expander.wasm engine.wasm engine-0-13-5.wasm samples.zip SAMPLES.md module.json)"
+
+  licences:
+    runs-on: ubuntu-latest
+    env:
+      RUST: "1.97.0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.12"
+      - run: rustup toolchain install "$RUST" --profile minimal && rustup default "$RUST"
+      - name: Everything given out has an entry in the lists of licences
+        run: ./pack.sh > /dev/null && ./check-licences.py dist/glicol-*.tar.gz
+      - name: LICENSE-TEXTS.txt is what license-texts.sh writes
+        run: ./license-texts.sh && git diff --exit-code -- LICENSE-TEXTS.txt
 
   tests:
     runs-on: ubuntu-latest

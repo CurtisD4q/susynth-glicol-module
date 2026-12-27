@@ -1,0 +1,21 @@
+# The licence texts of the 12 crates that have none in their package on crates.io.
+# license-texts.sh reads this and puts them into LICENSE-TEXTS.txt.
+#
+# Each text was fetched on 27 December 2026 from the crate's own repository on GitHub, at the
+# commit that the crate's package names as the one it was made from
+# (.cargo_vcs_info.json), and is here unchanged. The script stops when a crate has another
+# version, or its package names another commit.
+#
+# CRATE VERSION | REPOSITORY COMMIT | THE FILE HERE = ITS NAME THERE, ...
+dasp_envelope 0.11.0 | github.com/RustAudio/dasp 221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc | dasp-LICENSE-MIT = LICENSE-MIT, dasp-LICENSE-APACHE = LICENSE-APACHE
+dasp_frame 0.11.0 | github.com/RustAudio/dasp 221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc | dasp-LICENSE-MIT = LICENSE-MIT, dasp-LICENSE-APACHE = LICENSE-APACHE
+dasp_interpolate 0.11.0 | github.com/RustAudio/dasp 221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc | dasp-LICENSE-MIT = LICENSE-MIT, dasp-LICENSE-APACHE = LICENSE-APACHE
+dasp_peak 0.11.0 | github.com/RustAudio/dasp 221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc | dasp-LICENSE-MIT = LICENSE-MIT, dasp-LICENSE-APACHE = LICENSE-APACHE
+dasp_ring_buffer 0.11.0 | github.com/RustAudio/dasp 97c3bb9b2363c0b46ac1633858bf1054fd02a980 | dasp-LICENSE-MIT = LICENSE-MIT, dasp-LICENSE-APACHE = LICENSE-APACHE
+dasp_rms 0.11.0 | github.com/RustAudio/dasp 221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc | dasp-LICENSE-MIT = LICENSE-MIT, dasp-LICENSE-APACHE = LICENSE-APACHE
+dasp_sample 0.11.0 | github.com/RustAudio/dasp 97c3bb9b2363c0b46ac1633858bf1054fd02a980 | dasp-LICENSE-MIT = LICENSE-MIT, dasp-LICENSE-APACHE = LICENSE-APACHE
+dasp_signal 0.11.0 | github.com/RustAudio/dasp 221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc | dasp-LICENSE-MIT = LICENSE-MIT, dasp-LICENSE-APACHE = LICENSE-APACHE
+dasp_slice 0.11.0 | github.com/RustAudio/dasp 221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc | dasp-LICENSE-MIT = LICENSE-MIT, dasp-LICENSE-APACHE = LICENSE-APACHE
+dasp_window 0.11.1 | github.com/RustAudio/dasp e4d535324f8b6c83d16c4f006a9ba3f07f3f147d | dasp-LICENSE-MIT = LICENSE-MIT, dasp-LICENSE-APACHE = LICENSE-APACHE
+r-efi 7.2.0 | github.com/r-efi/r-efi c0371abfefa6e779867c378f62f750747e320ca9 | r-efi-AUTHORS = AUTHORS
+rhai_codegen 3.3.0 | github.com/rhaiscript/rhai aaf90906bfa7eae090fc236b8572a67528cab3ed | rhai-LICENSE-MIT.txt = LICENSE-MIT.txt, rhai-LICENSE-APACHE.txt = LICENSE-APACHE.txt

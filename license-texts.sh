@@ -37,7 +37,7 @@ for d in . v0135; do
 done
 
 python3 -I - "$root" "$tmp" "$golic" "$vendor" <<'PY'
-import os, re, sys, tomllib
+import json, os, re, sys, tomllib
 
 root, tmp, golic, vendor = sys.argv[1:]
 engines = {"0.13.4": "tree-.", "0.13.5": "tree-v0135"}
@@ -95,7 +95,26 @@ for name, version in sorted(wanted.items()):
         sys.exit(f"no licence file is in {d}")
     golibs.append(f"  {name} {version}")
 
-rows, bare = [], []
+# the crates with no licence file in their package: their texts are in
+# licenses/crates, from each one's own repository (SOURCES.txt there)
+kept = {}
+for l in open(f"{root}/licenses/crates/SOURCES.txt"):
+    if l.strip() and not l.startswith("#"):
+        crate, source, files = (p.strip() for p in l.split("|"))
+        kept[tuple(crate.split())] = source.split() + [[p.split(" = ") for p in files.split(", ")]]
+
+
+def add_kept(name, version, d):
+    repository, commit, files = kept[(name, version)]
+    made = json.load(open(f"{d}/.cargo_vcs_info.json"))["git"]["sha1"]
+    if made != commit:
+        sys.exit(f"{name} {version} was made from {made}, and licenses/crates/SOURCES.txt says {commit}")
+    for here, there in files:
+        add(f"{name} {version}: {there}, from {repository} at {commit[:12]}", f"{root}/licenses/crates/{here}")
+    return f"\n    licence texts: {', '.join(f[1] for f in files)} from {repository} at {commit[:12]}"
+
+
+rows, others = [], []
 for (name, version), where in sorted(crates.items()):
     if name.startswith("glicol-host") or (name.startswith("glicol") and version == "0.13.4"):
         continue  # this repository's own, and Glicol's above
@@ -109,13 +128,20 @@ for (name, version), where in sorted(crates.items()):
     files = [f for f in sorted(os.listdir(d)) if licence.match(f) and os.path.isfile(f"{d}/{f}")]
     for f in files:
         add(f"{name} {version}: {f}", f"{d}/{f}")
+    texts_from = ""
     if not files:
-        by = "; ".join(re.sub(r"\s*<[^>]*>", "", a) for a in pkg.get("authors", []))
-        bare.append(f"  {name} {version}: {declares}; authors: {by or 'none named'}")
+        if (name, version) not in kept:
+            sys.exit(f"{name} {version} has no licence file in its package, and licenses/crates/SOURCES.txt does not name it")
+        texts_from = add_kept(name, version, d)
     rows.append(f"  {name} {version}\n    declares {declares}; in the engine for Glicol {' and '.join(where)}\n"
                 f"    source: https://crates.io/crates/{name}/{version}"
                 + (f" ({pkg['repository']})" if pkg.get("repository") else "")
-                + ("; changed here: engine/vendor/PATCHES.md" if d.startswith(root) else ""))
+                + ("; changed here: engine/vendor/PATCHES.md" if d.startswith(root) else "") + texts_from)
+for name, version in sorted(kept.keys() - crates.keys()):  # named by the lock file, and not linked in
+    d = f"{tmp}/crates/{name}-{version}"
+    pkg = tomllib.load(open(f"{d}/Cargo.toml", "rb"))["package"]
+    others.append(f"  {name} {version}\n    declares {pkg['license']}\n"
+                  f"    source: https://crates.io/crates/{name}/{version} ({pkg['repository']})" + add_kept(name, version, d))
 
 # the samples, each with its maker and its licence, from the table they are made by
 samples = [l.rstrip("\n").split("\t") for l in open(f"{root}/samples/samples.tsv", encoding="utf-8")]
@@ -132,18 +158,21 @@ and of what is in its two Go files (reader.wasm, expander.wasm): Go, susynth's
 kit and the Go libraries named below. Then the licence of the samples
 (samples.zip). THIRD-PARTY.md says what was looked at.
 
-Each crate's files are those at the top of its package on crates.io. A text
-that several share is given once, under all their names.
+Each crate's files are those at the top of its package on crates.io. Where a
+package has none, they are from the crate's own repository, at the commit the
+package says it was made from, and that is said. A text that several share is
+given once, under all their names.
 
 The Go libraries, as go.mod names them (of susynth, its kit/ only):
 """, "\n".join(golibs), "\nThe crates, with the licence each one's own Cargo.toml declares:\n", "\n".join(rows),
-       "\nThese crates have no licence file in their package, only what they declare:\n",
-       "\n".join(bare),
+       "\nTwo more, which the engines' lock file names and which are not linked into them"
+       "\n(THIRD-PARTY.md says what each is for):\n",
+       "\n".join(others),
        "\nThe samples in samples.zip, each with the maker of the file it is made from and its licence\n(SAMPLES.md has the links, and what was done to each):\n",
        "\n".join(f"  {s['name']}.flac: {s['maker']}, {s['licence']}" for s in samples)]
 for text, whose in texts:
     out += ["\n" + line, "\n".join(whose), line + "\n", text]
 with open(f"{root}/LICENSE-TEXTS.txt", "w", encoding="utf-8") as f:
     f.write("\n".join(out) + "\n")
-print(f"LICENSE-TEXTS.txt: {len(rows)} crates, {len(golibs)} Go libraries, {len(texts)} texts, {len(bare)} crates with no licence file")
+print(f"LICENSE-TEXTS.txt: {len(rows)} crates, {len(golibs)} Go libraries, {len(texts)} texts, {len(kept)} crates' texts from their own repositories")
 PY

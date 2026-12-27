@@ -7,8 +7,10 @@ and of what is in its two Go files (reader.wasm, expander.wasm): Go, susynth's
 kit and the Go libraries named below. Then the licence of the samples
 (samples.zip). THIRD-PARTY.md says what was looked at.
 
-Each crate's files are those at the top of its package on crates.io. A text
-that several share is given once, under all their names.
+Each crate's files are those at the top of its package on crates.io. Where a
+package has none, they are from the crate's own repository, at the commit the
+package says it was made from, and that is said. A text that several share is
+given once, under all their names.
 
 The Go libraries, as go.mod names them (of susynth, its kit/ only):
 
@@ -42,33 +44,43 @@ The crates, with the licence each one's own Cargo.toml declares:
   dasp_envelope 0.11.0
     declares MIT OR Apache-2.0; in the engine for Glicol 0.13.4 and 0.13.5
     source: https://crates.io/crates/dasp_envelope/0.11.0 (https://github.com/rustaudio/dasp.git)
+    licence texts: LICENSE-MIT, LICENSE-APACHE from github.com/RustAudio/dasp at 221b81038c52
   dasp_frame 0.11.0
     declares MIT OR Apache-2.0; in the engine for Glicol 0.13.4 and 0.13.5
     source: https://crates.io/crates/dasp_frame/0.11.0 (https://github.com/rustaudio/dasp.git)
+    licence texts: LICENSE-MIT, LICENSE-APACHE from github.com/RustAudio/dasp at 221b81038c52
   dasp_interpolate 0.11.0
     declares MIT OR Apache-2.0; in the engine for Glicol 0.13.4 and 0.13.5
     source: https://crates.io/crates/dasp_interpolate/0.11.0 (https://github.com/rustaudio/dasp.git)
+    licence texts: LICENSE-MIT, LICENSE-APACHE from github.com/RustAudio/dasp at 221b81038c52
   dasp_peak 0.11.0
     declares MIT OR Apache-2.0; in the engine for Glicol 0.13.4 and 0.13.5
     source: https://crates.io/crates/dasp_peak/0.11.0 (https://github.com/rustaudio/dasp.git)
+    licence texts: LICENSE-MIT, LICENSE-APACHE from github.com/RustAudio/dasp at 221b81038c52
   dasp_ring_buffer 0.11.0
     declares MIT OR Apache-2.0; in the engine for Glicol 0.13.4 and 0.13.5
     source: https://crates.io/crates/dasp_ring_buffer/0.11.0 (https://github.com/rustaudio/dasp.git)
+    licence texts: LICENSE-MIT, LICENSE-APACHE from github.com/RustAudio/dasp at 97c3bb9b2363
   dasp_rms 0.11.0
     declares MIT OR Apache-2.0; in the engine for Glicol 0.13.4 and 0.13.5
     source: https://crates.io/crates/dasp_rms/0.11.0 (https://github.com/rustaudio/dasp.git)
+    licence texts: LICENSE-MIT, LICENSE-APACHE from github.com/RustAudio/dasp at 221b81038c52
   dasp_sample 0.11.0
     declares MIT OR Apache-2.0; in the engine for Glicol 0.13.4 and 0.13.5
     source: https://crates.io/crates/dasp_sample/0.11.0 (https://github.com/rustaudio/sample.git)
+    licence texts: LICENSE-MIT, LICENSE-APACHE from github.com/RustAudio/dasp at 97c3bb9b2363
   dasp_signal 0.11.0
     declares MIT OR Apache-2.0; in the engine for Glicol 0.13.4 and 0.13.5
     source: https://crates.io/crates/dasp_signal/0.11.0 (https://github.com/rustaudio/dasp.git)
+    licence texts: LICENSE-MIT, LICENSE-APACHE from github.com/RustAudio/dasp at 221b81038c52
   dasp_slice 0.11.0
     declares MIT OR Apache-2.0; in the engine for Glicol 0.13.4 and 0.13.5
     source: https://crates.io/crates/dasp_slice/0.11.0 (https://github.com/rustaudio/dasp.git)
+    licence texts: LICENSE-MIT, LICENSE-APACHE from github.com/RustAudio/dasp at 221b81038c52
   dasp_window 0.11.1
     declares MIT OR Apache-2.0; in the engine for Glicol 0.13.4 and 0.13.5
     source: https://crates.io/crates/dasp_window/0.11.1 (https://github.com/rustaudio/dasp.git)
+    licence texts: LICENSE-MIT, LICENSE-APACHE from github.com/RustAudio/dasp at e4d535324f8b
   equivalent 1.0.3
     declares Apache-2.0 OR MIT; in the engine for Glicol 0.13.4 and 0.13.5
     source: https://crates.io/crates/equivalent/1.0.3 (https://github.com/indexmap-rs/equivalent)
@@ -157,18 +169,17 @@ The crates, with the licence each one's own Cargo.toml declares:
     declares BSD-2-Clause OR Apache-2.0 OR MIT; in the engine for Glicol 0.13.4 and 0.13.5
     source: https://crates.io/crates/zerocopy/0.8.66 (https://github.com/google/zerocopy)
 
-These crates have no licence file in their package, only what they declare:
+Two more, which the engines' lock file names and which are not linked into them
+(THIRD-PARTY.md says what each is for):
 
-  dasp_envelope 0.11.0: MIT OR Apache-2.0; authors: mitchmindtree
-  dasp_frame 0.11.0: MIT OR Apache-2.0; authors: mitchmindtree
-  dasp_interpolate 0.11.0: MIT OR Apache-2.0; authors: mitchmindtree
-  dasp_peak 0.11.0: MIT OR Apache-2.0; authors: mitchmindtree
-  dasp_ring_buffer 0.11.0: MIT OR Apache-2.0; authors: mitchmindtree
-  dasp_rms 0.11.0: MIT OR Apache-2.0; authors: mitchmindtree
-  dasp_sample 0.11.0: MIT OR Apache-2.0; authors: mitchmindtree
-  dasp_signal 0.11.0: MIT OR Apache-2.0; authors: mitchmindtree
-  dasp_slice 0.11.0: MIT OR Apache-2.0; authors: mitchmindtree
-  dasp_window 0.11.1: MIT OR Apache-2.0; authors: mitchmindtree
+  r-efi 7.2.0
+    declares MIT OR Apache-2.0 OR LGPL-2.1-or-later
+    source: https://crates.io/crates/r-efi/7.2.0 (https://github.com/r-efi/r-efi)
+    licence texts: AUTHORS from github.com/r-efi/r-efi at c0371abfefa6
+  rhai_codegen 3.3.0
+    declares MIT OR Apache-2.0
+    source: https://crates.io/crates/rhai_codegen/3.3.0 (https://github.com/rhaiscript/rhai)
+    licence texts: LICENSE-MIT.txt, LICENSE-APACHE.txt from github.com/rhaiscript/rhai at aaf90906bfa7
 
 The samples in samples.zip, each with the maker of the file it is made from and its licence
 (SAMPLES.md has the links, and what was done to each):
@@ -1930,6 +1941,7 @@ pest_stack_guard 1.0.1: LICENSE-MIT
 portable-atomic 1.15.0: LICENSE-MIT
 rhai 1.27.0: LICENSE-MIT.txt
 thin-vec 0.2.21: LICENSE-MIT
+rhai_codegen 3.3.0: LICENSE-MIT.txt, from github.com/rhaiscript/rhai at aaf90906bfa7
 ==============================================================================
 
 Permission is hereby granted, free of charge, to any
@@ -2079,6 +2091,68 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+==============================================================================
+dasp_envelope 0.11.0: LICENSE-MIT, from github.com/RustAudio/dasp at 221b81038c52
+dasp_frame 0.11.0: LICENSE-MIT, from github.com/RustAudio/dasp at 221b81038c52
+dasp_interpolate 0.11.0: LICENSE-MIT, from github.com/RustAudio/dasp at 221b81038c52
+dasp_peak 0.11.0: LICENSE-MIT, from github.com/RustAudio/dasp at 221b81038c52
+dasp_ring_buffer 0.11.0: LICENSE-MIT, from github.com/RustAudio/dasp at 97c3bb9b2363
+dasp_rms 0.11.0: LICENSE-MIT, from github.com/RustAudio/dasp at 221b81038c52
+dasp_sample 0.11.0: LICENSE-MIT, from github.com/RustAudio/dasp at 97c3bb9b2363
+dasp_signal 0.11.0: LICENSE-MIT, from github.com/RustAudio/dasp at 221b81038c52
+dasp_slice 0.11.0: LICENSE-MIT, from github.com/RustAudio/dasp at 221b81038c52
+dasp_window 0.11.1: LICENSE-MIT, from github.com/RustAudio/dasp at e4d535324f8b
+==============================================================================
+
+The MIT License (MIT)
+
+Copyright (c) 2016 RustAudio Developers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+==============================================================================
+dasp_envelope 0.11.0: LICENSE-APACHE, from github.com/RustAudio/dasp at 221b81038c52
+dasp_frame 0.11.0: LICENSE-APACHE, from github.com/RustAudio/dasp at 221b81038c52
+dasp_interpolate 0.11.0: LICENSE-APACHE, from github.com/RustAudio/dasp at 221b81038c52
+dasp_peak 0.11.0: LICENSE-APACHE, from github.com/RustAudio/dasp at 221b81038c52
+dasp_ring_buffer 0.11.0: LICENSE-APACHE, from github.com/RustAudio/dasp at 97c3bb9b2363
+dasp_rms 0.11.0: LICENSE-APACHE, from github.com/RustAudio/dasp at 221b81038c52
+dasp_sample 0.11.0: LICENSE-APACHE, from github.com/RustAudio/dasp at 97c3bb9b2363
+dasp_signal 0.11.0: LICENSE-APACHE, from github.com/RustAudio/dasp at 221b81038c52
+dasp_slice 0.11.0: LICENSE-APACHE, from github.com/RustAudio/dasp at 221b81038c52
+dasp_window 0.11.1: LICENSE-APACHE, from github.com/RustAudio/dasp at e4d535324f8b
+==============================================================================
+
+Copyright 2016 RustAudio Developers
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
 
 ==============================================================================
 equivalent 1.0.3: LICENSE-MIT
@@ -2787,6 +2861,7 @@ DEALINGS IN THE SOFTWARE.
 ==============================================================================
 portable-atomic 1.15.0: LICENSE-APACHE
 rhai 1.27.0: LICENSE-APACHE.txt
+rhai_codegen 3.3.0: LICENSE-APACHE.txt, from github.com/rhaiscript/rhai at aaf90906bfa7
 ==============================================================================
 
                                  Apache License
@@ -3878,3 +3953,86 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+==============================================================================
+r-efi 7.2.0: AUTHORS, from github.com/r-efi/r-efi at c0371abfefa6
+==============================================================================
+
+LICENSE:
+        This project is triple-licensed under the MIT License, the Apache
+        License, Version 2.0, and the GNU Lesser General Public License,
+        Version 2.1+.
+
+AUTHORS-MIT:
+        Permission is hereby granted, free of charge, to any person obtaining a
+        copy of this software and associated documentation files (the
+        "Software"), to deal in the Software without restriction, including
+        without limitation the rights to use, copy, modify, merge, publish,
+        distribute, sublicense, and/or sell copies of the Software, and to
+        permit persons to whom the Software is furnished to do so, subject to
+        the following conditions:
+
+        The above copyright notice and this permission notice shall be included
+        in all copies or substantial portions of the Software.
+
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+        OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+        MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+        IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+        CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+        TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+        SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+AUTHORS-ASL:
+        Licensed under the Apache License, Version 2.0 (the "License");
+        you may not use this file except in compliance with the License.
+        You may obtain a copy of the License at
+
+                http://www.apache.org/licenses/LICENSE-2.0
+
+        Unless required by applicable law or agreed to in writing, software
+        distributed under the License is distributed on an "AS IS" BASIS,
+        WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+        See the License for the specific language governing permissions and
+        limitations under the License.
+
+AUTHORS-LGPL:
+        This program is free software; you can redistribute it and/or modify it
+        under the terms of the GNU Lesser General Public License as published
+        by the Free Software Foundation; either version 2.1 of the License, or
+        (at your option) any later version.
+
+        This program is distributed in the hope that it will be useful, but
+        WITHOUT ANY WARRANTY; without even the implied warranty of
+        MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+        Lesser General Public License for more details.
+
+        You should have received a copy of the GNU Lesser General Public License
+        along with this program; If not, see <http://www.gnu.org/licenses/>.
+
+COPYRIGHT: (ordered alphabetically)
+        Copyright (C) 2017-2023 Red Hat, Inc.
+        Copyright (C) 2019-2023 Microsoft Corporation
+        Copyright (C) 2022-2023 David Rheinsberg
+
+AUTHORS: (ordered alphabetically)
+        Alan Egerton <eggyal@gmail.com>
+        Alex James <theracermaster@gmail.com>
+        Ayush Singh <ayushsingh1325@gmail.com>
+        Boris-Chengbiao Zhou <bobo1239@web.de>
+        Bret Barkelew <bret@corthon.com>
+        Chris Fernald <chfernal@microsoft.com>
+        Christopher Zurcher <christopher.zurcher@microsoft.com>
+        David Rheinsberg <david@readahead.eu>
+        Dmitry Mostovenko <trueberserker@gmail.com>
+        Enric Balletbo i Serra <eballetb@redhat.com>
+        Hiroki Tokunaga <tokusan441@gmail.com>
+        Joe Richey <joerichey@google.com>
+        John Schock <joschock@microsoft.com>
+        Kat Perez <katperez@microsoft.com>
+        Michael Kubacki <michael.kubacki@microsoft.com>
+        Oliver Smith-Denny <osde@microsoft.com>
+        Richard Wiedenhöft <richard@wiedenhoeft.xyz>
+        Rob Bradford <robert.bradford@intel.com>, <rbradford@rivosinc.com>
+        Tom Gundersen <teg@jklm.no>
+        Trevor Gross <tmgross@umich.edu>
