@@ -1,0 +1,75 @@
+# What is given out in the module's archive and has no entry in the lists of
+# licences here (THIRD-PARTY.md, LICENSE-TEXTS.txt). check-licences.py reads it.
+#
+# A line here is not an entry, and does not say that a thing may be given out. It
+# says that nobody has written down its licence yet, so that the check can fail
+# on anything new. Nothing is added here to make the check pass: write the entry, or
+# leave the thing out. When something gets its entry, or goes, its line goes too.
+#
+# WHAT | what is known of it
+Rust's standard library | in both engines: their bytes name /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std. No list here names it
+allocator-api2 0.2.22 | in the engine for Glicol 0.13.5 only. LICENSE-TEXTS.txt has its licence; THIRD-PARTY.md covers engine/Cargo.lock and not engine/v0135/Cargo.lock
+glicol 0.13.5 | in the engine for Glicol 0.13.5 only. LICENSE-TEXTS.txt has its licence; THIRD-PARTY.md covers engine/Cargo.lock and not engine/v0135/Cargo.lock
+glicol/presets/ | 18 sets carried in reader.wasm, from this repository. No list says whose they are
+glicol/starters/ | 5 sets carried in reader.wasm, from this repository. No list says whose they are
+glicol_parser 0.13.5 | in the engine for Glicol 0.13.5 only. LICENSE-TEXTS.txt has its licence; THIRD-PARTY.md covers engine/Cargo.lock and not engine/v0135/Cargo.lock
+glicol_synth 0.13.5 | in the engine for Glicol 0.13.5 only. LICENSE-TEXTS.txt has its licence; THIRD-PARTY.md covers engine/Cargo.lock and not engine/v0135/Cargo.lock
+hashbrown 0.14.5 | in the engine for Glicol 0.13.5 only. LICENSE-TEXTS.txt has its licence; THIRD-PARTY.md covers engine/Cargo.lock and not engine/v0135/Cargo.lock
+hashbrown 0.17.1, in Rust's standard library | in both engines, by way of Rust's library: their bytes name it. The crate that THIRD-PARTY.md lists is another version
+indexmap 2.15.0 | in the engine for Glicol 0.13.5 only. LICENSE-TEXTS.txt has its licence; THIRD-PARTY.md covers engine/Cargo.lock and not engine/v0135/Cargo.lock
+wasi-libc | in both engines: the C library that Rust links a program for wasm32-wasip1 with. Found by its error messages. No list here names it
+samples.zip | 54 samples from Glicol's repository, which has them from the Dirt-Samples. Nobody states a licence for them (README.md). They are to be replaced
+samples.zip: 808bd.flac | no licence is stated
+samples.zip: 808ch.flac | no licence is stated
+samples.zip: 808clap.flac | no licence is stated
+samples.zip: 808ht.flac | no licence is stated
+samples.zip: 808lt.flac | no licence is stated
+samples.zip: 808oh.flac | no licence is stated
+samples.zip: 808sd.flac | no licence is stated
+samples.zip: bass3.flac | no licence is stated
+samples.zip: bin.flac | no licence is stated
+samples.zip: blip.flac | no licence is stated
+samples.zip: boip.flac | no licence is stated
+samples.zip: bong.flac | no licence is stated
+samples.zip: bpblart.flac | no licence is stated
+samples.zip: can.flac | no licence is stated
+samples.zip: casiohigh.flac | no licence is stated
+samples.zip: casiolow.flac | no licence is stated
+samples.zip: casionoise.flac | no licence is stated
+samples.zip: cb.flac | no licence is stated
+samples.zip: closedhh.flac | no licence is stated
+samples.zip: clubkick.flac | no licence is stated
+samples.zip: crash.flac | no licence is stated
+samples.zip: echo.flac | no licence is stated
+samples.zip: fat808sub.flac | no licence is stated
+samples.zip: giveit.flac | no licence is stated
+samples.zip: glass.flac | no licence is stated
+samples.zip: guitar.flac | no licence is stated
+samples.zip: hit1.flac | no licence is stated
+samples.zip: hit2.flac | no licence is stated
+samples.zip: hit3.flac | no licence is stated
+samples.zip: industrial.flac | no licence is stated
+samples.zip: junglesine.flac | no licence is stated
+samples.zip: kick1.flac | no licence is stated
+samples.zip: kick2.flac | no licence is stated
+samples.zip: latibro.flac | no licence is stated
+samples.zip: moog.flac | no licence is stated
+samples.zip: openhh.flac | no licence is stated
+samples.zip: pad.flac | no licence is stated
+samples.zip: perc1.flac | no licence is stated
+samples.zip: perc2.flac | no licence is stated
+samples.zip: pluck.flac | no licence is stated
+samples.zip: ride.flac | no licence is stated
+samples.zip: rm.flac | no licence is stated
+samples.zip: sax.flac | no licence is stated
+samples.zip: sid.flac | no licence is stated
+samples.zip: snare1.flac | no licence is stated
+samples.zip: snare2.flac | no licence is stated
+samples.zip: stab.flac | no licence is stated
+samples.zip: talk1.flac | no licence is stated
+samples.zip: talk2.flac | no licence is stated
+samples.zip: tink.flac | no licence is stated
+samples.zip: tok.flac | no licence is stated
+samples.zip: ufo.flac | no licence is stated
+samples.zip: whoosh.flac | no licence is stated
+samples.zip: wind.flac | no licence is stated
