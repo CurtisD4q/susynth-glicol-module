@@ -58,10 +58,22 @@ the Classpath Exception. That licence and Sonic Pi's notices are in `licenses/fo
   were read, and the licence texts were not compared with them, but for Glicol's own four
   crates and smartstring. Glicol's four (glicol, glicol_parser, glicol_synth, glicol_macros)
   declare a file and not a name; that file is the MIT licence.
-- **Not confirmed: 12 crates have no licence file in their package at all,** only the
-  declaration: dasp_envelope 0.11.0, dasp_frame 0.11.0, dasp_interpolate 0.11.0, dasp_peak 0.11.0, dasp_ring_buffer 0.11.0, dasp_rms 0.11.0, dasp_sample 0.11.0, dasp_signal 0.11.0, dasp_slice 0.11.0, dasp_window 0.11.1, r-efi 7.2.0, rhai_codegen 3.3.0.
-- **Not confirmed by a second source:** nothing was looked up on crates.io or in the crates'
-  repositories.
+- **12 crates have no file called a licence in their package,** only the declaration. Their texts
+  are in `LICENSE-TEXTS.txt` all the same, each from the crate's own repository, at the commit that
+  its package names as the one it was made from (read on 27 December 2026; `licenses/crates/SOURCES.txt`):
+
+  | Crates | From | What is there |
+  | --- | --- | --- |
+  | dasp_envelope, dasp_frame, dasp_interpolate, dasp_peak, dasp_rms, dasp_signal and dasp_slice 0.11.0 | `github.com/RustAudio/dasp` at `221b8103` | `LICENSE-MIT`, the whole text; `LICENSE-APACHE`, which is the short notice that names the Apache License 2.0 and not its whole text |
+  | dasp_ring_buffer and dasp_sample 0.11.0 | the same at `97c3bb9b` | the same two files |
+  | dasp_window 0.11.1 | the same at `e4d53532` | the same two files |
+  | r-efi 7.2.0 | `github.com/r-efi/r-efi` at `c0371abf` | `AUTHORS`, which has the MIT text whole, the short notices of the other two licences, and the copyright holders. It is in the package too, under that name |
+  | rhai_codegen 3.3.0 | `github.com/rhaiscript/rhai` at `aaf90906` | `LICENSE-MIT.txt`, which names no copyright holder, and `LICENSE-APACHE.txt`, both whole |
+
+  The package of rhai_codegen says that it was made with changes that were not in that commit yet;
+  what they were is not known. For the others it does not say so.
+- **Not confirmed by a second source:** but for these 12, nothing was looked up on crates.io or in the
+  crates' repositories.
 - **"Where it goes" is this list's own reading** of cargo's dependency graph for the target
   the engine is built for (`wasm32-wasip1`), not something cargo states: 45 crates are linked
   into the engine, 16 are used only while building it (macros and build scripts, whose
