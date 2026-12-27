@@ -7,5 +7,3 @@
 # leave the thing out. When something gets its entry, or goes, its line goes too.
 #
 # WHAT | what is known of it
-glicol/presets/ | 18 sets carried in reader.wasm, from this repository. No list says whose they are
-glicol/starters/ | 5 sets carried in reader.wasm, from this repository. No list says whose they are
