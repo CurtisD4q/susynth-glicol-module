@@ -182,10 +182,11 @@ const notes = `
 - **samples-flbass** and **sounds-wavestab**, of the Clean-Samples list
   (https://github.com/tidalcycles/Clean-Samples).
 - **The Meadowlark factory library**'s bass drums, which its maker made with Kickmess.
-- **The Motion Monkey**'s Free Retro Arcade Sounds Pack 1.0.5: “All sounds are original recordings by The
-  Motion Monkey.” The files are from a copy of the pack at
-  https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds, which has the maker's own README.
-- **Ben Burnes**'s Small Can pack, from the same place, with his own README.
+- **The Motion Monkey**'s Free Retro Arcade Sounds Pack 1.0.5. Its maker's own page
+  (https://www.themotionmonkey.co.uk/free-resources/retro-arcade-sounds/), read on 27 December 2026, says
+  that the pack is made by them and is “now under CC0”, and offers the same version. The files here are from a
+  copy of the pack at https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds, with the maker's README.
+  They have not been compared with the maker's own download yet.
 
 ` + "`samples/from/`" + ` has the files as their sources give them, and the table has the SHA-256 of each.
 
@@ -201,6 +202,9 @@ const notes = `
   it does not name.
 - **Sonic Pi's ` + "`loop_amen`" + ` and ` + "`loop_amen_full`" + `**, and what the maker of the first has besides.
 - **samples-cello-plucked**: marked CC0 by the one who packed it, who is not the one who played it.
+- **Ben Burnes's Small Can pack**, which ` + "`can`" + ` was from in 0.5.0. A copy of the pack has a README that
+  says CC0, but the maker's own page for it (https://ben-burnes.gumroad.com/l/MicroPacks), read on 27
+  December 2026, states no licence.
 - **uzu-drumkit**: under the Unlicense as a whole, with parts by several makers.
 - **sampled** (https://github.com/oramics/sampled): “Public Domain” is its own word for drum machines
   recorded by others.

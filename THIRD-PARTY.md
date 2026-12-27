@@ -41,7 +41,7 @@ the Classpath Exception. That licence and Sonic Pi's notices are in `licenses/fo
 **The samples** in `samples.zip` are not this repository's own. Each of the 53 is made from a file its
 maker has put under CC0 1.0, which asks for nobody to be named. `SAMPLES.md` names them all the same,
 sample by sample, with each source's own words and a link. In all they are: ani_music, Bernard Gray,
-Ben Burnes, Billy Messenger, The Black Dog, Halgrimm, IanStarGem, looppool, maqsim, menegass, The Motion
+Billy Messenger, The Black Dog, Halgrimm, IanStarGem, looppool, maqsim, menegass, The Motion
 Monkey, Roberto (for FreePats), Snapper4298, TheEndOfACycle, Toto (uploaded by hullum), Versilian
 Studios LLC and Zach Lannes. The text of CC0 1.0 is in `licenses/CC0-1.0.txt`, and in
 `LICENSE-TEXTS.txt`.
