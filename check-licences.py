@@ -99,8 +99,7 @@ ENGINES = {"engine.wasm": "engine", "engine-0-13-5.wasm": "engine/v0135"}
 for wasm, folder in ENGINES.items():
     tree = run(["cargo", "tree", "--quiet", "--locked", "--target", "wasm32-wasip1",
                 "-e", "normal,no-proc-macro", "--prefix", "none", "-f", "{p}"], cwd=folder)
-    for line in sorted(set(tree.splitlines())):
-        name, version = line.split()[:2]
+    for name, version in sorted({tuple(line.split()[:2]) for line in tree.splitlines()}):
         version = version.lstrip("v")
         if name.startswith("glicol-host"):
             continue  # this repository's own
