@@ -7,14 +7,5 @@
 # leave the thing out. When something gets its entry, or goes, its line goes too.
 #
 # WHAT | what is known of it
-Rust's standard library | in both engines: their bytes name /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std. No list here names it
-allocator-api2 0.2.22 | in the engine for Glicol 0.13.5 only. LICENSE-TEXTS.txt has its licence; THIRD-PARTY.md covers engine/Cargo.lock and not engine/v0135/Cargo.lock
-glicol 0.13.5 | in the engine for Glicol 0.13.5 only. LICENSE-TEXTS.txt has its licence; THIRD-PARTY.md covers engine/Cargo.lock and not engine/v0135/Cargo.lock
 glicol/presets/ | 18 sets carried in reader.wasm, from this repository. No list says whose they are
 glicol/starters/ | 5 sets carried in reader.wasm, from this repository. No list says whose they are
-glicol_parser 0.13.5 | in the engine for Glicol 0.13.5 only. LICENSE-TEXTS.txt has its licence; THIRD-PARTY.md covers engine/Cargo.lock and not engine/v0135/Cargo.lock
-glicol_synth 0.13.5 | in the engine for Glicol 0.13.5 only. LICENSE-TEXTS.txt has its licence; THIRD-PARTY.md covers engine/Cargo.lock and not engine/v0135/Cargo.lock
-hashbrown 0.14.5 | in the engine for Glicol 0.13.5 only. LICENSE-TEXTS.txt has its licence; THIRD-PARTY.md covers engine/Cargo.lock and not engine/v0135/Cargo.lock
-hashbrown 0.17.1, in Rust's standard library | in both engines, by way of Rust's library: their bytes name it. The crate that THIRD-PARTY.md lists is another version
-indexmap 2.15.0 | in the engine for Glicol 0.13.5 only. LICENSE-TEXTS.txt has its licence; THIRD-PARTY.md covers engine/Cargo.lock and not engine/v0135/Cargo.lock
-wasi-libc | in both engines: the C library that Rust links a program for wasm32-wasip1 with. Found by its error messages. No list here names it

@@ -1,0 +1,25 @@
+# The licence texts of what Rust itself puts into engine.wasm and engine-0-13-5.wasm: its
+# standard library, and the C library (wasi-libc) that it links a program for wasm32-wasip1
+# with. Cargo does not name these. license-texts.sh reads this and puts the texts
+# into LICENSE-TEXTS.txt, with those of the crates in crates/Cargo.toml.
+#
+# Each text was fetched on 27 December 2026 from the place named, and is here unchanged;
+# but for four files with NOTICE in the name, which have the notices that stand inside source files:
+# dlmalloc-NOTICE is lines 2 to 5 of the file it is from, mpmc-NOTICE the notice in one file, and
+# the two of maths code say themselves how they were collected. The Rust commit is the one that the two
+# engines name in their own bytes (/rustc/COMMIT/library), and the script stops when they name another. The
+# wasi-libc commit is the one in wasi-sdk 33 (github.com/WebAssembly/wasi-sdk at c10c0507deb3,
+# src/wasi-libc), which that Rust is built with for this target
+# (src/ci/docker/host-x86_64/dist-various-2/Dockerfile in Rust's repository, at the same commit).
+#
+# WHAT | REPOSITORY COMMIT | THE FILE HERE = ITS NAME THERE, ...
+Rust's standard library | github.com/rust-lang/rust 2d8144b7880597b6e6d3dfd63a9a9efae3f533d3 | rust-COPYRIGHT = COPYRIGHT, rust-LICENSE-MIT = LICENSE-MIT, rust-LICENSE-APACHE = LICENSE-APACHE
+Rust's standard library, its Unicode tables | github.com/rust-lang/rust 2d8144b7880597b6e6d3dfd63a9a9efae3f533d3 | Unicode-3.0.txt = LICENSES/Unicode-3.0.txt
+Rust's standard library, compiler-builtins | github.com/rust-lang/rust 2d8144b7880597b6e6d3dfd63a9a9efae3f533d3 | compiler-builtins-LICENSE.txt = library/compiler-builtins/LICENSE.txt, libm-LICENSE.txt = library/compiler-builtins/libm/LICENSE.txt, libm-math-NOTICES = notices in library/compiler-builtins/libm/src/math
+Rust's standard library, its channels (mpmc) | github.com/rust-lang/rust 2d8144b7880597b6e6d3dfd63a9a9efae3f533d3 | mpmc-NOTICE = library/std/src/sync/mpmc/mod.rs
+Rust's standard library, backtrace | github.com/rust-lang/backtrace-rs 28ec93b503bf0410745bc3d571bf3dc1caac3019 | backtrace-LICENSE-MIT = LICENSE-MIT, backtrace-LICENSE-APACHE = LICENSE-APACHE
+wasi-libc | github.com/WebAssembly/wasi-libc 161b3195fc2558d2b1ba3eb9ffae3b2b47407623 | wasi-libc-LICENSE = LICENSE, wasi-libc-LICENSE-MIT = LICENSE-MIT, wasi-libc-LICENSE-APACHE = LICENSE-APACHE, wasi-libc-LICENSE-APACHE-LLVM = LICENSE-APACHE-LLVM
+wasi-libc, musl in it | github.com/WebAssembly/wasi-libc 161b3195fc2558d2b1ba3eb9ffae3b2b47407623 | musl-COPYRIGHT = libc-top-half/musl/COPYRIGHT, musl-math-NOTICES = notices in libc-top-half/musl/src/math
+wasi-libc, cloudlibc in it | github.com/WebAssembly/wasi-libc 161b3195fc2558d2b1ba3eb9ffae3b2b47407623 | cloudlibc-LICENSE = libc-bottom-half/cloudlibc/LICENSE
+wasi-libc, dlmalloc in it | github.com/WebAssembly/wasi-libc 161b3195fc2558d2b1ba3eb9ffae3b2b47407623 | dlmalloc-NOTICE = dlmalloc/src/malloc.c
+wasi-libc, musl-fts in it | github.com/WebAssembly/wasi-libc 161b3195fc2558d2b1ba3eb9ffae3b2b47407623 | musl-fts-COPYING = fts/musl-fts/COPYING
