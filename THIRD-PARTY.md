@@ -182,6 +182,22 @@ Studios LLC and Zach Lannes. The text of CC0 1.0 is in `licenses/CC0-1.0.txt`, a
 | zerocopy | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | crates.io | in the engine |  |
 | zerocopy-derive | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | crates.io | not used for this build |  |
 
+## The sets that `reader.wasm` carries
+
+The Glicol code has 23 short sets inside it. **All are this project's own, under MIT as this repository is** (`LICENSE`).
+Read from the history on 27 December 2026.
+
+| Folder | What | First written in |
+| --- | --- | --- |
+| `glicol/presets/` | 18 presets: `arp-pluck`, `bass-acid`, `bass-pluck`, `bass-reese`, `bass-sub`, `bell-glass`, `drums-808`, `drums-hats`, `drums-kick`, `drums-snare`, `fx-wash`, `keys-electric`, `keys-stab`, `lead-saw`, `lead-soft`, `lead-square`, `pad-drone`, `pad-warm` | `github.com/CurtisD4q/susynth` at `ddccabf`, 18 December 2026 |
+| `glicol/starters/` | 5 starters: `template-ambient`, `template-dnb`, `template-house`, `template-lofi`, `template-techno` | the same at `bd48e2e`, 18 December 2026 |
+
+- **Whose they are:** both commits are by Claude, the AI that this project's owner, Curtis D4Q, has write its code. They
+  say that they add the sets, and name no source. susynth was under MIT then, in its owner's name. The sets came here on
+  25 December 2026 (`2c71a90`), and each file is byte for byte what it first was.
+- **Not Glicol's:** no line of code in them is in Glicol's own repository (`github.com/chaosprint/glicol` at `36873c2`).
+- **They hold no sound.** Five play samples by name (`drums-808`, and the starters but for `template-ambient`): those are in `SAMPLES.md`.
+
 ## The crates that only the second engine has
 
 `engine-0-13-5.wasm` is Glicol 0.13.5, built from `engine/v0135/Cargo.lock`. Its other linked crates
