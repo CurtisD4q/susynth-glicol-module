@@ -4,7 +4,7 @@ Glicol as a module for [susynth](https://github.com/CurtisD4q/susynth): the lang
 folder you add to susynth and take away again, without building susynth.
 
 **susynth needs this module to play `.glicol` sets.** susynth comes with no language of its
-own: until this is added it plays nothing, and says so. This is version 0.4.2 and holds all of
+own: until this is added it plays nothing, and says so. This is version 0.5.0 and holds all of
 Glicol: its reader, what runs a set's JavaScript, its engine, its samples, and the source of
 each.
 
@@ -18,7 +18,7 @@ well.
 ```sh
 git clone https://github.com/CurtisD4q/susynth-glicol-module
 susynth modules add susynth-glicol-module
-susynth modules                                # lists glicol 0.4.2
+susynth modules                                # lists glicol 0.5.0
 susynth modules check glicol my-set.glicol     # its parts and mistakes, read by the module
 susynth modules remove glicol                  # takes it away
 ```
@@ -31,8 +31,8 @@ Or without git, from [its releases](https://github.com/CurtisD4q/susynth-glicol-
 which hold the same as one archive with the licences beside it:
 
 ```sh
-curl -fLO https://github.com/CurtisD4q/susynth-glicol-module/releases/download/v0.4.2/glicol-0.4.2.tar.gz
-tar xzf glicol-0.4.2.tar.gz
+curl -fLO https://github.com/CurtisD4q/susynth-glicol-module/releases/download/v0.5.0/glicol-0.5.0.tar.gz
+tar xzf glicol-0.5.0.tar.gz
 susynth modules add glicol
 ```
 
