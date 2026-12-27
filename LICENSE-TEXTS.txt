@@ -170,6 +170,63 @@ These crates have no licence file in their package, only what they declare:
   dasp_slice 0.11.0: MIT OR Apache-2.0; authors: mitchmindtree
   dasp_window 0.11.1: MIT OR Apache-2.0; authors: mitchmindtree
 
+The samples in samples.zip, each with the maker of the file it is made from and its licence
+(SAMPLES.md has the links, and what was done to each):
+
+  808bd.flac: Billy Messenger, CC0-1.0
+  808ch.flac: Roberto, for FreePats, CC0-1.0
+  808clap.flac: Roberto, for FreePats, CC0-1.0
+  808ht.flac: Roberto, for FreePats, CC0-1.0
+  808lt.flac: Roberto, for FreePats, CC0-1.0
+  808oh.flac: Roberto, for FreePats, CC0-1.0
+  808sd.flac: Roberto, for FreePats, CC0-1.0
+  bass3.flac: Bernard Gray, CC0-1.0
+  bin.flac: Versilian Studios LLC, CC0-1.0
+  blip.flac: looppool, CC0-1.0
+  boip.flac: looppool, CC0-1.0
+  bong.flac: Toto (uploaded by hullum), CC0-1.0
+  bpblart.flac: The Motion Monkey, CC0-1.0
+  can.flac: Ben Burnes, CC0-1.0
+  casiohigh.flac: looppool, CC0-1.0
+  casiolow.flac: looppool, CC0-1.0
+  casionoise.flac: TheEndOfACycle, CC0-1.0
+  cb.flac: Versilian Studios LLC, CC0-1.0
+  closedhh.flac: IanStarGem, CC0-1.0
+  clubkick.flac: Billy Messenger, CC0-1.0
+  crash.flac: Versilian Studios LLC, CC0-1.0
+  echo.flac: Versilian Studios LLC, CC0-1.0
+  fat808sub.flac: Snapper4298, CC0-1.0
+  giveit.flac: The Motion Monkey, CC0-1.0
+  glass.flac: ani_music, CC0-1.0
+  guitar.flac: Roberto, for FreePats, CC0-1.0
+  hit1.flac: The Motion Monkey, CC0-1.0
+  hit2.flac: menegass, CC0-1.0
+  hit3.flac: looppool, CC0-1.0
+  industrial.flac: Toto (uploaded by hullum), CC0-1.0
+  junglesine.flac: ani_music, CC0-1.0
+  kick1.flac: Billy Messenger, CC0-1.0
+  kick2.flac: Billy Messenger, CC0-1.0
+  moog.flac: Roberto, for FreePats, CC0-1.0
+  openhh.flac: Versilian Studios LLC, CC0-1.0
+  pad.flac: The Black Dog, CC0-1.0
+  perc1.flac: Versilian Studios LLC, CC0-1.0
+  perc2.flac: Versilian Studios LLC, CC0-1.0
+  pluck.flac: Bernard Gray, CC0-1.0
+  ride.flac: menegass, CC0-1.0
+  rm.flac: Versilian Studios LLC, CC0-1.0
+  sax.flac: Versilian Studios LLC, CC0-1.0
+  sid.flac: ani_music, CC0-1.0
+  snare1.flac: Versilian Studios LLC, CC0-1.0
+  snare2.flac: menegass, CC0-1.0
+  stab.flac: Zach Lannes, CC0-1.0
+  talk1.flac: The Motion Monkey, CC0-1.0
+  talk2.flac: The Motion Monkey, CC0-1.0
+  tink.flac: Versilian Studios LLC, CC0-1.0
+  tok.flac: menegass, CC0-1.0
+  ufo.flac: maqsim, CC0-1.0
+  whoosh.flac: The Motion Monkey, CC0-1.0
+  wind.flac: Halgrimm, CC0-1.0
+
 ==============================================================================
 Glicol 0.13.4 (glicol, glicol_parser, glicol_synth)
 glicol 0.13.5: LICENSE

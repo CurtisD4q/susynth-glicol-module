@@ -7,8 +7,8 @@
 #
 #   ./license-texts.sh
 #
-# Run it again when engine/Cargo.lock, engine/v0135/Cargo.lock or go.mod
-# changes. It needs cargo, go and Python 3. It fetches the crates the lock
+# Run it again when engine/Cargo.lock, engine/v0135/Cargo.lock, go.mod or
+# samples/samples.tsv changes. It needs cargo, go and Python 3. It fetches the crates the lock
 # files name, checked against them, and the Go libraries, into a folder of its
 # own, and takes Go's two files from the Go that go.mod asks for.
 # GO_LICENSES names another folder with those two, and GO_VENDOR a vendor
@@ -117,6 +117,11 @@ for (name, version), where in sorted(crates.items()):
                 + (f" ({pkg['repository']})" if pkg.get("repository") else "")
                 + ("; changed here: engine/vendor/PATCHES.md" if d.startswith(root) else ""))
 
+# the samples, each with its maker and its licence, from the table they are made by
+samples = [l.rstrip("\n").split("\t") for l in open(f"{root}/samples/samples.tsv", encoding="utf-8")]
+columns = samples.pop(0)
+samples = [dict(zip(columns, l)) for l in samples]
+
 line = "=" * 78
 out = ["""Licences of what is built into the Glicol module for susynth
 Written by license-texts.sh; do not change it by hand.
@@ -133,7 +138,9 @@ that several share is given once, under all their names.
 The Go libraries, as go.mod names them (of susynth, its kit/ only):
 """, "\n".join(golibs), "\nThe crates, with the licence each one's own Cargo.toml declares:\n", "\n".join(rows),
        "\nThese crates have no licence file in their package, only what they declare:\n",
-       "\n".join(bare)]
+       "\n".join(bare),
+       "\nThe samples in samples.zip, each with the maker of the file it is made from and its licence\n(SAMPLES.md has the links, and what was done to each):\n",
+       "\n".join(f"  {s['name']}.flac: {s['maker']}, {s['licence']}" for s in samples)]
 for text, whose in texts:
     out += ["\n" + line, "\n".join(whose), line + "\n", text]
 with open(f"{root}/LICENSE-TEXTS.txt", "w", encoding="utf-8") as f:
