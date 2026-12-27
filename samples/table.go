@@ -186,7 +186,9 @@ const notes = `
   (https://www.themotionmonkey.co.uk/free-resources/retro-arcade-sounds/), read on 27 December 2026, says
   that the pack is made by them and is “now under CC0”, and offers the same version. The files here are from a
   copy of the pack at https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds, with the maker's README.
-  They have not been compared with the maker's own download yet.
+  The owner downloaded the maker's own pack that day (` + "`MMRetroArcadeSoundsPack1_0_5.zip`" + `, SHA-256
+  ` + "`260da5677294af545815ee998f311ad25c37b6d6ad0105c55e26cc34e9aaac8e`" + `), and the six files here are the
+  same as in it, byte for byte.
 
 ` + "`samples/from/`" + ` has the files as their sources give them, and the table has the SHA-256 of each.
 
