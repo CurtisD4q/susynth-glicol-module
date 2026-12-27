@@ -159,6 +159,7 @@ func (s *Set) mistakes() []Mistake {
 			out = append(out, Mistake{u.Line, u.Name + ": no chain called " + u.Key + " to listen to"})
 		}
 	}
+	out = append(out, s.sampleMistakes()...)
 	out = append(out, s.songMistakes()...)
 	out = append(out, s.takeMistakes()...)
 	out = append(out, s.controlMistakes()...)

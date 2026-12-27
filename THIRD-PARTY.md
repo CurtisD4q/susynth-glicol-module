@@ -1,4 +1,4 @@
-# Third-party code in Glicol's engine
+# What others made that is in this module
 
 A list of what is there. It is not legal advice.
 
@@ -33,6 +33,14 @@ The table is copied from Sonic Pi's vowel effect, and is under the licence of th
 not under MIT: the Eclipse Public License 2.0 or, as its Secondary License, GPL 2.0 or later with
 the Classpath Exception. That licence and Sonic Pi's notices are in `licenses/formants.txt`, and in
 `LICENSE-TEXTS.txt`. susynth's `LICENSES.md` says what is known of where the figures come from.
+
+**The samples** in `samples.zip` are not this repository's own. Each of the 53 is made from a file its
+maker has put under CC0 1.0, which asks for nobody to be named. `SAMPLES.md` names them all the same,
+sample by sample, with each source's own words and a link. In all they are: ani_music, Bernard Gray,
+Ben Burnes, Billy Messenger, The Black Dog, Halgrimm, IanStarGem, looppool, maqsim, menegass, The Motion
+Monkey, Roberto (for FreePats), Snapper4298, TheEndOfACycle, Toto (uploaded by hullum), Versilian
+Studios LLC and Zach Lannes. The text of CC0 1.0 is in `licenses/CC0-1.0.txt`, and in
+`LICENSE-TEXTS.txt`.
 
 ## What to look at
 

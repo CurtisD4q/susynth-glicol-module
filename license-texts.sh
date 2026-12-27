@@ -2,12 +2,13 @@
 # license-texts.sh writes LICENSE-TEXTS.txt: the licence files of what is
 # built into this module's files. That is Glicol, this repository's own code,
 # the Rust crates in the two engines, and, in reader.wasm and expander.wasm,
-# Go, susynth's kit and the Go libraries go.mod names.
+# Go, susynth's kit and the Go libraries go.mod names, and the licence of
+# the samples.
 #
 #   ./license-texts.sh
 #
-# Run it again when engine/Cargo.lock, engine/v0135/Cargo.lock or go.mod
-# changes. It needs cargo, go and Python 3. It fetches the crates the lock
+# Run it again when engine/Cargo.lock, engine/v0135/Cargo.lock, go.mod or
+# samples/samples.tsv changes. It needs cargo, go and Python 3. It fetches the crates the lock
 # files name, checked against them, and the Go libraries, into a folder of its
 # own, and takes Go's two files from the Go that go.mod asks for.
 # GO_LICENSES names another folder with those two, and GO_VENDOR a vendor
@@ -67,6 +68,7 @@ for d in ("glicol_parser", "glicol_synth"):
         sys.exit(f"engine/vendor/{d}/LICENSE is no longer the same as glicol's")
 add("this module's own code", f"{root}/LICENSE")
 add("the table of sung vowels' formants in susynth's kit/ (in reader.wasm)", f"{root}/licenses/formants.txt")
+add("the samples in samples.zip (SAMPLES.md names their makers)", f"{root}/licenses/CC0-1.0.txt")
 add("Go's standard library and runtime: LICENSE", f"{golic}/LICENSE")
 add("Go's standard library and runtime: PATENTS", f"{golic}/PATENTS")
 
@@ -141,6 +143,11 @@ for name, version in sorted(kept.keys() - crates.keys()):  # named by the lock f
     others.append(f"  {name} {version}\n    declares {pkg['license']}\n"
                   f"    source: https://crates.io/crates/{name}/{version} ({pkg['repository']})" + add_kept(name, version, d))
 
+# the samples, each with its maker and its licence, from the table they are made by
+samples = [l.rstrip("\n").split("\t") for l in open(f"{root}/samples/samples.tsv", encoding="utf-8")]
+columns = samples.pop(0)
+samples = [dict(zip(columns, l)) for l in samples]
+
 line = "=" * 78
 out = ["""Licences of what is built into the Glicol module for susynth
 Written by license-texts.sh; do not change it by hand.
@@ -148,7 +155,8 @@ Written by license-texts.sh; do not change it by hand.
 What this holds: the licence files of Glicol, of this module's own code, of
 the Rust crates linked into its two engines (engine.wasm, engine-0-13-5.wasm),
 and of what is in its two Go files (reader.wasm, expander.wasm): Go, susynth's
-kit and the Go libraries named below. THIRD-PARTY.md says what was looked at.
+kit and the Go libraries named below. Then the licence of the samples
+(samples.zip). THIRD-PARTY.md says what was looked at.
 
 Each crate's files are those at the top of its package on crates.io. Where a
 package has none, they are from the crate's own repository, at the commit the
@@ -159,7 +167,9 @@ The Go libraries, as go.mod names them (of susynth, its kit/ only):
 """, "\n".join(golibs), "\nThe crates, with the licence each one's own Cargo.toml declares:\n", "\n".join(rows),
        "\nTwo more, which the engines' lock file names and which are not linked into them"
        "\n(THIRD-PARTY.md says what each is for):\n",
-       "\n".join(others)]
+       "\n".join(others),
+       "\nThe samples in samples.zip, each with the maker of the file it is made from and its licence\n(SAMPLES.md has the links, and what was done to each):\n",
+       "\n".join(f"  {s['name']}.flac: {s['maker']}, {s['licence']}" for s in samples)]
 for text, whose in texts:
     out += ["\n" + line, "\n".join(whose), line + "\n", text]
 with open(f"{root}/LICENSE-TEXTS.txt", "w", encoding="utf-8") as f:
