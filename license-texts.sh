@@ -1,14 +1,15 @@
 #!/bin/sh
 # license-texts.sh writes LICENSE-TEXTS.txt: the licence files of what is
 # built into this module's files. That is Glicol, this repository's own code,
-# the Rust crates in the two engines, and, in reader.wasm and expander.wasm,
+# the Rust crates in the two engines, what Rust itself puts into them (its
+# standard library and the C library: licenses/rust), and, in reader.wasm and expander.wasm,
 # Go, susynth's kit and the Go libraries go.mod names, and the licence of
 # the samples.
 #
 #   ./license-texts.sh
 #
-# Run it again when engine/Cargo.lock, engine/v0135/Cargo.lock, go.mod or
-# samples/samples.tsv changes. It needs cargo, go and Python 3. It fetches the crates the lock
+# Run it again when engine/Cargo.lock, engine/v0135/Cargo.lock, the Rust that
+# build.sh names, go.mod or samples/samples.tsv changes. It needs cargo, go and Python 3. It fetches the crates the lock
 # files name, checked against them, and the Go libraries, into a folder of its
 # own, and takes Go's two files from the Go that go.mod asks for.
 # GO_LICENSES names another folder with those two, and GO_VENDOR a vendor
@@ -35,6 +36,11 @@ for d in . v0135; do
 			awk '{ sub(/^v/, "", $2); print $1, $2 }' | sort -u
 	) >"$tmp/tree-$d"
 done
+(
+	cp -R licenses/rust/crates "$tmp/rust-crates"
+	cd "$tmp/rust-crates"
+	cargo vendor --quiet --locked --versioned-dirs "$tmp/crates" --no-delete >/dev/null
+)
 
 python3 -I - "$root" "$tmp" "$golic" "$vendor" <<'PY'
 import json, os, re, sys, tomllib
@@ -114,6 +120,13 @@ def add_kept(name, version, d):
     return f"\n    licence texts: {', '.join(f[1] for f in files)} from {repository} at {commit[:12]}"
 
 
+
+
+def licence_files(d):
+    return [f for f in sorted(os.listdir(d)) if licence.match(f) and os.path.isfile(f"{d}/{f}")]
+
+
+inlibrary = tomllib.load(open(f"{root}/licenses/rust/crates/Cargo.toml", "rb"))["dependencies"]
 rows, others = [], []
 for (name, version), where in sorted(crates.items()):
     if name.startswith("glicol-host") or (name.startswith("glicol") and version == "0.13.4"):
@@ -125,7 +138,7 @@ for (name, version), where in sorted(crates.items()):
     if pkg["version"] != version:
         sys.exit(f"{d} is {name} {pkg['version']}, and the engine has {version}")
     declares = pkg.get("license") or "the file " + pkg["license-file"]
-    files = [f for f in sorted(os.listdir(d)) if licence.match(f) and os.path.isfile(f"{d}/{f}")]
+    files = licence_files(d)
     for f in files:
         add(f"{name} {version}: {f}", f"{d}/{f}")
     texts_from = ""
@@ -138,10 +151,39 @@ for (name, version), where in sorted(crates.items()):
                 + (f" ({pkg['repository']})" if pkg.get("repository") else "")
                 + ("; changed here: engine/vendor/PATCHES.md" if d.startswith(root) else "") + texts_from)
 for name, version in sorted(kept.keys() - crates.keys()):  # named by the lock file, and not linked in
+    if name in inlibrary:  # in Rust's library: below
+        continue
     d = f"{tmp}/crates/{name}-{version}"
     pkg = tomllib.load(open(f"{d}/Cargo.toml", "rb"))["package"]
     others.append(f"  {name} {version}\n    declares {pkg['license']}\n"
                   f"    source: https://crates.io/crates/{name}/{version} ({pkg['repository']})" + add_kept(name, version, d))
+
+# what Rust puts in: the texts in licenses/rust, and the crates its library is built with
+rust, rustcrates = {}, []
+built = {c.decode() for w in ("engine.wasm", "engine-0-13-5.wasm")
+         for c in re.findall(rb"/rustc/([0-9a-f]{40})/library/", open(f"{root}/{w}", "rb").read())}
+for l in open(f"{root}/licenses/rust/SOURCES.txt"):
+    if l.strip() and not l.startswith("#"):
+        what, source, files = (p.strip() for p in l.split("|"))
+        repository, commit = source.split()
+        if repository.endswith("/rust-lang/rust") and built != {commit}:
+            sys.exit(f"the engines were built with Rust {sorted(built)}, and licenses/rust/SOURCES.txt says {commit}")
+        for here, there in (p.split(" = ") for p in files.split(", ")):
+            add(f"{what}: {there}, from {repository} at {commit[:12]}", f"{root}/licenses/rust/{here}")
+        rust[what] = f"  {what}\n    source: {repository} at {commit}"
+for name, v in sorted(inlibrary.items()):
+    version = (v if isinstance(v, str) else v["version"]).lstrip("=")
+    d = f"{tmp}/crates/{name}-{version}"
+    pkg = tomllib.load(open(f"{d}/Cargo.toml", "rb"))["package"]
+    texts_from = ""
+    for f in licence_files(d):
+        add(f"{name} {version}, in Rust's standard library: {f}", f"{d}/{f}")
+    if not licence_files(d):
+        if (name, version) not in kept:
+            sys.exit(f"{name} {version} has no licence file in its package, and licenses/crates/SOURCES.txt does not name it")
+        texts_from = add_kept(name, version, d)
+    rustcrates.append(f"  {name} {version}\n    declares {pkg['license']}\n"
+                      f"    source: https://crates.io/crates/{name}/{version} ({pkg['repository']})" + texts_from)
 
 # the samples, each with its maker and its licence, from the table they are made by
 samples = [l.rstrip("\n").split("\t") for l in open(f"{root}/samples/samples.tsv", encoding="utf-8")]
@@ -155,7 +197,8 @@ Written by license-texts.sh; do not change it by hand.
 What this holds: the licence files of Glicol, of this module's own code, of
 the Rust crates linked into its two engines (engine.wasm, engine-0-13-5.wasm),
 and of what is in its two Go files (reader.wasm, expander.wasm): Go, susynth's
-kit and the Go libraries named below. Then the licence of the samples
+kit and the Go libraries named below, and of what Rust itself puts into the
+two engines: its standard library and the C library. Then the licence of the samples
 (samples.zip). THIRD-PARTY.md says what was looked at.
 
 Each crate's files are those at the top of its package on crates.io. Where a
@@ -168,6 +211,12 @@ The Go libraries, as go.mod names them (of susynth, its kit/ only):
        "\nTwo more, which the engines' lock file names and which are not linked into them"
        "\n(THIRD-PARTY.md says what each is for):\n",
        "\n".join(others),
+       "\nWhat Rust puts into the two engines, which cargo does not name (THIRD-PARTY.md, \"What Rust"
+       "\nitself puts in\"):\n",
+       "\n".join(rust.values()),
+       "\nThe crates Rust's standard library is built with for this kind of program, with the"
+       "\nlicence each one's own Cargo.toml declares:\n",
+       "\n".join(rustcrates),
        "\nThe samples in samples.zip, each with the maker of the file it is made from and its licence\n(SAMPLES.md has the links, and what was done to each):\n",
        "\n".join(f"  {s['name']}.flac: {s['maker']}, {s['licence']}" for s in samples)]
 for text, whose in texts:
