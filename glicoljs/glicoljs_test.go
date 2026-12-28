@@ -73,7 +73,8 @@ func TestPickSample(t *testing.T) {
 		{`sp \##s(8)#`, `sp \blip`}, // wraps round, as % does: 8 % 6
 		{`sp \##s("gui")#`, `sp \guitar`},
 		{`sp \##s("i", "d")#`, `sp \sid`},
-		{`sp \##s("nosuch")#`, `sp \`},
+		{`sp \##s("nosuch")#`, `sp \no_sample_nosuch`},
+		{`sp \##s("No such!", "gui")#`, `sp \no_sample_nosuch_gui`},
 	} {
 		if got := Run(c.in, samples).Code; got != c.want {
 			t.Errorf("%s: %q, want %q", c.in, got, c.want)
@@ -91,6 +92,22 @@ func TestPickSample(t *testing.T) {
 		r := strings.TrimPrefix(Run(`\##s(2, 3)#`, samples).Code, `\`)
 		if r != "blip" && r != "guitar" {
 			t.Fatalf("s(2, 3) gave %q", r)
+		}
+	}
+}
+
+// Where there is no sample for s() to pick, the set still has a name there, one
+// that no sample has, and the person is told.
+func TestNoSampleToPick(t *testing.T) {
+	for in, want := range map[string]string{
+		`s()`: "no_sample", `s(3)`: "no_sample", `s(1, 4)`: "no_sample", `s("in")`: "no_sample_in",
+	} {
+		r := Run("a: seq 60 >> sp \\##"+in+"#", nil)
+		if r.Code != "a: seq 60 >> sp \\"+want {
+			t.Errorf("%s: %q", in, r.Code)
+		}
+		if len(r.Notes) != 1 || !r.Notes[0].Warn || r.Notes[0].Line != 1 || !strings.HasSuffix(r.Notes[0].Text, "it is silent there") {
+			t.Errorf("%s: %+v", in, r.Notes)
 		}
 	}
 }
