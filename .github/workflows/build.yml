@@ -2,7 +2,7 @@ name: build
 
 # Builds the module's files from the source in this repository (build.sh)
 # and, when what it builds is not what is here, commits it: reader.wasm,
-# expander.wasm, engine.wasm, engine-0-13-5.wasm, samples.zip, SAMPLES.md
+# expander.wasm, engine.wasm, engine-0-13-5.wasm
 # and the sums in module.json. So the files are always the ones this workflow built from
 # the source beside them, and anyone can build them again and get the same
 # bytes (ci.yml does, on every push). It runs on a branch, when the source
@@ -16,7 +16,6 @@ on:
       - "reader/**"
       - "expander/**"
       - "engine/**"
-      - "samples/**"
       - "go.mod"
       - "go.sum"
       - "build.sh"
@@ -35,7 +34,7 @@ jobs:
           go-version: "1.26.12"
       - run: ./build.sh
       - run: |
-          git add reader.wasm expander.wasm engine.wasm engine-0-13-5.wasm samples.zip SAMPLES.md module.json
+          git add reader.wasm expander.wasm engine.wasm engine-0-13-5.wasm module.json
           if git diff --cached --quiet; then
             echo "the files here are the ones this source builds"; exit 0
           fi

@@ -6,7 +6,7 @@
 It opens the archive that is given out and looks at what is in it:
 
   - every file at its top
-  - every file inside an archive in it (samples.zip)
+  - every file inside an archive in it, where there is one
   - every Rust crate linked into the two engines
   - what Rust itself puts into them: its library, the crates in that, and
     the C library (these are read out of the .wasm files)

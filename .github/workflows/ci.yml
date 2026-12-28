@@ -6,12 +6,12 @@ name: ci
 #     whose files are not the ones it names.
 #   - the files are built again from the source (build.sh), twice, and are
 #     the files that are here, byte for byte: the reader, what runs a set's
-#     JavaScript, both engines, and the samples.
+#     JavaScript, and both engines.
 #   - it packs into the archive a release holds (pack.sh), and the notes of
 #     that release are of the same version (release-notes.sh).
-#   - the Go source's tests and the engine's tests pass. One of them reads
-#     the table of the samples, and fails if a file in samples.zip has no
-#     row in it, or a row no licence or no link.
+#   - the Go source's tests and the engine's tests pass, and those of the
+#     add-on in addons/: it fails if a sound there has no row in its table, or
+#     a row no licence or no link.
 #   - everything in that archive has an entry in the lists of licences, or is
 #     named in licenses/missing.txt as known to have none (check-licences.py),
 #     and LICENSE-TEXTS.txt is what license-texts.sh writes.
@@ -72,8 +72,8 @@ jobs:
       - name: What was built is what is here
         run: |
           git status --short
-          git diff --exit-code -- reader.wasm expander.wasm engine.wasm engine-0-13-5.wasm samples.zip SAMPLES.md module.json
-          test -z "$(git status --porcelain -- reader.wasm expander.wasm engine.wasm engine-0-13-5.wasm samples.zip SAMPLES.md module.json)"
+          git diff --exit-code -- reader.wasm expander.wasm engine.wasm engine-0-13-5.wasm module.json
+          test -z "$(git status --porcelain -- reader.wasm expander.wasm engine.wasm engine-0-13-5.wasm module.json)"
 
   licences:
     runs-on: ubuntu-latest
@@ -99,11 +99,11 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: "1.26.12"
-      - run: test -z "$(gofmt -l glicol glicoljs reader expander samples)"
+      - run: test -z "$(gofmt -l glicol glicoljs reader expander addons)"
       - run: go vet ./...
       - run: go test -count=1 ./...
       - run: go vet . && go test -count=1 .
-        working-directory: samples
+        working-directory: addons/community-sounds
       - run: rustup toolchain install "$RUST" --profile minimal && rustup default "$RUST"
       - run: cargo test --locked -- --test-threads=1
         working-directory: engine

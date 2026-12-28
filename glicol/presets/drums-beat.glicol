@@ -1,0 +1,4 @@
+// A beat of kick, snare and hats, from Glicol's own drum synths.
+beat_kick: seq 60 _ _ 60 _ _ 60 _ >> bd 0.3 >> mul 0.4
+beat_snare: seq _ 60 _ 60 >> sn 0.15 >> mul 0.27
+beat_hat: seq 60 60 60 60 60 60 60 60 >> hh 0.03 >> mul 0.13

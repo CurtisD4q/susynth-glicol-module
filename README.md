@@ -4,9 +4,9 @@ Glicol as a module for [susynth](https://github.com/CurtisD4q/susynth): the lang
 folder you add to susynth and take away again, without building susynth.
 
 **susynth needs this module to play `.glicol` sets.** susynth comes with no language of its
-own: until this is added it plays nothing, and says so. This is version 0.5.0 and holds all of
-Glicol: its reader, what runs a set's JavaScript, its engine, its samples, and the source of
-each.
+own: until this is added it plays nothing, and says so. This is version 0.6.0 and holds all of
+Glicol: its reader, what runs a set's JavaScript, its engine, and the source of each. It brings no
+samples: see [Samples](#samples).
 
 If you have updated susynth from 1.5.2 or older, which had Glicol inside it, your sets play
 again once you have added this. A set that uses an effect in a comment line (`// keys through
@@ -18,7 +18,7 @@ well.
 ```sh
 git clone https://github.com/CurtisD4q/susynth-glicol-module
 susynth modules add susynth-glicol-module
-susynth modules                                # lists glicol 0.5.0
+susynth modules                                # lists glicol 0.6.0
 susynth modules check glicol my-set.glicol     # its parts and mistakes, read by the module
 susynth modules remove glicol                  # takes it away
 ```
@@ -31,8 +31,8 @@ Or without git, from [its releases](https://github.com/CurtisD4q/susynth-glicol-
 which hold the same as one archive with the licences beside it:
 
 ```sh
-curl -fLO https://github.com/CurtisD4q/susynth-glicol-module/releases/download/v0.5.0/glicol-0.5.0.tar.gz
-tar xzf glicol-0.5.0.tar.gz
+curl -fLO https://github.com/CurtisD4q/susynth-glicol-module/releases/download/v0.6.0/glicol-0.6.0.tar.gz
+tar xzf glicol-0.6.0.tar.gz
 susynth modules add glicol
 ```
 
@@ -45,15 +45,13 @@ susynth modules add glicol
 | `expander.wasm` | what runs a set's JavaScript (between `##` and `#`), as glicol.org does. It is apart from the reader because most of it is a JavaScript engine, and susynth loads it only for a set that has any |
 | `engine.wasm` | Glicol 0.13.4's engine, which makes the sound |
 | `engine-0-13-5.wasm` | Glicol 0.13.5's engine, for a set that asks for it (`// glicol: 0.13.5`) |
-| `samples.zip` | 53 samples, by the names glicol.org gives its own, as FLAC files: `sp \808bd` plays a bass drum, though not the one glicol.org plays |
-| `SAMPLES.md` | where each sample is from: its maker, its licence, a link, and what was done to it |
 | `glicol/`, `glicoljs/`, `reader/`, `expander/` | the Go source of the reader and of what runs JavaScript |
 | `engine/` | the Rust source of the engine: a plain C interface over Glicol (`engine/src`), Glicol 0.13.4 with the changes `engine/vendor/PATCHES.md` lists, and the crates for 0.13.5 and for Glicol's own repository |
-| `samples/` | the files the samples are made from, the table of them (`samples.tsv`), and the Go program that makes `samples.zip` and `SAMPLES.md` from it |
-| `build.sh` | builds the four `.wasm` files and the samples from that source, and writes their sums into `module.json` |
+| `build.sh` | builds the four `.wasm` files from that source, and writes their sums into `module.json` |
 | `pack.sh` | packs the module as a release holds it, with the licences, into `dist/` |
 | `RELEASE-NOTES.md` | the text of the next release; its first line names the version, and `release-notes.sh` checks it |
-| `THIRD-PARTY.md` | what others made that is in here, and its licences: the Rust crates of Glicol's engine, the Go code, the samples |
+| `THIRD-PARTY.md` | what others made that is in here, and its licences: the Rust crates of Glicol's engine, the Go code |
+| `addons/` | sounds by others, which are not in the module or its download: see [Samples](#samples) |
 
 susynth gives the reader and the expander no files, no network, no arguments and no
 environment, bounds their memory and the time they may take, and checks what they answer. The
@@ -130,38 +128,29 @@ in `engine/testdata/events` are kept with what `events` says of them, and `cargo
   with this module.
 - **The source's own tests** run here on every push: the Go tests, and the engine's tests on
   each of the three Glicols.
-- **The samples have been changed since the sound was compared.** The sets among the 76 that use
-  a sample sound different now, and what they give has not been written down again.
+- **Since the sound was compared the samples have gone.** Those of the 76 sets that name one of glicol.org's
+  samples do not have it now.
 - Not tested: any system but Linux on x86-64, and a build of these files on another system.
-  Nobody has listened to the new samples.
 
-## The samples
+## Samples
 
-`samples.zip` holds 53 samples under the names glicol.org gives its own, so that a Glicol set
-finds them: `sp \808bd`, `sp \guitar`. **They are not glicol.org's sounds.** Those come from
-Dirt-Samples, which states no licence for them, and earlier versions of this module (0.4.2 and
-older) carried them. Each has been replaced by a sound of its kind, near it in length, level and
-pitch, whose maker has put it under
-[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). A set that uses samples sounds
-different for it, and different from the same set at glicol.org.
+**The module brings no samples.** glicol.org's own (`\808bd`, `\guitar` and the other 52) come from
+Dirt-Samples, which states no licence for them. No other sound is put in the place of one: susynth says of a set
+that names one that there is no sample called that. Versions 0.4.2 and older had glicol.org's, and 0.5.0
+had other sounds under their names.
 
-[`SAMPLES.md`](SAMPLES.md) has a row for each: the file it is from, its maker, its licence in the
-source's own words, a link, what was done to it, and how it differs from the one before. Some are
-not what the name says: `\moog`, `\sid` and the three `\casio…` are other synthesizers' sounds,
-and `\giveit` is a voice that says something else.
+A set plays:
 
-One of the 54 names is not here: `\latibro`. What it was is not known, so nothing could take its
-place. A set that names it does not play until you have a folder of that name among your own
-samples. The module says so of the set: `susynth modules check glicol my-set.glicol`.
-
-To change a sample: put its file in `samples/from/`, change its row in `samples/samples.tsv`, and
-run `./build.sh samples`. A row without a maker, a licence, its words or a link is refused, and so
-is a licence other than CC0 1.0. The archive is the same file every time it is made: the files in
-order of name, stored as they are, with one fixed date.
+- **Glicol's own drums**, which are synths and need no file: `bd`, `sn` and `hh`.
+- **Your own files**, from susynth's samples folder: `kick.wav` there is `sp \kick`. A folder of files called
+  `808bd` is `sp \808bd`.
+- **An add-on**, if you add it: [`addons/community-sounds/`](addons/community-sounds) has 25 sounds by four
+  makers outside Glicol, each under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and under a
+  name of its own. Its page says who made each, and how to add them.
 
 ## Licence
 
 MIT, the licence Glicol itself has: see `LICENSE`. Glicol is by its own authors, under
 their MIT licence. One table of figures in `reader.wasm`, the sung vowels' formants, is Sonic
-Pi's, under the Eclipse Public License 2.0: `THIRD-PARTY.md` says where it is from. The samples
-are under CC0 1.0, by the makers `SAMPLES.md` names.
+Pi's, under the Eclipse Public License 2.0: `THIRD-PARTY.md` says where it is from. The sounds
+in `addons/` are others', under CC0 1.0: the page beside them names each maker.

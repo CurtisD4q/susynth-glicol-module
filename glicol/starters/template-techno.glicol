@@ -2,10 +2,10 @@
 // itself, over a hard kick. Try other numbers in ~sweep, or other notes.
 // bpm 132
 
-kick: seq 60 60 60 60 >> sp \kick1 >> mul 1.5
-hat: seq _60 _60 _60 _60 >> sp \closedhh >> mul 0.9
-ride: seq 60 60 60 60 60 60 60 60 >> sp \808ch >> mul 0.2
-clap: seq _ 60 _ 60 >> sp \808sd >> mul 0.45
+kick: seq 60 60 60 60 >> bd 0.2 >> mul 0.4
+hat: seq _60 _60 _60 _60 >> hh 0.05 >> mul 0.2
+tick: seq 60 60 60 60 60 60 60 60 >> hh 0.02 >> mul 0.1
+snare: seq _ 60 _ 60 >> sn 0.15 >> mul 0.24
 
 // --- the acid line: a saw through a filter that ~sweep moves.
 // ~sweep is a slow sine: mul is how far it moves, add where its middle is ---
