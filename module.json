@@ -16,7 +16,7 @@
     },
     "expander": {
       "name": "expander.wasm",
-      "sha256": "a4d7c2ee0fd83a50164c1aace63a94fa9abf0cda14559294e7cae46765db9b17"
+      "sha256": "f6885afb922bb887861ddc4cee6d92483f225357cff34703c76b461b9ec9bf73"
     },
     "engine": {
       "name": "engine.wasm",

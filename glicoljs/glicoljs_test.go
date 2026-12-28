@@ -112,6 +112,28 @@ func TestNoSampleToPick(t *testing.T) {
 	}
 }
 
+// A block that has chains in it and returns nothing is said to give nothing; one
+// that sets things up, or returns, is not.
+func TestABlockThatGivesNothing(t *testing.T) {
+	for code, want := range map[string]int{
+		"o: sin 440\n##\nvar t = \"\";\nfor (var i = 0; i < 3; i++) t += \"c\" + i + \": sin 110 >> mul 0.1\";\nt;\n#": 2,
+		"##var t = \"a: sin 110 >> mul 0.1\"; return t#":                                                               0,
+		"##var base = 110; window.base = base;#\na: sin 440":                                                           0,
+		"##setBPM(100)#\na: sin 440":                                                                                   0,
+		"##[1].map(i => \"a: sin 110 >> mul 0.1\").join()#":                                                            0,
+	} {
+		line := 0
+		for _, n := range Run(code, samples).Notes {
+			if n.Warn {
+				line = n.Line
+			}
+		}
+		if line != want {
+			t.Errorf("%s\nis warned of on line %d, want %d", code, line, want)
+		}
+	}
+}
+
 func TestWarnsWithTheLine(t *testing.T) {
 	r := Run("o: sin 440\n\np: sin ##nosuch#", samples)
 	if len(r.Notes) != 1 || !r.Notes[0].Warn || r.Notes[0].Line != 3 || !strings.Contains(r.Notes[0].Text, "nosuch") {

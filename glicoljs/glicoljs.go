@@ -31,6 +31,8 @@ import (
 )
 
 // piece is glicol.org's own pattern: /(##.*?#)/s
+var returns = regexp.MustCompile(`\breturn\b`)
+
 var piece = regexp.MustCompile(`(?s)##.*?#`)
 
 // Limit is how long one run's JavaScript may take, all pieces together.
@@ -184,6 +186,11 @@ func (r *runner) piece(p string) string {
 		return ""
 	}
 	if v == nil || goja.IsUndefined(v) {
+		// as on glicol.org, which says nothing of it: the chains it was to
+		// write are not there. A block that only sets things up has no code in it
+		if strings.Contains(body, ">>") && !returns.MatchString(body) {
+			r.say(true, "this ##...# has code in it and gives none, so nothing of it is heard: a block of several statements gives what it says to return")
+		}
 		return ""
 	}
 	if out := v.String(); len(out) <= maxValue {
