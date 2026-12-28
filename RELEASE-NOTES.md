@@ -42,6 +42,12 @@ with JavaScript is read.
   `template-house`, `template-techno`, `template-dnb`, `template-lofi`, and `drums-808`, which is now called
   `drums-beat`. A starter that susynth has put in your sets folder already stays as it is.
 
+- **A plan's drums are Glicol's own**, with a susynth later than 2.0.3: `kick` is `bd`, `snare` is `sn`, and `hat`,
+  `closed hat` and `open hat` are `hh`, let ring for 0.03 or 0.15 seconds. For any other drum word Glicol has no
+  sound of its own. susynth plays a sample of yours by that name, and where there is none it says what to do.
+- **`s("word")` where no sample has the word in its name** gives a name that no sample has, so the set plays, silent there, and says so.
+  It gave nothing, and the set was refused.
+
 A set that uses no samples plays as it did: the engine is the same file as in 0.5.0.
 
 ## What it is
