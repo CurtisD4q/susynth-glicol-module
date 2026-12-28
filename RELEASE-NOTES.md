@@ -47,6 +47,7 @@ with JavaScript is read.
   sound of its own. susynth plays a sample of yours by that name, and where there is none it says what to do.
 - **`s("word")` where no sample has the word in its name** gives a name that no sample has, so the set plays, silent there, and says so.
   It gave nothing, and the set was refused.
+- **A `##...#` block with chains in it that returns nothing** is said to give nothing. It was left out without a word.
 
 A set that uses no samples plays as it did: the engine is the same file as in 0.5.0.
 
