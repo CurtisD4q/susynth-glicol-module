@@ -1,0 +1,9 @@
+# What is given out in the module's archive and has no entry in the lists of
+# licences here (THIRD-PARTY.md, LICENSE-TEXTS.txt). check-licences.py reads it.
+#
+# A line here is not an entry, and does not say that a thing may be given out. It
+# says that nobody has written down its licence yet, so that the check can fail
+# on anything new. Nothing is added here to make the check pass: write the entry, or
+# leave the thing out. When something gets its entry, or goes, its line goes too.
+#
+# WHAT | what is known of it

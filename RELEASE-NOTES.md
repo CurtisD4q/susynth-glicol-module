@@ -1,4 +1,4 @@
-# Glicol module 0.4.2
+# Glicol module 0.6.0
 
 > **susynth needs this module to play `.glicol` sets.** susynth comes with no language of its
 > own. If you have updated susynth from 1.5.2 or older, your sets play again once you have
@@ -6,10 +6,10 @@
 
 ## Add it
 
-Download `glicol-0.4.2.tar.gz` from this release, then:
+Download `glicol-0.6.0.tar.gz` from this release, then:
 
 ```
-tar xzf glicol-0.4.2.tar.gz
+tar xzf glicol-0.6.0.tar.gz
 susynth modules add glicol
 ```
 
@@ -24,26 +24,25 @@ Then start susynth again. If you added an older version of this module, write
 `susynth modules add -replace` in place of `susynth modules add`. The folder and the download can
 then be deleted.
 
-It is about 36 MB (a download of about 10 MB, or 14 MB by `git clone`). susynth keeps about 40 MB
+It is about 34 MB (a download of about 8 MB). susynth keeps about 40 MB
 more of it compiled for your computer, made the first time it is used, and 75 MB more once a set
 with JavaScript is read.
 
-## New since 0.4.1
+## New since 0.5.0
 
-- A set that uses `mix ~t..` (every chain whose name begins so) can be mixed out. It was
-  refused, with "there is no chain called ~t..".
-- While two sets are mixed, a `mix ~m..` of the new set takes none of the old set's chains, and a
-  key of the new set's section moves none of the notes the old set picks from a `~a`.
-- A set with swing or humanise whose `seq` picks notes from a chain (`~n: choose 72 75`) can be
-  mixed out, and so can one that writes `~n_60`. Both were refused, with "there is no chain
-  called ~n".
-- A song is made ready many times sooner, and the keys wait less at Alt+Enter: for one of 48
-  sections and 28 chains up to 30 seconds before, and about 1 now. A song of 128 sections and
-  34 chains plays with all its chords, patterns and drums, and the keys wait about 2.
-- Limits for sections. A set past them plays as it is written, and is told what there is too
-  much of: sections, chords and patterns, or the drummer's notes.
+- **The module brings no samples any more.** Only sounds from Glicol's own source would be put in it, and
+  those (`\808bd`, `\guitar` and the rest) come from Dirt-Samples, which states no licence. No other sound stands in
+  for one: a set that names one is told that there is no such sample. To hear such a set, put a sound of
+  your own, called what the set calls it, in susynth's samples folder.
+- **25 of the sounds of 0.5.0 are an add-on**, by four makers, each under
+  CC0 1.0, now under names of their own. They are not in this download. They are in the repository, in
+  [`addons/community-sounds`](https://github.com/CurtisD4q/susynth-glicol-module/tree/main/addons/community-sounds),
+  with who made each and how to add them.
+- **Four of the starter sets and a preset** played samples and now play Glicol's own drum synths, so they sound different:
+  `template-house`, `template-techno`, `template-dnb`, `template-lofi`, and `drums-808`, which is now called
+  `drums-beat`. A starter that susynth has put in your sets folder already stays as it is.
 
-Every set plays the same sound as with 0.4.1.
+A set that uses no samples plays as it did: the engine is the same file as in 0.5.0.
 
 ## What it is
 
@@ -52,11 +51,9 @@ All of [Glicol](https://glicol.org) for susynth, in one folder:
 - **the language**: it reads a set, says what is wrong in it, and answers what the editor asks;
 - **the engine** that makes the sound: Glicol 0.13.4, the release glicol.org runs, and 0.13.5
   for a set that asks for it (`// glicol: 0.13.5`);
-- **what runs a set's JavaScript** (between `##` and `#`), as glicol.org does;
-- **Glicol's 54 samples**, by the names glicol.org gives them (`sp \808bd`).
+- **what runs a set's JavaScript** (between `##` and `#`), as glicol.org does.
 
-Sets sound exactly as they did when Glicol was inside susynth: 76 sets were rendered both ways
-and are the same, sample for sample (on Linux, x86-64).
+A set with no samples sounds exactly as it did when Glicol was inside susynth.
 
 It holds no effects: `// keys through reverb` needs the
 [Sonic Pi module](https://github.com/CurtisD4q/susynth-sonicpi-module) as well.
@@ -65,6 +62,9 @@ It holds no effects: `// keys through reverb` needs the
 
 susynth 2.0.0 or newer. Version 1.5.2 and older have Glicol
 inside them, know no modules, and need nothing from here.
+
+susynth 2.0.3 and older say of a set that names one of glicol.org's samples that the glicol module "is not
+added". It is added: the sample is what is not there.
 
 ## Is it safe to add?
 
@@ -75,8 +75,7 @@ who made the module.
 
 ## Licence
 
-MIT, as Glicol is; Glicol is by Qichao Lan and its other authors. **No licence is stated for the
-samples** by those who made them: the README says where they come from. One table of
+MIT, as Glicol is; Glicol is by Qichao Lan and its other authors. One table of
 figures in the reader, for sung vowels, is copied from Sonic Pi and is under the Eclipse Public
 License 2.0. `THIRD-PARTY.md` says more of it, and lists the Rust crates in the engine.
 
@@ -84,6 +83,7 @@ License 2.0. `THIRD-PARTY.md` says more of it, and lists the Rust crates in the 
 
 - Any system but Linux on x86-64. On arm64, under emulation, 24 of the 76 sets were not the
   same to the last sample.
-- One set, `glass_circuit`, has been listened to.
+- One set, `glass_circuit`, has been listened to. Nobody has listened to the changed starter sets, or to the
+  sounds of the add-on: their levels were measured.
 - The download itself. An archive made the same way was tried before this release was out, and
   susynth took it.

@@ -255,6 +255,11 @@ func (s *Set) moved(q seqNode, bpm float64) []float64 {
 		if g.Human > 0 && bpm > 0 && q.speed > 0 && q.whole {
 			round := 240 / bpm / q.speed // seconds
 			t += (2*chance(q.chain, i, "time") - 1) * g.Human / 1000 / round
+			if t < 0 && len(s.Song.Sections) > 0 {
+				// before the seq begins is the end of the time round before it, and
+				// in a song that can be another section's: its chords, or silence
+				t = 0
+			}
 		}
 		t -= math.Floor(t)
 		out[i] = t

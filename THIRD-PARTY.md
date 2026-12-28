@@ -1,4 +1,4 @@
-# Third-party code in Glicol's engine
+# What others made that is in this module
 
 A list of what is there. It is not legal advice.
 
@@ -11,6 +11,10 @@ everything it is built with. The list was made from that lock file as susynth he
 commit `1c29860`, and the crates are the same here. One of them, aHash, is kept beside the
 engine with one change (`engine/vendor/ahash`, `engine/vendor/PATCHES.md`); it is under the
 MIT or Apache-2.0 licence, at its taker's choice, and its licence files are with it.
+
+The second engine, `engine-0-13-5.wasm`, is built with the same crates but for a few: see "The
+crates that only the second engine has". Rust puts its own library and a C library into both, which
+no lock file names: see "What Rust itself puts in".
 
 **The Go code** in `reader.wasm` and `expander.wasm` is not in the list below. Besides this
 repository's own source (MIT) and Go's library (BSD-3-Clause), it is:
@@ -33,6 +37,10 @@ The table is copied from Sonic Pi's vowel effect, and is under the licence of th
 not under MIT: the Eclipse Public License 2.0 or, as its Secondary License, GPL 2.0 or later with
 the Classpath Exception. That licence and Sonic Pi's notices are in `licenses/formants.txt`, and in
 `LICENSE-TEXTS.txt`. susynth's `LICENSES.md` says what is known of where the figures come from.
+
+**There are no samples in the module.** `addons/community-sounds/` has 25 sounds that others have put under
+CC0 1.0. They are in this repository only: no add-on is in the module or in its download. Its `README.md`
+names each sound's maker, with the source's own words and a link, and has the text of CC0 1.0 beside it.
 
 ## What to look at
 
@@ -58,10 +66,22 @@ the Classpath Exception. That licence and Sonic Pi's notices are in `licenses/fo
   were read, and the licence texts were not compared with them, but for Glicol's own four
   crates and smartstring. Glicol's four (glicol, glicol_parser, glicol_synth, glicol_macros)
   declare a file and not a name; that file is the MIT licence.
-- **Not confirmed: 12 crates have no licence file in their package at all,** only the
-  declaration: dasp_envelope 0.11.0, dasp_frame 0.11.0, dasp_interpolate 0.11.0, dasp_peak 0.11.0, dasp_ring_buffer 0.11.0, dasp_rms 0.11.0, dasp_sample 0.11.0, dasp_signal 0.11.0, dasp_slice 0.11.0, dasp_window 0.11.1, r-efi 7.2.0, rhai_codegen 3.3.0.
-- **Not confirmed by a second source:** nothing was looked up on crates.io or in the crates'
-  repositories.
+- **12 crates have no file called a licence in their package,** only the declaration. Their texts
+  are in `LICENSE-TEXTS.txt` all the same, each from the crate's own repository, at the commit that
+  its package names as the one it was made from (read on 27 December 2026; `licenses/crates/SOURCES.txt`):
+
+  | Crates | From | What is there |
+  | --- | --- | --- |
+  | dasp_envelope, dasp_frame, dasp_interpolate, dasp_peak, dasp_rms, dasp_signal and dasp_slice 0.11.0 | `github.com/RustAudio/dasp` at `221b8103` | `LICENSE-MIT`, the whole text; `LICENSE-APACHE`, which is the short notice that names the Apache License 2.0 and not its whole text |
+  | dasp_ring_buffer and dasp_sample 0.11.0 | the same at `97c3bb9b` | the same two files |
+  | dasp_window 0.11.1 | the same at `e4d53532` | the same two files |
+  | r-efi 7.2.0 | `github.com/r-efi/r-efi` at `c0371abf` | `AUTHORS`, which has the MIT text whole, the short notices of the other two licences, and the copyright holders. It is in the package too, under that name |
+  | rhai_codegen 3.3.0 | `github.com/rhaiscript/rhai` at `aaf90906` | `LICENSE-MIT.txt`, which names no copyright holder, and `LICENSE-APACHE.txt`, both whole |
+
+  The package of rhai_codegen says that it was made with changes that were not in that commit yet;
+  what they were is not known. For the others it does not say so.
+- **Not confirmed by a second source:** but for these 12, nothing was looked up on crates.io or in the
+  crates' repositories.
 - **"Where it goes" is this list's own reading** of cargo's dependency graph for the target
   the engine is built for (`wasm32-wasip1`), not something cargo states: 45 crates are linked
   into the engine, 16 are used only while building it (macros and build scripts, whose
@@ -157,3 +177,91 @@ the Classpath Exception. That licence and Sonic Pi's notices are in `licenses/fo
 | windows-sys | 0.61.2 | MIT OR Apache-2.0 | crates.io | not used for this build |  |
 | zerocopy | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | crates.io | in the engine |  |
 | zerocopy-derive | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | crates.io | not used for this build |  |
+
+## The sets that `reader.wasm` carries
+
+The Glicol code has 23 short sets inside it. **All are this project's own, under MIT as this repository is** (`LICENSE`).
+Read from the history on 27 December 2026.
+
+| Folder | What | First written in |
+| --- | --- | --- |
+| `glicol/presets/` | 18 presets: `arp-pluck`, `bass-acid`, `bass-pluck`, `bass-reese`, `bass-sub`, `bell-glass`, `drums-beat`, `drums-hats`, `drums-kick`, `drums-snare`, `fx-wash`, `keys-electric`, `keys-stab`, `lead-saw`, `lead-soft`, `lead-square`, `pad-drone`, `pad-warm` | `github.com/CurtisD4q/susynth` at `ddccabf`, 18 December 2026 |
+| `glicol/starters/` | 5 starters: `template-ambient`, `template-dnb`, `template-house`, `template-lofi`, `template-techno` | the same at `bd48e2e`, 18 December 2026 |
+
+- **Whose they are:** both commits are by Claude, the AI that this project's owner, Curtis D4Q, has write its code. They
+  say that they add the sets, and name no source. susynth was under MIT then, in its owner's name. The sets came here on
+  25 December 2026 (`2c71a90`), each file byte for byte what it first was. On 28 December 2026 the five that played
+  samples (`drums-beat`, which was `drums-808`, and the starters but for `template-ambient`) were changed here, by Claude too, to
+  play Glicol's own drum synths.
+- **Not Glicol's:** no line of code in them is in Glicol's own repository (`github.com/chaosprint/glicol` at `36873c2`).
+- **They hold no sound, and name none:** they play Glicol's own synths.
+
+## The crates that only the second engine has
+
+`engine-0-13-5.wasm` is Glicol 0.13.5, built from `engine/v0135/Cargo.lock`. Its other linked crates
+are in the table above, at the same versions. These six are not. Read on 27 December 2026: each package has the SHA-256
+that lock file names, and the licence files are in it.
+
+| Crate | Version | Licence, as declared | From | Where it goes | Note |
+| --- | --- | --- | --- | --- | --- |
+| allocator-api2 | 0.2.22 | MIT OR Apache-2.0 | crates.io | in the second engine | its MIT file names no holder; its `Cargo.toml` names Zakarum as author |
+| glicol | 0.13.5 | MIT (its `LICENSE` file) | crates.io | in the second engine | the same file, byte for byte, as 0.13.4's: copyright 2020-present Qichao Lan |
+| glicol_parser | 0.13.5 | MIT (its `LICENSE` file) | crates.io | in the second engine | the same |
+| glicol_synth | 0.13.5 | MIT (its `LICENSE` file) | crates.io | in the second engine | the same |
+| hashbrown | 0.14.5 | MIT OR Apache-2.0 | crates.io | in the second engine | copyright 2016 Amanieu d'Antras |
+| indexmap | 2.15.0 | Apache-2.0 OR MIT | crates.io | in the second engine | its MIT file says "Copyright (c) 2016--2017" and no name |
+
+That lock file also names autocfg 1.5.2, cc 1.14.0 and find-msvc-tools 0.1.18, where the first has other
+versions. They are not linked in.
+
+## What Rust itself puts in
+
+Both engines are built with Rust 1.97.0 for `wasm32-wasip1`. Two things go in that way which are no crate of
+the engines'. Their sources were read on 27 December 2026; the texts are in `licenses/rust/`, with the exact place of
+each in `SOURCES.txt` there, and in `LICENSE-TEXTS.txt`.
+
+**Rust's standard library**, from `github.com/rust-lang/rust` at `2d8144b7`, the commit that both files name in their own bytes.
+It is under MIT or Apache-2.0, at its taker's choice, as its `COPYRIGHT` says, except for these parts of it:
+
+| Part | Licence | Holder |
+| --- | --- | --- |
+| its tables of Unicode (`core/src/unicode/unicode_data.rs`) | Unicode-3.0 | Unicode, Inc. |
+| `compiler-builtins`, which has what a processor cannot do by itself | MIT and Apache-2.0 with the LLVM exception, both, by its `LICENSE.txt` | LLVM's contributors and Rust's |
+| `libm` in it, the maths | MIT; some files keep notices of their own (Sun Microsystems, David Schultz, Alexei Sibidanov), each a free one | Jorge Aparicio, and musl's |
+| its channels (`std/src/sync/mpmc`) | MIT or Apache-2.0 | the Crossbeam developers |
+| `backtrace` | MIT or Apache-2.0 | Alex Crichton and Rust's developers |
+
+That library is built with 11 crates for this kind of program. Cargo listed them from the library's own source, and each
+package has the SHA-256 that Rust's own lock file names:
+
+| Crate | Version | Licence, as declared | Is it in the engines |
+| --- | --- | --- | --- |
+| hashbrown | 0.17.1 | MIT OR Apache-2.0 | yes: both files name it |
+| cfg-if | 1.0.4 | MIT OR Apache-2.0 | not known |
+| libc | 0.2.185 | MIT OR Apache-2.0 | not known |
+| rustc-demangle | 0.1.27 | MIT/Apache-2.0 | not known |
+| wasip1 | 1.0.0 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | not known. Its package has no licence file: the texts are from `github.com/bytecodealliance/wasi` at `e55b3b02`, the commit it names |
+| addr2line | 0.25.1 | Apache-2.0 OR MIT | not likely: used only to read a program's debug information, which the library does not do on this target |
+| adler2 | 2.0.1 | 0BSD OR MIT OR Apache-2.0 | the same |
+| gimli | 0.32.3 | MIT OR Apache-2.0 | the same |
+| memchr | 2.7.6 | Unlicense OR MIT | the same |
+| miniz_oxide | 0.8.9 | MIT OR Zlib OR Apache-2.0 | the same |
+| object | 0.37.3 | Apache-2.0 OR MIT | the same |
+
+**wasi-libc**, the C library that Rust links such a program with, from `github.com/WebAssembly/wasi-libc` at `161b3195`. That is the
+one in wasi-sdk 33, which Rust's own recipe for this release names
+(`src/ci/docker/host-x86_64/dist-various-2/Dockerfile`). As a whole it is under MIT, Apache-2.0, or Apache-2.0 with the LLVM
+exception. Its `LICENSE` names the parts that others made:
+
+| Part | Licence | Holder |
+| --- | --- | --- |
+| `musl`, most of it | MIT. Files of its maths code keep notices of their own, each a free one that asks to be kept | Rich Felker and others; in the maths: Sun Microsystems, Arm, Stephen L. Moshier, David Schultz, Steven G. Kargl, Bruce D. Evans |
+| `cloudlibc` | BSD-2-Clause | Nuxi and contributors |
+| `dlmalloc`, which hands out memory | public domain, by CC0 1.0 | Doug Lea |
+| `musl-fts` | BSD-3-Clause | the Regents of the University of California |
+| `emmalloc` | MIT | the Emscripten authors. It is another choice in place of `dlmalloc`, and is not in this one |
+
+**What is not known of these two.** The names of functions are taken out of the engines, so which files of the two libraries
+are in them cannot be read from the bytes. All of it is listed, but for `emmalloc`. That wasi-libc is in them is
+known by its table of error messages; which version it is, by Rust's recipe, and not by the bytes. The notices inside musl's code outside its maths (its `crypt`, `regex`, `complex` and
+code for other processors) were read, and are free ones too; they are not in `LICENSE-TEXTS.txt`, as Glicol has no use for that code.
