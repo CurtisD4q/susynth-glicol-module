@@ -12,11 +12,11 @@
   "files": {
     "reader": {
       "name": "reader.wasm",
-      "sha256": "a0f5a46be7b6752cae1fea7a943b37957b43028208aaaeca04fb11bba4dfe5a5"
+      "sha256": "112c0fd6bebeffe9bc276654f65f5bf9a088152d55864843edff624181320b3a"
     },
     "expander": {
       "name": "expander.wasm",
-      "sha256": "eb5259be7604447c5f9308f4e88dd81ec3ed48c8988a7e20b8f1e6d4ab6c04a7"
+      "sha256": "f6885afb922bb887861ddc4cee6d92483f225357cff34703c76b461b9ec9bf73"
     },
     "engine": {
       "name": "engine.wasm",

@@ -14,7 +14,7 @@ given once, under all their names.
 
 The Go libraries, as go.mod names them (of susynth, its kit/ only):
 
-  github.com/CurtisD4q/susynth v1.5.3-0.20261226133348-55a6e21135fa
+  github.com/CurtisD4q/susynth v1.5.3-0.20261228201104-09078e253928
   github.com/dlclark/regexp2/v2 v2.15.1
   github.com/dop251/goja v0.0.0-20261220122146-9812e7653544
   github.com/go-sourcemap/sourcemap v2.1.4+incompatible
@@ -299,7 +299,7 @@ SOFTWARE.
 
 ==============================================================================
 the table of sung vowels' formants in susynth's kit/ (in reader.wasm)
-github.com/CurtisD4q/susynth v1.5.3-0.20261226133348-55a6e21135fa: kit/voice/LICENSE-formants
+github.com/CurtisD4q/susynth v1.5.3-0.20261228201104-09078e253928: kit/voice/LICENSE-formants
 ==============================================================================
 
 This is the licence of one file of susynth's, kit/voice/formants.go, the table
@@ -685,7 +685,7 @@ rights granted to you under this License for this implementation of Go
 shall terminate as of the date such litigation is filed.
 
 ==============================================================================
-github.com/CurtisD4q/susynth v1.5.3-0.20261226133348-55a6e21135fa: LICENSE
+github.com/CurtisD4q/susynth v1.5.3-0.20261228201104-09078e253928: LICENSE
 github.com/google/pprof v0.0.0-20261213200306-ca7c90aa472b: LICENSE
 static_assertions 1.1.0: LICENSE-APACHE
 ==============================================================================
@@ -893,7 +893,7 @@ static_assertions 1.1.0: LICENSE-APACHE
    limitations under the License.
 
 ==============================================================================
-github.com/CurtisD4q/susynth v1.5.3-0.20261226133348-55a6e21135fa: LICENSES.md
+github.com/CurtisD4q/susynth v1.5.3-0.20261228201104-09078e253928: LICENSES.md
 ==============================================================================
 
 # Licences
@@ -904,7 +904,8 @@ Some parts of this repository are not, and are listed here, with the licence eac
 What came from Glicol and from Sonic Pi has left, into the modules, but for one table (see
 "What has left").
 
-This is a list of what is where, not legal advice.
+This is a list of what is where, not legal advice. `LICENSING.md` in the repository is the short
+page for a person who is no lawyer, on susynth and its modules.
 
 | Part | Where | Licence |
 | --- | --- | --- |
@@ -943,16 +944,16 @@ The 23, under Apache-2.0:
 - `ok/references.glicol`
 - `ok/reverb.glicol`
 - `ok/spec_style.glicol`
+- `missing/no_such_sample.glicol`
+- `missing/several_missing.glicol`
 - `refused/bad_expr.glicol`
 - `refused/bad_meta.glicol`
 - `refused/bad_psynth.glicol`
 - `refused/glicol_0135_reverb.glicol`
 - `refused/no_such_chain.glicol`
 - `refused/no_such_node.glicol`
-- `refused/no_such_sample.glicol`
 - `refused/pattern_no_bars.glicol`
 - `refused/sendpass.glicol`
-- `refused/several_missing.glicol`
 
 The 25 were compared, line by line, with Glicol's repository at commit `36873c2`. Of the 23,
 one line in one file is also there: `output.pad(128, 0.0);` in `refused/bad_meta.glicol` is
@@ -974,22 +975,24 @@ Sonic Pi's and whose filters follow SuperCollider's, were here under GPL-3.0. Th
 in the Sonic Pi module, in a repository of its own
 (https://github.com/CurtisD4q/susynth-sonicpi-module), and run in that module's own
 program beside susynth. None of their code is in this repository, or in a copy of susynth
-built from it, but for one filter of our own (below). susynth's tests fetch that module's source to run with (`internal/fxtest`);
+built from it, but for one filter and one function of our own (below). susynth's tests fetch that module's source to run with (`internal/fxtest`);
 it is not kept here.
 
 Glicol's samples, the ones glicol.org loads, were here with no licence stated for the
-sounds (they come from the Dirt-Samples, whose repository gives none). They are now in the
-Glicol module (https://github.com/CurtisD4q/susynth-glicol-module), as one archive that
-susynth reads when a set asks for a sample. None of them is in this repository, or in a
-copy of susynth built from it; susynth's tests fetch that module to run with
-(`internal/modtest`).
+sounds (they come from the Dirt-Samples, whose repository gives none). They went to the
+Glicol module, and have left that too: its version 0.5.0 had 53 others in their place, by the
+same names and under CC0 (its `SAMPLES.md` lists them), and from 0.6.0 it has no samples. None of
+them is in this repository, or in a copy of susynth built from it. The samples susynth's tests play are
+made by sums as the tests run (`internal/testsamples`).
 
 Three things of the effects' stay, as the program's own. `internal/synth/routing.go` records the
 sound that passes, or stands where a copy of it would be sent elsewhere, and changes no
 sound. `kit/voice/formants.go` is the table of sung vowels' formants the built-in
 singer is made with. `internal/synth/biquad.go` is a filter written for susynth, in this
 repository, on 22 December 2026. The same code is in `effects/fxfilter.go` in the Sonic Pi
-module, which is our own too: it is under Apache-2.0 here, and GPL-3.0 there.
+module, which is our own too: it is under Apache-2.0 here, and GPL-3.0 there. The same is so of
+`besselI0`, 12 lines of arithmetic: it is in `internal/synth/resample.go` here, since this
+repository's first commit (10 December 2026), and in `effects/effects.go` there.
 
 **Where the table of formants comes from.** The owner's answer (25 December 2026) is to keep the
 table, with the licence of what it is copied from. That is this one file: the rest of the
@@ -1083,7 +1086,7 @@ its own and under a licence of its own:
 | --- | --- | --- | --- |
 | The program, our own code | the whole of it, under MIT | susynth | Apache-2.0 |
 | Glicol: the language and its engine | inside the program | the Glicol module | MIT, as Glicol is |
-| Glicol's samples | inside the program | the Glicol module | not stated by those who made them |
+| Glicol's samples | inside the program | in no part of it: the Glicol module had them up to its version 0.4.2, and in 0.5.0 others by the same names | not stated by those who made them; those of 0.5.0 are under CC0 |
 | The effects, nearly all ported from Sonic Pi's | inside the program | the Sonic Pi module, which runs beside susynth as a program of its own | GPL-3.0 as a whole; that module's `THIRD-PARTY.md` has what each came from, and under which licence |
 | The table of sung vowels' formants, copied from Sonic Pi | inside the program | still in susynth, and in the Glicol module's reader | EPL 2.0, or GPL 2.0 or later with the Classpath Exception |
 
@@ -1091,7 +1094,7 @@ Taking a module away takes its code and its licence with it: what is left is sus
 Apache-2.0, with the parts listed at the top of this page.
 
 ==============================================================================
-github.com/CurtisD4q/susynth v1.5.3-0.20261226133348-55a6e21135fa: NOTICE
+github.com/CurtisD4q/susynth v1.5.3-0.20261228201104-09078e253928: NOTICE
 ==============================================================================
 
 susynth

@@ -264,6 +264,15 @@ func (w *planWriter) sound(c planChain, middle int) (string, error) {
 	switch {
 	case s.Source == "sample":
 		chain = fmt.Sprintf(`seq %d >> sp \%s`, middle, s.Name)
+	case s.Source == "drum":
+		node, ok := planDrums[s.Name]
+		if !ok {
+			return "", fmt.Errorf("part %s sounds %s, and Glicol has no %s of its own", o.Name, s.Name, s.Name)
+		}
+		if decay == 0 {
+			decay = node.decay
+		}
+		chain = fmt.Sprintf("seq %d >> %s %s", middle, node.name, num(decay/1000))
 	case s.Source == "synth" && synth != "" && decay > 0 && set["detune"] == 0:
 		chain = fmt.Sprintf("seq %d >> %s %s %s", middle, synth, num(attack/1000), num(decay/1000))
 	default:
