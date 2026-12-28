@@ -63,6 +63,9 @@ It holds no effects: `// keys through reverb` needs the
 susynth 2.0.0 or newer. Version 1.5.2 and older have Glicol
 inside them, know no modules, and need nothing from here.
 
+susynth 2.0.3 and older say of a set that names one of glicol.org's samples that the glicol module "is not
+added". It is added: the sample is what is not there.
+
 ## Is it safe to add?
 
 Its code runs shut in a sandbox inside susynth, with no files and no network. The engine makes
