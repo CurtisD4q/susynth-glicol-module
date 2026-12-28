@@ -38,13 +38,9 @@ not under MIT: the Eclipse Public License 2.0 or, as its Secondary License, GPL 
 the Classpath Exception. That licence and Sonic Pi's notices are in `licenses/formants.txt`, and in
 `LICENSE-TEXTS.txt`. susynth's `LICENSES.md` says what is known of where the figures come from.
 
-**The samples** in `samples.zip` are not this repository's own. Each of the 53 is made from a file its
-maker has put under CC0 1.0, which asks for nobody to be named. `SAMPLES.md` names them all the same,
-sample by sample, with each source's own words and a link. In all they are: ani_music, Bernard Gray,
-Billy Messenger, The Black Dog, Halgrimm, IanStarGem, looppool, maqsim, menegass, The Motion
-Monkey, Roberto (for FreePats), Snapper4298, TheEndOfACycle, Toto (uploaded by hullum), Versilian
-Studios LLC and Zach Lannes. The text of CC0 1.0 is in `licenses/CC0-1.0.txt`, and in
-`LICENSE-TEXTS.txt`.
+**There are no samples in the module.** `addons/community-sounds/` has 32 sounds that others have put under
+CC0 1.0. They are in this repository only: no add-on is in the module or in its download. Its `README.md`
+names each sound's maker, with the source's own words and a link, and has the text of CC0 1.0 beside it.
 
 ## What to look at
 
@@ -189,14 +185,16 @@ Read from the history on 27 December 2026.
 
 | Folder | What | First written in |
 | --- | --- | --- |
-| `glicol/presets/` | 18 presets: `arp-pluck`, `bass-acid`, `bass-pluck`, `bass-reese`, `bass-sub`, `bell-glass`, `drums-808`, `drums-hats`, `drums-kick`, `drums-snare`, `fx-wash`, `keys-electric`, `keys-stab`, `lead-saw`, `lead-soft`, `lead-square`, `pad-drone`, `pad-warm` | `github.com/CurtisD4q/susynth` at `ddccabf`, 18 December 2026 |
+| `glicol/presets/` | 18 presets: `arp-pluck`, `bass-acid`, `bass-pluck`, `bass-reese`, `bass-sub`, `bell-glass`, `drums-beat`, `drums-hats`, `drums-kick`, `drums-snare`, `fx-wash`, `keys-electric`, `keys-stab`, `lead-saw`, `lead-soft`, `lead-square`, `pad-drone`, `pad-warm` | `github.com/CurtisD4q/susynth` at `ddccabf`, 18 December 2026 |
 | `glicol/starters/` | 5 starters: `template-ambient`, `template-dnb`, `template-house`, `template-lofi`, `template-techno` | the same at `bd48e2e`, 18 December 2026 |
 
 - **Whose they are:** both commits are by Claude, the AI that this project's owner, Curtis D4Q, has write its code. They
   say that they add the sets, and name no source. susynth was under MIT then, in its owner's name. The sets came here on
-  25 December 2026 (`2c71a90`), and each file is byte for byte what it first was.
+  25 December 2026 (`2c71a90`), each file byte for byte what it first was. On 28 December 2026 the five that played
+  samples (`drums-beat`, which was `drums-808`, and the starters but for `template-ambient`) were changed here, by Claude too, to
+  play Glicol's own drum synths.
 - **Not Glicol's:** no line of code in them is in Glicol's own repository (`github.com/chaosprint/glicol` at `36873c2`).
-- **They hold no sound.** Five play samples by name (`drums-808`, and the starters but for `template-ambient`): those are in `SAMPLES.md`.
+- **They hold no sound, and name none:** they play Glicol's own synths.
 
 ## The crates that only the second engine has
 

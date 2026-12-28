@@ -2,8 +2,8 @@
   "susynth": 1,
   "name": "glicol",
   "kind": "language",
-  "version": "0.5.0",
-  "about": "Glicol 0.13.4: its reader, its engine and its samples, built from the source beside them.",
+  "version": "0.6.0",
+  "about": "Glicol 0.13.4: its reader and its engine, built from the source beside them.",
   "license": "MIT",
   "source": "https://github.com/CurtisD4q/susynth-glicol-module",
   "extensions": [
@@ -25,10 +25,6 @@
     "engine-0-13-5": {
       "name": "engine-0-13-5.wasm",
       "sha256": "061e9cbef9121b0eafb23062d67e63476f691ebd2285cdbe7a20335f61212634"
-    },
-    "samples": {
-      "name": "samples.zip",
-      "sha256": "26fccc4a4788ca687daa82ca2fe85435e1b28cf8bed342ed866a52611160dcce"
     }
   }
 }
