@@ -34,7 +34,7 @@ with JavaScript is read.
   those (`\808bd`, `\guitar` and the rest) come from Dirt-Samples, which states no licence. No other sound stands in
   for one: a set that names one is told that there is no such sample. To hear such a set, put a sound of
   your own, called what the set calls it, in susynth's samples folder.
-- **The sounds of 0.5.0 are an add-on**, those that are not Sonic Pi's own: 32 sounds by six makers, each under
+- **25 of the sounds of 0.5.0 are an add-on**, by four makers, each under
   CC0 1.0, now under names of their own. They are not in this download. They are in the repository, in
   [`addons/community-sounds`](https://github.com/CurtisD4q/susynth-glicol-module/tree/main/addons/community-sounds),
   with who made each and how to add them.

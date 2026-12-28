@@ -6,4 +6,4 @@ licence, and how to add it.
 
 | Add-on | What it is | Whose |
 | --- | --- | --- |
-| [`community-sounds`](community-sounds) | 32 sounds: drums, percussion, basses, a guitar, a saxophone and a game's noises, under CC0 1.0 | Bernard Gray, Billy Messenger, Roberto (for FreePats), The Motion Monkey, Versilian Studios LLC, Zach Lannes |
+| [`community-sounds`](community-sounds) | 25 sounds: drums, percussion, basses, a guitar and a saxophone, under CC0 1.0 | Bernard Gray, Billy Messenger, Roberto (for FreePats), Versilian Studios LLC |

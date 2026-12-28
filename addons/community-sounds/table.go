@@ -168,21 +168,25 @@ at 1 dB below the most a file can hold, and written as FLAC at 16 bits.
 - **The Versilian Community Sample Library** (https://github.com/sgossner/VCSL), by Versilian Studios LLC.
 - **FreePats** (https://github.com/freepats): its synthesizer percussion, its Synth Bass 1 and its Spanish
   classical guitar, made by Roberto.
-- **samples-flbass** by Bernard Gray and **sounds-wavestab** by Zach Lannes, of the Clean-Samples list
+- **samples-flbass** by Bernard Gray, of the Clean-Samples list
   (https://github.com/tidalcycles/Clean-Samples).
 - **The Meadowlark factory library**'s bass drums, which its maker, Billy Messenger, made with Kickmess.
-- **The Motion Monkey**'s Free Retro Arcade Sounds Pack 1.0.5. Its maker's own page
-  (https://www.themotionmonkey.co.uk/free-resources/retro-arcade-sounds/), read on 27 December 2026, says
-  that the pack is made by them and is “now under CC0”, and offers the same version. The files here are from a
-  copy of the pack at https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds, with the maker's README.
-  The owner of this repository downloaded the maker's own pack that day (` + "`MMRetroArcadeSoundsPack1_0_5.zip`" + `, SHA-256
-  ` + "`260da5677294af545815ee998f311ad25c37b6d6ad0105c55e26cc34e9aaac8e`" + `), and the six files here are the
-  same as in it, byte for byte.
 
 ` + "`from/`" + ` has the files as their sources give them, and the table has the SHA-256 of each.
 
+## Get it from its maker
+
+- **Free Retro Arcade Sounds**, by The Motion Monkey:
+  https://www.themotionmonkey.co.uk/free-resources/retro-arcade-sounds/. Over 300 sounds of the kind old games have:
+  explosions, weapons, hits, speech, vehicles, coins and beeps, as WAV (24 bits), OGG and M4A. The page says that they are
+  “now under CC0”. It asks those who share them to share the page and not the files, so that people get the
+  newest version: none of the files is here. (Read on 27 December 2026, at version 1.0.5.) To play one, copy it
+  into the samples folder: ` + "`Hit10.wav`" + ` there is ` + "`sp \\Hit10`" + `.
+
 ## Looked at and not taken
 
+- **sounds-wavestab** by Zach Lannes, of the Clean-Samples list: marked CC0. Its maker does not say which
+  wavetable the sound was made with, or where that is from.
 - **sounds-tr808-fischer**, of the Clean-Samples list. It is marked CC0 by those who packed it. Its maker's
   own text, of 1994, says the samples are “absolutely free” and names no licence, and nothing found says that
   he put them under one.
@@ -197,7 +201,7 @@ at 1 dB below the most a file can hold, and written as FLAC at 16 bits.
 ## Not checked
 
 - Nobody has listened to these. They were chosen by what their makers call them, by their pictures
-  (spectrograms) and by measurement. What the voices say is from their files' names.
+  (spectrograms) and by measurement.
 - The makers were not asked. What is here is what their pages and files say.
 
 ## Change them

@@ -50,6 +50,10 @@ func (r *bitReader) zeros() int {
 	return n
 }
 
+// blockRates are the samples a second a block of a FLAC file can name by a
+// number of four bits. 0 is for what the file's head says.
+var blockRates = [16]int{0, 88200, 176400, 192000, 8000, 16000, 22050, 24000, 32000, 44100, 48000, 96000}
+
 // decodeFLAC is the file's sound, its samples as they are, with their bits
 // and rate.
 func decodeFLAC(b []byte) (ch [][]int64, depth, rate int, err error) {
@@ -98,11 +102,20 @@ func decodeFLAC(b []byte) (ch [][]int64, depth, rate int, err error) {
 		case sizeCode >= 8:
 			size = 256 << (sizeCode - 8)
 		}
+		said := rate // a block says its rate too, or that it is the head's (0)
 		switch rateCode {
+		case 0:
 		case 12:
-			r.at += 8
-		case 13, 14:
-			r.at += 16
+			said = 1000 * int(r.get(8))
+		case 13:
+			said = int(r.get(16))
+		case 14:
+			said = 10 * int(r.get(16))
+		default:
+			said = blockRates[rateCode]
+		}
+		if said != rate {
+			return nil, 0, 0, fmt.Errorf("its head says %d samples a second, and a block says %d", rate, said)
 		}
 		r.at += 8 // the header's sum
 		part := make([][]int64, len(ch))

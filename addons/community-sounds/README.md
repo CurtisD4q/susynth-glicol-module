@@ -1,15 +1,13 @@
 # Community sounds: an add-on
 
-32 sounds by 6 makers outside Glicol and susynth. **They are not Glicol's sounds**, they are not in the
+25 sounds by 4 makers outside Glicol and susynth. **They are not Glicol's sounds**, they are not in the
 module or in its download, and nothing adds them by itself. Each maker has put theirs under
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (its text is in `CC0-1.0.txt`):
 
 - Bernard Gray: 2
 - Billy Messenger: 4
 - Roberto, for FreePats: 8
-- The Motion Monkey: 6
 - Versilian Studios LLC: 11
-- Zach Lannes: 1
 
 ## Add them
 
@@ -49,12 +47,6 @@ sources say, and is not legal advice. The words between quotation marks are the 
 | `kickmess_deep_6` | a synthesized bass drum, low | 0.19 | Billy Messenger | [Kickmess Deep 6.wav](https://github.com/BillyDM/meadowlark-factory-library/blob/9e99c929508cd6c59bffd8cd953525b712bf9af1/Drums%20-%20One%20Shot/Kicks/Deep/Kickmess%20Deep%206.wav) | CC0-1.0 | [“All samples and presets found in this repo are licensed under the Creative Commons Zero (CC0) license”](https://github.com/BillyDM/meadowlark-factory-library/blob/9e99c929508cd6c59bffd8cd953525b712bf9af1/README.md) | its level × 1.05 (+0.4 dB) |
 | `kickmess_distorted_1` | a synthesized bass drum, distorted | 0.47 | Billy Messenger | [Kickmess Distorted 1.wav](https://github.com/BillyDM/meadowlark-factory-library/blob/9e99c929508cd6c59bffd8cd953525b712bf9af1/Drums%20-%20One%20Shot/Kicks/Distorted/Kickmess%20Distorted%201.wav) | CC0-1.0 | [“All samples and presets found in this repo are licensed under the Creative Commons Zero (CC0) license”](https://github.com/BillyDM/meadowlark-factory-library/blob/9e99c929508cd6c59bffd8cd953525b712bf9af1/README.md) | its level × 1.29 (+2.2 dB) |
 | `kickmess_snappy_7` | a synthesized bass drum with a click | 0.19 | Billy Messenger | [Kickmess Snappy 7.wav](https://github.com/BillyDM/meadowlark-factory-library/blob/9e99c929508cd6c59bffd8cd953525b712bf9af1/Drums%20-%20One%20Shot/Kicks/Snappy/Kickmess%20Snappy%207.wav) | CC0-1.0 | [“All samples and presets found in this repo are licensed under the Creative Commons Zero (CC0) license”](https://github.com/BillyDM/meadowlark-factory-library/blob/9e99c929508cd6c59bffd8cd953525b712bf9af1/README.md) | its level × 1.25 (+1.9 dB) |
-| `retro_attack_9` | a shout from a game, higher | 0.23 | The Motion Monkey | [Attack9.wav](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/f2b6264f9ab89fabc266914c3654685d68c5a39b/MMRetroArcadeSoundsPack1_0_5/Vocal/wav/Attack9.wav) | CC0-1.0 | [“The Motion Monkey has waived all copyright and related or neighboring rights”](https://www.themotionmonkey.co.uk/free-resources/retro-arcade-sounds/) | the first 7 ms left out, its level × 1.24 (+1.9 dB) |
-| `retro_get_ready_2` | a game's voice: “get ready”, by its file's name | 1.04 | The Motion Monkey | [GetReady2.wav](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/f2b6264f9ab89fabc266914c3654685d68c5a39b/MMRetroArcadeSoundsPack1_0_5/Speech/wav/GetReady2.wav) | CC0-1.0 | [“The Motion Monkey has waived all copyright and related or neighboring rights”](https://www.themotionmonkey.co.uk/free-resources/retro-arcade-sounds/) | the first 4 ms left out, its level × 1.09 (+0.7 dB) |
-| `retro_hit_10` | a shout from a game, low | 0.37 | The Motion Monkey | [Hit10.wav](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/f2b6264f9ab89fabc266914c3654685d68c5a39b/MMRetroArcadeSoundsPack1_0_5/Vocal/wav/Hit10.wav) | CC0-1.0 | [“The Motion Monkey has waived all copyright and related or neighboring rights”](https://www.themotionmonkey.co.uk/free-resources/retro-arcade-sounds/) | its level × 1.27 (+2.1 dB) |
-| `retro_impact_19` | a game's impact: a burst of noise | 0.37 | The Motion Monkey | [Impact19.wav](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/f2b6264f9ab89fabc266914c3654685d68c5a39b/MMRetroArcadeSoundsPack1_0_5/Impact/wav/Impact19.wav) | CC0-1.0 | [“The Motion Monkey has waived all copyright and related or neighboring rights”](https://www.themotionmonkey.co.uk/free-resources/retro-arcade-sounds/) | its level × 1.26 (+2.0 dB) |
-| `retro_old_school_38` | a game's electronic buzz | 0.39 | The Motion Monkey | [OldSchool38.wav](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/f2b6264f9ab89fabc266914c3654685d68c5a39b/MMRetroArcadeSoundsPack1_0_5/Misc/wav/OldSchool38.wav) | CC0-1.0 | [“The Motion Monkey has waived all copyright and related or neighboring rights”](https://www.themotionmonkey.co.uk/free-resources/retro-arcade-sounds/) | the first 10 ms left out, its level × 1.16 (+1.3 dB) |
-| `retro_swipe_14` | a swipe through the air, from a game | 0.96 | The Motion Monkey | [Swipe14.wav](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/f2b6264f9ab89fabc266914c3654685d68c5a39b/MMRetroArcadeSoundsPack1_0_5/Misc/wav/Swipe14.wav) | CC0-1.0 | [“The Motion Monkey has waived all copyright and related or neighboring rights”](https://www.themotionmonkey.co.uk/free-resources/retro-arcade-sounds/) | the first 19 ms left out, its level × 1.10 (+0.9 dB) |
 | `snare_mp` | a snare drum, struck neither softly nor hard | 0.48 | Versilian Studios LLC | [snare1_mp_rr1.wav](https://github.com/sgossner/VCSL/blob/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Membranophones/Struck%20Membranophones/Legacy%20Snares/drum1/snare1_mp_rr1.wav) | CC0-1.0 | [“This collection is under a Creative Commons 0 license”](https://github.com/sgossner/VCSL/blob/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/README.md) | the first 30 ms left out, its level × 4.00 (+12.0 dB) |
 | `snare_rimshot` | a snare drum, struck on its rim | 0.55 | Versilian Studios LLC | [snare1_rimshot_f.wav](https://github.com/sgossner/VCSL/blob/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Membranophones/Struck%20Membranophones/Legacy%20Snares/drum1/snare1_rimshot_f.wav) | CC0-1.0 | [“This collection is under a Creative Commons 0 license”](https://github.com/sgossner/VCSL/blob/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/README.md) | the first 24 ms left out, its level × 1.72 (+4.7 dB) |
 | `spanish_guitar_c3` | a string of a Spanish guitar, C3 | 13.74 | Roberto, for FreePats | [C2.flac](https://github.com/freepats/spanish-classical-guitar/blob/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/C2.flac) | CC0-1.0 | [“Published under the terms of Creative Commons CC0 public domain dedication”](https://github.com/freepats/spanish-classical-guitar/blob/6f4eb1b092acc88f5448cea1a0001bd07b971af8/README.md) | its level × 0.90 (-0.9 dB) |
@@ -69,7 +61,6 @@ sources say, and is not legal advice. The words between quotation marks are the 
 | `tenor_sax_c4` | one note on a tenor saxophone, C4 | 5.81 | Versilian Studios LLC | [BrettTenor_Vib_Main_C4_var2.wav](https://github.com/sgossner/VCSL/blob/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Vibrato/BrettTenor_Vib_Main_C4_var2.wav) | CC0-1.0 | [“This collection is under a Creative Commons 0 license”](https://github.com/sgossner/VCSL/blob/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/README.md) | the first 10 ms left out, its level × 6.38 (+16.1 dB) |
 | `tubular_glockenspiel_loud` | one bar of a tubular glockenspiel, struck hard | 3.81 | Versilian Studios LLC | [B0_loud1.wav](https://github.com/sgossner/VCSL/blob/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Idiophones/Struck%20Idiophones/Tubular%20Glockenspiel/B0_loud1.wav) | CC0-1.0 | [“This collection is under a Creative Commons 0 license”](https://github.com/sgossner/VCSL/blob/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/README.md) | its level × 1.82 (+5.2 dB) |
 | `tubular_glockenspiel_soft` | one bar of a tubular glockenspiel, struck softly | 1.01 | Versilian Studios LLC | [A1_quiet1.wav](https://github.com/sgossner/VCSL/blob/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Idiophones/Struck%20Idiophones/Tubular%20Glockenspiel/A1_quiet1.wav) | CC0-1.0 | [“This collection is under a Creative Commons 0 license”](https://github.com/sgossner/VCSL/blob/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/README.md) | its level × 7.63 (+17.6 dB) |
-| `wave_stab` | a synthesizer stab, quickly shaking | 0.26 | Zach Lannes | [1.wav](https://github.com/lannzach/sounds-wavestab/blob/d3cfdf1d11afd5984be13a5f027cd970a6b21373/wavestab/1.wav) | CC0-1.0 | [“"license": "CC0"”](https://github.com/lannzach/sounds-wavestab/blob/d3cfdf1d11afd5984be13a5f027cd970a6b21373/wavestab.cleanmeta) | its level × 0.91 (-0.9 dB) |
 
 Every sound is the maker's from where it begins to its end, at the maker's pitch, with its loudest moment put
 at 1 dB below the most a file can hold, and written as FLAC at 16 bits.
@@ -79,21 +70,25 @@ at 1 dB below the most a file can hold, and written as FLAC at 16 bits.
 - **The Versilian Community Sample Library** (https://github.com/sgossner/VCSL), by Versilian Studios LLC.
 - **FreePats** (https://github.com/freepats): its synthesizer percussion, its Synth Bass 1 and its Spanish
   classical guitar, made by Roberto.
-- **samples-flbass** by Bernard Gray and **sounds-wavestab** by Zach Lannes, of the Clean-Samples list
+- **samples-flbass** by Bernard Gray, of the Clean-Samples list
   (https://github.com/tidalcycles/Clean-Samples).
 - **The Meadowlark factory library**'s bass drums, which its maker, Billy Messenger, made with Kickmess.
-- **The Motion Monkey**'s Free Retro Arcade Sounds Pack 1.0.5. Its maker's own page
-  (https://www.themotionmonkey.co.uk/free-resources/retro-arcade-sounds/), read on 27 December 2026, says
-  that the pack is made by them and is “now under CC0”, and offers the same version. The files here are from a
-  copy of the pack at https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds, with the maker's README.
-  The owner of this repository downloaded the maker's own pack that day (`MMRetroArcadeSoundsPack1_0_5.zip`, SHA-256
-  `260da5677294af545815ee998f311ad25c37b6d6ad0105c55e26cc34e9aaac8e`), and the six files here are the
-  same as in it, byte for byte.
 
 `from/` has the files as their sources give them, and the table has the SHA-256 of each.
 
+## Get it from its maker
+
+- **Free Retro Arcade Sounds**, by The Motion Monkey:
+  https://www.themotionmonkey.co.uk/free-resources/retro-arcade-sounds/. Over 300 sounds of the kind old games have:
+  explosions, weapons, hits, speech, vehicles, coins and beeps, as WAV (24 bits), OGG and M4A. The page says that they are
+  “now under CC0”. It asks those who share them to share the page and not the files, so that people get the
+  newest version: none of the files is here. (Read on 27 December 2026, at version 1.0.5.) To play one, copy it
+  into the samples folder: `Hit10.wav` there is `sp \Hit10`.
+
 ## Looked at and not taken
 
+- **sounds-wavestab** by Zach Lannes, of the Clean-Samples list: marked CC0. Its maker does not say which
+  wavetable the sound was made with, or where that is from.
 - **sounds-tr808-fischer**, of the Clean-Samples list. It is marked CC0 by those who packed it. Its maker's
   own text, of 1994, says the samples are “absolutely free” and names no licence, and nothing found says that
   he put them under one.
@@ -108,7 +103,7 @@ at 1 dB below the most a file can hold, and written as FLAC at 16 bits.
 ## Not checked
 
 - Nobody has listened to these. They were chosen by what their makers call them, by their pictures
-  (spectrograms) and by measurement. What the voices say is from their files' names.
+  (spectrograms) and by measurement.
 - The makers were not asked. What is here is what their pages and files say.
 
 ## Change them

@@ -144,7 +144,7 @@ A set plays:
 - **Glicol's own drums**, which are synths and need no file: `bd`, `sn` and `hh`.
 - **Your own files**, from susynth's samples folder: `kick.wav` there is `sp \kick`. A folder of files called
   `808bd` is `sp \808bd`.
-- **An add-on**, if you add it: [`addons/community-sounds/`](addons/community-sounds) has 32 sounds by six
+- **An add-on**, if you add it: [`addons/community-sounds/`](addons/community-sounds) has 25 sounds by four
   makers outside Glicol, each under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and under a
   name of its own. Its page says who made each, and how to add them.
 

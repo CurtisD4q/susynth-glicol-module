@@ -6,6 +6,7 @@ import (
 	"math"
 	"math/rand/v2"
 	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -102,6 +103,30 @@ func TestRefuses(t *testing.T) {
 	}
 }
 
+// Every block of every file says the rate its head says: seven once said
+// 48,000 in the head and 44,100 in the blocks. The reader refuses such a
+// file, and here one is made to see that it does.
+func TestEveryBlockSaysTheRateOfTheHead(t *testing.T) {
+	files, err := filepath.Glob("sounds/*.flac")
+	if err != nil || len(files) == 0 {
+		t.Fatal("no sounds", err)
+	}
+	for _, f := range files {
+		b, err := os.ReadFile(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, _, _, err := decodeFLAC(b); err != nil {
+			t.Errorf("%s: %v", f, err)
+		}
+		// the head's rate, changed: the blocks now say another
+		b[18] ^= 0x10
+		if _, _, _, err := decodeFLAC(b); err == nil || !strings.Contains(err.Error(), "a block says") {
+			t.Errorf("%s: with another rate in its head: %v", f, err)
+		}
+	}
+}
+
 // Each is as loud at its loudest as the page says, and none is cut off.
 func TestLoudest(t *testing.T) {
 	rows, err := readTable("samples.tsv")
@@ -159,8 +184,9 @@ func TestFLACIsLossless(t *testing.T) {
 						ch[c][i] = [...]int16{0, int16(i * (c + 1) % 700), int16(r.IntN(1<<16) - 1<<15), int16((i/1000%2*2 - 1) * 32767)}[kind]
 					}
 				}
-				got, depth, rate, err := decodeFLAC(encodeFLAC(ch, 44100))
-				if err != nil || depth != 16 || rate != 44100 || len(got) != channels {
+				want := []int{44100, 48000, 96000, 11025}[(n+kind)%4] // the last has no number of its own
+				got, depth, rate, err := decodeFLAC(encodeFLAC(ch, want))
+				if err != nil || depth != 16 || rate != want || len(got) != channels {
 					t.Fatalf("%d samples, kind %d: %d bits at %d, %v", n, kind, depth, rate, err)
 				}
 				for c := range ch {

@@ -3,10 +3,11 @@ package main
 import (
 	"crypto/md5"
 	"encoding/binary"
+	"slices"
 	"unicode/utf8"
 )
 
-// A small FLAC encoder, for 16-bit sound at 44.1 kHz: blocks of 4096
+// A small FLAC encoder, for 16-bit sound: blocks of 4096
 // samples, each channel by itself, by the fixed predictor and the Rice
 // parameters that take the fewest bits. What it writes is lossless, and is
 // settled by the samples alone. The format is RFC 9639.
@@ -69,7 +70,7 @@ func encodeFLAC(ch [][]int16, rate int) []byte {
 		w.put(0b11111111111110, 14)
 		w.put(0, 2)
 		w.put(7, 4) // the block size follows, 16 bits
-		w.put(9, 4) // 44.1 kHz
+		w.put(uint64(max(slices.Index(blockRates[:12], rate), 0)), 4)
 		w.put(uint64(len(ch)-1), 4)
 		w.put(4, 3) // 16 bits
 		w.put(0, 1)

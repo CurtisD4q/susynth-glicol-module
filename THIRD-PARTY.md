@@ -38,7 +38,7 @@ not under MIT: the Eclipse Public License 2.0 or, as its Secondary License, GPL 
 the Classpath Exception. That licence and Sonic Pi's notices are in `licenses/formants.txt`, and in
 `LICENSE-TEXTS.txt`. susynth's `LICENSES.md` says what is known of where the figures come from.
 
-**There are no samples in the module.** `addons/community-sounds/` has 32 sounds that others have put under
+**There are no samples in the module.** `addons/community-sounds/` has 25 sounds that others have put under
 CC0 1.0. They are in this repository only: no add-on is in the module or in its download. Its `README.md`
 names each sound's maker, with the source's own words and a link, and has the text of CC0 1.0 beside it.
 
