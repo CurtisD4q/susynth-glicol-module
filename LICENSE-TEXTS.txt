@@ -14,7 +14,7 @@ given once, under all their names.
 
 The Go libraries, as go.mod names them (of susynth, its kit/ only):
 
-  github.com/CurtisD4q/susynth v1.5.3-0.20261228201104-09078e253928
+  github.com/CurtisD4q/susynth v1.5.3-0.20261229061244-d786af2ccc05
   github.com/dlclark/regexp2/v2 v2.15.1
   github.com/dop251/goja v0.0.0-20261220122146-9812e7653544
   github.com/go-sourcemap/sourcemap v2.1.4+incompatible
@@ -299,7 +299,7 @@ SOFTWARE.
 
 ==============================================================================
 the table of sung vowels' formants in susynth's kit/ (in reader.wasm)
-github.com/CurtisD4q/susynth v1.5.3-0.20261228201104-09078e253928: kit/voice/LICENSE-formants
+github.com/CurtisD4q/susynth v1.5.3-0.20261229061244-d786af2ccc05: kit/voice/LICENSE-formants
 ==============================================================================
 
 This is the licence of one file of susynth's, kit/voice/formants.go, the table
@@ -685,7 +685,7 @@ rights granted to you under this License for this implementation of Go
 shall terminate as of the date such litigation is filed.
 
 ==============================================================================
-github.com/CurtisD4q/susynth v1.5.3-0.20261228201104-09078e253928: LICENSE
+github.com/CurtisD4q/susynth v1.5.3-0.20261229061244-d786af2ccc05: LICENSE
 github.com/google/pprof v0.0.0-20261213200306-ca7c90aa472b: LICENSE
 static_assertions 1.1.0: LICENSE-APACHE
 ==============================================================================
@@ -893,7 +893,7 @@ static_assertions 1.1.0: LICENSE-APACHE
    limitations under the License.
 
 ==============================================================================
-github.com/CurtisD4q/susynth v1.5.3-0.20261228201104-09078e253928: LICENSES.md
+github.com/CurtisD4q/susynth v1.5.3-0.20261229061244-d786af2ccc05: LICENSES.md
 ==============================================================================
 
 # Licences
@@ -1094,7 +1094,7 @@ Taking a module away takes its code and its licence with it: what is left is sus
 Apache-2.0, with the parts listed at the top of this page.
 
 ==============================================================================
-github.com/CurtisD4q/susynth v1.5.3-0.20261228201104-09078e253928: NOTICE
+github.com/CurtisD4q/susynth v1.5.3-0.20261229061244-d786af2ccc05: NOTICE
 ==============================================================================
 
 susynth
