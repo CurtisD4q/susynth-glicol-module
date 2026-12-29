@@ -41,7 +41,7 @@ func Prepare(a Asked, try func(code string) error, say func(text string, warn bo
 	scored := scoreFor(a.Code, a.Section, a.BPM, a.At, a.Before, a.NextBar)
 	if scored.Code != a.Code {
 		if err := try(scored.Code); err != nil {
-			say("the chords and patterns could not be given to Glicol, so the set plays as it is written: "+firstLine(err.Error()), true)
+			say("the set plays as it is written, as Glicol refuses its chords and patterns: "+firstLine(err.Error()), true)
 			scored = &Scored{Code: a.Code}
 		}
 	}
@@ -55,7 +55,7 @@ func Prepare(a Asked, try func(code string) error, say func(text string, warn bo
 			if why != "" {
 				why = ": " + why
 			}
-			say("the section's key could not be given to Glicol, so it plays as written"+why, true)
+			say("the section plays in the key it is written in"+why, true)
 		}
 	}
 	if scored.Key != key { // scoreFor's is not to be changed
@@ -66,7 +66,7 @@ func Prepare(a Asked, try func(code string) error, say func(text string, warn bo
 	played := Grooved(keyed, GlicolBPM(a.Set, a.BPM))
 	if played != keyed {
 		if err := try(played); err != nil {
-			say("the swing and humanise could not be given to Glicol, so the set plays straight: "+firstLine(err.Error()), true)
+			say("the set plays straight, as Glicol refuses its swing and humanise: "+firstLine(err.Error()), true)
 			played = keyed
 		}
 	}
@@ -77,21 +77,21 @@ func Prepare(a Asked, try func(code string) error, say func(text string, warn bo
 		v, skipped := Voiced(played, mine, a.Buses)
 		for _, name := range mine {
 			if why, no := skipped[name]; no {
-				say("midi: the notes played are not heard on "+name+": "+why, false)
+				say("midi: "+name+" does not play your notes: "+why, false)
 			} else {
 				voices = append(voices, name)
 			}
 		}
 		if v != played {
 			if err := try(v); err != nil {
-				say("midi: Glicol would not take the voices for the notes played, so they are not heard: "+firstLine(err.Error()), true)
+				say("midi: your notes are not heard, as Glicol refuses the voices for them: "+firstLine(err.Error()), true)
 				voices = nil
 			} else {
 				played = v
 			}
 		}
 	} else if len(mine) > 0 {
-		say("midi: this Glicol takes no notes played by hand, so they are heard only on chains that play a plug-in or an sfz instrument", false)
+		say("midi: this Glicol takes no notes: have the chain play a plug-in or an sfz instrument", false)
 	}
 	return Prepared{Scored: scored, Played: played, Voices: voices}
 }

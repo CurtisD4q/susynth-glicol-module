@@ -22,7 +22,7 @@ c: seq 60 _ _ _ >> sawsynth 0.01 0.2
 	}
 	var said []int
 	for _, m := range Mistakes(code) {
-		if strings.Contains(m.Text, "for a copy of its own") {
+		if strings.Contains(m.Text, "for one more") {
 			said = append(said, m.Line)
 		}
 	}
@@ -44,7 +44,7 @@ a: seq 45 _ _ _ >> sawsynth 0.01 0.2 >> lpf 800.0 1.0 >> mul 0.4
 b: seq 60 _ _ _ >> sawsynth 0.01 0.2 >> mul 0.4
 `
 	h := Hints(code)
-	if len(h) != 2 || h[0].Line != 1 || !strings.Contains(h[0].Text, "lpf 800.0 1.0 >> mul 0.4") || h[1].Line != 2 || !strings.Contains(h[1].Text, "plays at 1.5") {
+	if len(h) != 2 || h[0].Line != 1 || !strings.Contains(h[0].Text, "lpf 800.0 1.0 >> mul 0.4") || h[1].Line != 2 || !strings.Contains(h[1].Text, "up to 1.5") {
 		t.Fatalf("hints %+v", h)
 	}
 	if len(Mistakes(code)) != 0 {

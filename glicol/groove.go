@@ -33,10 +33,10 @@ const (
 type Groove = songmodel.Groove
 
 const (
-	howSwing    = "swing reads // swing 58 (50 straight to 75, the off-beat eighths late; // swing 58 16 for sixteenths), or // CHAIN swing 58 for one chain"
-	howHumanise = "humanise reads // humanise 8 (each note up to that many ms off, to 50; level 20 after it, up to that many percent quieter), or // CHAIN humanise 8"
-	howVel      = "a chain's levels read // CHAIN vel 127 80 100 (1 to 127 for each note in turn, - to leave one)"
-	howLen      = "a chain's lengths read // CHAIN len 0.5 1 0.25 (beats for each note in turn, - to leave one)"
+	howSwing    = "write // swing 58 (50 is straight, 75 the most), or // hat swing 58 16 for sixteenths"
+	howHumanise = "write // humanise 8 level 20: up to 50 ms off, and so many percent quieter"
+	howVel      = "write // lead vel 127 80 100: 1 to 127 for each note in turn, - to leave one"
+	howLen      = "write // lead len 0.5 1 0.25: beats for each note in turn, - to leave one"
 )
 
 // saidOf are the comments of kinds, in the order of their lines, as
@@ -88,11 +88,11 @@ func (s *Set) grooveMistakes() []Mistake {
 		name := c.Fields[1]
 		switch st, heard := steps[name]; {
 		case strings.HasPrefix(name, "~"):
-			out = append(out, Mistake{c.Line, what + " is said of a chain that is heard, as it is its sound that is turned up and down: " + name + " is not heard by itself"})
+			out = append(out, Mistake{c.Line, what + ": " + name + " is not heard by itself: say it of the chain that uses it"})
 		case !heard:
 			out = append(out, Mistake{c.Line, what + ": the code has no chain called " + name})
 		case len(st.Steps) == 0:
-			out = append(out, Mistake{c.Line, what + ": " + name + " has no one seq whose notes these could be (none, or more than one)"})
+			out = append(out, Mistake{c.Line, what + ": it is for a chain with one seq of its own, and " + name + " has none, or more"})
 		}
 	}
 	for _, c := range s.Said(KindVel) {
@@ -118,7 +118,7 @@ func (s *Set) grooveMistakes() []Mistake {
 					line = c.Line
 				}
 			}
-			out = append(out, Mistake{line, "swing: the seq of " + q.chain + " " + q.why(g) + ", so it plays straight"})
+			out = append(out, Mistake{line, "swing: " + q.chain + " plays straight: " + q.why(g)})
 		}
 	}
 	return out
@@ -150,11 +150,11 @@ func (q seqNode) swings(g Groove, bar float64) bool {
 func (q seqNode) why(g Groove) string {
 	switch {
 	case q.speed <= 0:
-		return "goes at a speed that is not a number"
+		return "its speed has to be a number"
 	case !q.whole:
-		return "has a word that is not notes and rests"
+		return "a word of its seq is not notes and rests"
 	}
-	return fmt.Sprintf("goes round %s times a bar, which does not hold a whole number of pairs of %dths", strconv.FormatFloat(q.speed, 'g', 4, 64), g.Unit)
+	return fmt.Sprintf("at speed %s it has no whole number of pairs of %dths", strconv.FormatFloat(q.speed, 'g', 4, 64), g.Unit)
 }
 
 // seqs finds every seq of the code. They are found once and kept: a set's

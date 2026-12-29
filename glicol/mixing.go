@@ -1,6 +1,7 @@
 package glicol
 
 import (
+	"cmp"
 	"slices"
 	"strings"
 
@@ -114,13 +115,13 @@ func (s *Set) mistakes() []Mistake {
 		case heard[b.Name]:
 			out = append(out, Mistake{b.Line, "bus " + b.Name + ": a chain has that name already; give the bus another"})
 		case b.Bad != "" && b.FX == b.Bad && glicolHas[b.FX] != "":
-			out = append(out, Mistake{b.Line, "bus " + b.Name + ": " + b.FX + " is Glicol's own node, not an effect a bus can be: put >> " + glicolHas[b.FX] + " on the chains that send to it"})
+			out = append(out, Mistake{b.Line, "bus " + b.Name + ": " + b.FX + " is Glicol's own node: put >> " + glicolHas[b.FX] + " on the chains instead"})
 		case b.Bad != "" && b.FX == b.Bad:
-			out = append(out, Mistake{b.Line, "bus " + b.Name + ": there is no effect called " + b.Bad + nearFX(b.Bad) + " (for a plug-in: // bus " + b.Name + " through NAME)"})
+			out = append(out, Mistake{b.Line, "bus " + b.Name + ": there is no effect called " + b.Bad + cmp.Or(nearFX(b.Bad), "; for a plug-in: // bus "+b.Name+" through NAME")})
 		case b.Bad != "":
 			out = append(out, Mistake{b.Line, "bus " + b.Name + ": " + b.Bad + " needs a number after it"})
 		case b.Key != "" && !heard[b.Key]:
-			out = append(out, Mistake{b.Line, "bus " + b.Name + ": no chain called " + b.Key + " to listen to"})
+			out = append(out, Mistake{b.Line, "bus " + b.Name + ": no chain called " + b.Key + " for it to listen to"})
 		}
 	}
 	for _, sd := range s.Sends {
@@ -138,7 +139,7 @@ func (s *Set) mistakes() []Mistake {
 		case !heard[d.Key]:
 			out = append(out, Mistake{d.Line, d.Part + " ducks under " + d.Key + ", but no chain is called that"})
 		case d.Key == d.Part:
-			out = append(out, Mistake{d.Line, d.Part + " cannot duck under itself"})
+			out = append(out, Mistake{d.Line, d.Part + " cannot duck under itself: name another chain"})
 		}
 	}
 	for _, u := range s.Plugs {
@@ -148,7 +149,7 @@ func (s *Set) mistakes() []Mistake {
 		}
 		if !u.Effect || !u.Builtin {
 			if u.Effect && u.Key != "" && !heard[u.Key] {
-				out = append(out, Mistake{u.Line, u.Name + ": no chain called " + u.Key + " to listen to"})
+				out = append(out, Mistake{u.Line, u.Name + ": no chain called " + u.Key + " for it to listen to"})
 			}
 			continue
 		}
@@ -156,7 +157,7 @@ func (s *Set) mistakes() []Mistake {
 		case u.Bad != "":
 			out = append(out, Mistake{u.Line, u.Name + ": " + u.Bad + " needs a number after it"})
 		case u.Key != "" && !heard[u.Key]:
-			out = append(out, Mistake{u.Line, u.Name + ": no chain called " + u.Key + " to listen to"})
+			out = append(out, Mistake{u.Line, u.Name + ": no chain called " + u.Key + " for it to listen to"})
 		}
 	}
 	out = append(out, s.songMistakes()...)

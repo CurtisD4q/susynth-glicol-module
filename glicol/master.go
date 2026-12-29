@@ -22,7 +22,7 @@ const (
 	DefaultPeakDB        = songmodel.DefaultPeakDB
 )
 
-const howMaster = "a loudness to export at reads // master -14 lufs (from -40 to -5), with peak -1 after it for the highest the sound may go (from -9 to 0)"
+const howMaster = "write // master -14 lufs (-40 to -5), with peak -1 after it if you like (-9 to 0)"
 
 // commentLines are comments as songmodel and score take them.
 func commentLines(said []Comment) []score.Line {

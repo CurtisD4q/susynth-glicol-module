@@ -74,7 +74,7 @@ var sounds = []songmodel.Sound{
 	{Group: "Built-in effects", Name: "eq", Desc: "five bands: low_shelf, low, mid, high, high_shelf (-1 to 1), each at its _freq in Hz", Example: "// mix through eq low 0.4 mid -0.3 mid_freq 1000\nmix: saw 110 >> mul 0.12"},
 	{Group: "Built-in effects", Name: "panslicer", Desc: "chops the sound from side to side in time: phase", Example: "// keys through panslicer phase 0.25\nkeys: saw 220 >> lpf 1500.0 1.0 >> mul 0.12"},
 	{Group: "Built-in effects", Name: "tanh", Desc: "soft, warm clipping: krunch", Example: "// bass through tanh krunch 8\nbass: seq 36 _ 36 _ >> sawsynth 0.01 0.3 >> mul 0.3"},
-	{Group: "Built-in effects", Name: "vowel", Desc: "a voice's formants on any sound: vowel_sound 1 to 5 (a e i o u), voice 0 to 4 (soprano, alto, counter-tenor, tenor, bass)", Example: "// pad through vowel vowel_sound 3\npad: saw 110 >> mul 0.2"},
+	{Group: "Built-in effects", Name: "vowel", Desc: "a sung vowel's formants on any sound: vowel_sound 1 to 5 (a e i o u); voice 1 to 4 goes on by so many vowels", Example: "// pad through vowel vowel_sound 3\npad: saw 110 >> mul 0.2"},
 	{Group: "Built-in effects", Name: "whammy", Desc: "a rough, quick pitch shifter: transpose in semitones", Example: "// lead through whammy transpose 12\nlead: seq 60 _ 64 _ >> squsynth 0.01 0.2 >> mul 0.15"},
 	{Group: "Built-in effects", Name: "autotuner", Desc: "pulls the pitch to note (a MIDI note, as in a seq)", Example: "// voice through autotuner note 60\nvoice: saw 255 >> lpf 1500.0 1.0 >> mul 0.15"},
 	{Group: "Built-in effects", Name: "normaliser", Desc: "brings the sound to level (0 to 1)", Example: "// quiet through normaliser level 0.5\nquiet: sin 330 >> mul 0.05"},

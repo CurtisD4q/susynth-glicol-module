@@ -66,7 +66,7 @@ func (s *Set) part(name string) (written, error) {
 }
 
 func (s *Set) readPart(name string) (written, error) {
-	const how = "its line should start seq … >> sawsynth … (or another synth, a drum or sp), with speed before it or not"
+	const how = "it should start seq … >> and a synth, a drum or sp"
 	c, ok := s.Chain(name)
 	if !ok {
 		return written{}, fmt.Errorf("there is no chain called %s", name)
@@ -96,7 +96,7 @@ func (s *Set) readPart(name string) (written, error) {
 		case steps != nil && playable[f[0]]:
 			w.synth = n
 		default:
-			return w, fmt.Errorf("%s (%q is neither)", how, n)
+			return w, fmt.Errorf("%s, and has %q", how, n)
 		}
 	}
 	if w.synth == "" && (steps == nil || !strings.HasPrefix(name, "~")) {
@@ -694,7 +694,7 @@ func (s *Set) scoreMistakes() []Mistake {
 		if w, err := s.part(name); err == nil && s.slid(name) && !synthNode.MatchString(w.synth) && !s.playsInstrument(name) {
 			for _, r := range s.about(name) {
 				if r.Kind == score.KindSlide {
-					say(r.Line, "// %s: %s has no pitch to slide (a synth has, a plug-in, a sampled instrument or the voice; not a drum or sp)", r.Text, name)
+					say(r.Line, "slide: %s has no pitch to slide: give it a synth, or take it out of the line", name)
 				}
 			}
 		}
@@ -720,12 +720,12 @@ func (s *Set) scoreMistakes() []Mistake {
 			continue // // the chords come in late
 		}
 		if r.Err != "" {
-			say(r.Line, "// %s is not read: %s", r.Text, r.Err)
+			say(r.Line, "not read: %s", r.Err)
 			continue
 		}
 		if r.Kind == score.KindAbout {
 			if !patterns[r.Names[0]] {
-				say(r.Line, "// %s: there is no pattern called %s", r.Text, r.Names[0])
+				say(r.Line, "there is no pattern called %s: write // pattern %[1]s: 60 _ 63 _", r.Names[0])
 			}
 			continue
 		}
@@ -733,13 +733,13 @@ func (s *Set) scoreMistakes() []Mistake {
 			used = true
 			for _, n := range r.Names {
 				if !s.has(n) {
-					say(r.Line, "// %s: there is no chain called %s", r.Text, n)
+					say(r.Line, "there is no chain called %s", n)
 				}
 			}
 		}
 		for _, sec := range r.Sections {
 			if s.Song.Index(sec) < 0 {
-				say(r.Line, "// %s: the song has no section called %s", r.Text, sec)
+				say(r.Line, "the song has no section called %s", sec)
 			}
 		}
 		if r.Kind == score.KindDrummer {
@@ -752,17 +752,17 @@ func (s *Set) scoreMistakes() []Mistake {
 			}
 			for name := range r.Drums {
 				if !s.has(name) {
-					say(r.Line, "// %s: there is no chain called %s", r.Text, name)
+					say(r.Line, "there is no chain called %s", name)
 				}
 			}
 			if none {
-				say(r.Line, "// %s: the drummer finds no drums: a chain is one by its name (kick, snare, clap, hat, openhat, perc, or drums for a kit an instrument plays) and starts seq … >> a synth, a drum or sp; or name its seq, as in kick ~kt", r.Text)
+				say(r.Line, "the drummer finds no drums: name a chain kick, snare, clap, hat, openhat, perc or drums")
 			}
 		}
 		if r.Kind == score.KindSings {
 			for _, w := range r.Words {
 				if w != "-" && !voice.IsVowel(w) {
-					say(r.Line, "// %s: %s is not a vowel the voice sings (ah eh ee oh oo, or - to hold the one before)", r.Text, w)
+					say(r.Line, "%s is not a vowel: write ah eh ee oh oo, or - to hold the one before", w)
 				}
 			}
 		}
@@ -778,7 +778,7 @@ func (s *Set) scoreMistakes() []Mistake {
 		line := about[0].Line
 		w, err := s.part(name)
 		if err != nil {
-			say(line, "%s cannot be shaped by the score, so it plays as it is written: %v", name, err)
+			say(line, "%s plays as it is written: %v", name, err)
 			continue
 		}
 		said := map[string]bool{}

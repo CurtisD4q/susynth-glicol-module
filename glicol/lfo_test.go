@@ -51,7 +51,7 @@ lead: seq 60 >> sawsynth 0.01 0.1
 	}
 	// an lfo on a plug-in no line plays is hinted, as a set line is
 	hints := Hints("// lfo \"Kars\" \"Release\" sine 4 beats depth 0.3\nlead: seq 60 >> sawsynth 0.01 0.1\n")
-	if len(hints) != 1 || !strings.HasPrefix(hints[0].Text, `lfo "Kars": no line`) {
+	if len(hints) != 1 || !strings.HasPrefix(hints[0].Text, `lfo "Kars": the set has no plug-in`) {
 		t.Errorf("hints: %v", hints)
 	}
 }

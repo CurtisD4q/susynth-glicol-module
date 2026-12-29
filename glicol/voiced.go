@@ -89,7 +89,7 @@ func Voiced(code string, names []string, buses int) (voiced string, skipped map[
 		}
 		switch {
 		case at < 0:
-			skipped[name] = "it has no synth, drum or sample for a note to start (sawsynth, squsynth, trisynth, bd, sn, hh, sp)"
+			skipped[name] = "it has no synth, drum or sp for a note to start"
 			continue
 		case at == 0:
 			skipped[name] = "its " + strings.Fields(nodes[0])[0] + " has nothing before it to give it notes"
