@@ -43,8 +43,10 @@ with JavaScript is read.
   with who made each and how to add them.
 - **Four of the starter sets and a preset** played samples and now play Glicol's own drum synths, so they sound different:
   `template-house`, `template-techno`, `template-dnb`, `template-lofi`, and `drums-808`, which is now called
-  `drums-beat`. A starter that susynth has put in your sets folder already stays as it is,
-  and its drums are silent.
+  `drums-beat`. What becomes of one that susynth has put in your
+  sets folder already, with susynth 2.1.0: one that you never changed is replaced by its new version. One that you changed stays as
+  it is, and its drums are silent. So does one that you mixed or gave a plug-in, and the new one is put beside it, as
+  `template-house-2.glicol`, say. An older susynth leaves each as it is.
 
 - **A plan's drums are Glicol's own**, with a susynth later than 2.0.3: `kick` is `bd`, `snare` is `sn`, and `hat`,
   `closed hat` and `open hat` are `hh`, let ring for 0.03 or 0.15 seconds. For any other drum word Glicol has no
