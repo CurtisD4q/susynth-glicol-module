@@ -34,14 +34,17 @@ with JavaScript is read.
   those (`\808bd`, `\guitar` and the rest) come from Dirt-Samples, which states no licence. No other sound stands in
   for one: a set that names one plays, is silent there, and says so (with susynth 2.1.0). To hear such a set, put a sound of
   your own, called what the set calls it, in susynth's samples folder. Or stay with 0.5.0, which has the old sounds
-  and works with susynth 2.1.0 too.
+  and works with susynth 2.1.0 too: download `glicol-0.5.0.tar.gz` from
+  [its release](https://github.com/CurtisD4q/susynth-glicol-module/releases/tag/v0.5.0), unpack it, and
+  `susynth modules add -replace glicol`.
 - **25 of the sounds of 0.5.0 are an add-on**, by four makers, each under
   CC0 1.0, now under names of their own. They are not in this download. They are in the repository, in
   [`addons/community-sounds`](https://github.com/CurtisD4q/susynth-glicol-module/tree/main/addons/community-sounds),
   with who made each and how to add them.
 - **Four of the starter sets and a preset** played samples and now play Glicol's own drum synths, so they sound different:
   `template-house`, `template-techno`, `template-dnb`, `template-lofi`, and `drums-808`, which is now called
-  `drums-beat`. A starter that susynth has put in your sets folder already stays as it is.
+  `drums-beat`. A starter that susynth has put in your sets folder already stays as it is,
+  and its drums are silent.
 
 - **A plan's drums are Glicol's own**, with a susynth later than 2.0.3: `kick` is `bd`, `snare` is `sn`, and `hat`,
   `closed hat` and `open hat` are `hh`, let ring for 0.03 or 0.15 seconds. For any other drum word Glicol has no
