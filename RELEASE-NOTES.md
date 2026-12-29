@@ -32,17 +32,23 @@ with JavaScript is read.
 
 - **The module brings no samples any more.** Only sounds from Glicol's own source would be put in it, and
   those (`\808bd`, `\guitar` and the rest) come from Dirt-Samples, which states no licence. No other sound stands in
-  for one: a set that names one is told that there is no such sample. To hear such a set, put a sound of
-  your own, called what the set calls it, in susynth's samples folder.
+  for one: a set that names one plays, is silent there, and says so (with susynth 2.1.0). To hear such a set, put a sound of
+  your own, called what the set calls it, in susynth's samples folder. Or stay with 0.5.0, which has the old sounds
+  and works with susynth 2.1.0 too: download it from
+  [its release](https://github.com/CurtisD4q/susynth-glicol-module/releases/tag/v0.5.0), unpack it, and
+  `susynth modules add -replace glicol`.
 - **25 of the sounds of 0.5.0 are an add-on**, by four makers, each under
   CC0 1.0, now under names of their own. They are not in this download. They are in the repository, in
   [`addons/community-sounds`](https://github.com/CurtisD4q/susynth-glicol-module/tree/main/addons/community-sounds),
   with who made each and how to add them.
 - **Four of the starter sets and a preset** played samples and now play Glicol's own drum synths, so they sound different:
   `template-house`, `template-techno`, `template-dnb`, `template-lofi`, and `drums-808`, which is now called
-  `drums-beat`. A starter that susynth has put in your sets folder already stays as it is.
+  `drums-beat`. What becomes of one that susynth has put in your
+  sets folder already, with susynth 2.1.0: one that you never changed is replaced by its new version. One that you changed stays as
+  it is, and its drums are silent. So does one that you mixed or gave a plug-in, and the new one is put beside it, as
+  `template-house-2.glicol`, say. An older susynth leaves each as it is.
 
-- **A plan's drums are Glicol's own**, with a susynth later than 2.0.3: `kick` is `bd`, `snare` is `sn`, and `hat`,
+- **A plan's drums are Glicol's own**, with susynth 2.1.0: `kick` is `bd`, `snare` is `sn`, and `hat`,
   `closed hat` and `open hat` are `hh`, let ring for 0.03 or 0.15 seconds. For any other drum word Glicol has no
   sound of its own. susynth plays a sample of yours by that name, and where there is none it says what to do.
 - **`s("word")` where no sample has the word in its name** gives a name that no sample has, so the set plays, silent there, and says so.
@@ -67,11 +73,15 @@ It holds no effects: `// keys through reverb` needs the
 
 ## Which susynth it needs
 
-susynth 2.0.0 or newer. Version 1.5.2 and older have Glicol
+susynth 2.0.0 or newer: sets play in 2.0.0 to 2.0.3 as in 2.1.0. Version 1.5.2 and older have Glicol
 inside them, know no modules, and need nothing from here.
 
-susynth 2.0.3 and older say of a set that names one of glicol.org's samples that the glicol module "is not
-added". It is added: the sample is what is not there.
+Three things need susynth 2.1.0:
+
+- **A set that names one of glicol.org's samples** plays, silent there. susynth 2.0.3 and older do not play it, and say that the
+  glicol module "is not added". It is added: the sample is what is not there.
+- **The starter sets** that you have already are brought up to date.
+- **A plan's drums** are Glicol's own.
 
 ## Is it safe to add?
 
