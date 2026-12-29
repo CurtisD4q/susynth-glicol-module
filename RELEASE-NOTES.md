@@ -32,8 +32,9 @@ with JavaScript is read.
 
 - **The module brings no samples any more.** Only sounds from Glicol's own source would be put in it, and
   those (`\808bd`, `\guitar` and the rest) come from Dirt-Samples, which states no licence. No other sound stands in
-  for one: a set that names one is told that there is no such sample. To hear such a set, put a sound of
-  your own, called what the set calls it, in susynth's samples folder.
+  for one: a set that names one plays, is silent there, and says so (with susynth 2.1.0). To hear such a set, put a sound of
+  your own, called what the set calls it, in susynth's samples folder. Or stay with 0.5.0, which has the old sounds
+  and works with susynth 2.1.0 too.
 - **25 of the sounds of 0.5.0 are an add-on**, by four makers, each under
   CC0 1.0, now under names of their own. They are not in this download. They are in the repository, in
   [`addons/community-sounds`](https://github.com/CurtisD4q/susynth-glicol-module/tree/main/addons/community-sounds),
