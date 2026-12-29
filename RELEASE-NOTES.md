@@ -34,7 +34,7 @@ with JavaScript is read.
   those (`\808bd`, `\guitar` and the rest) come from Dirt-Samples, which states no licence. No other sound stands in
   for one: a set that names one plays, is silent there, and says so (with susynth 2.1.0). To hear such a set, put a sound of
   your own, called what the set calls it, in susynth's samples folder. Or stay with 0.5.0, which has the old sounds
-  and works with susynth 2.1.0 too: download `glicol-0.5.0.tar.gz` from
+  and works with susynth 2.1.0 too: download it from
   [its release](https://github.com/CurtisD4q/susynth-glicol-module/releases/tag/v0.5.0), unpack it, and
   `susynth modules add -replace glicol`.
 - **25 of the sounds of 0.5.0 are an add-on**, by four makers, each under
