@@ -5,7 +5,7 @@ go 1.26.0
 toolchain go1.26.12
 
 require (
-	github.com/CurtisD4q/susynth v1.5.3-0.20261228201104-09078e253928
+	github.com/CurtisD4q/susynth v1.5.3-0.20261229133542-9cc1c00e319c
 	github.com/dop251/goja v0.0.0-20261220122146-9812e7653544
 )
 

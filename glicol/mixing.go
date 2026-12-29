@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/CurtisD4q/susynth/kit/lang"
 	"github.com/CurtisD4q/susynth/kit/songmodel"
 	"github.com/CurtisD4q/susynth/kit/voice"
 )
@@ -54,6 +55,30 @@ func FXNames() []string {
 			continue
 		}
 		out = append(out, n)
+	}
+	return out
+}
+
+// takesInstead is what to write for each of notEffects that a set may name by
+// mistake.
+var takesInstead = map[string]string{
+	"nbpf": "bpf with res does the same here", "rbpf": "bpf with res does the same here", "nrbpf": "bpf with res does the same here",
+	"ixi_techno": "wobble does the same here",
+}
+
+// TakesEffects says of each of names whether a comment can name that effect, though
+// the module that brings it be not here, and what to write where it cannot
+// (lang.EffectTaker).
+func TakesEffects(names []string) []lang.Taken {
+	out := make([]lang.Taken, 0, len(names))
+	for _, n := range names {
+		t := lang.Taken{Name: n, Taken: !notEffects[n] && glicolHas[n] == ""}
+		if node := glicolHas[n]; node != "" {
+			t.Instead = n + " is Glicol's own node: put >> " + node + " on the chain"
+		} else if !t.Taken {
+			t.Instead = takesInstead[n]
+		}
+		out = append(out, t)
 	}
 	return out
 }

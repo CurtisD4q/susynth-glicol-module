@@ -219,6 +219,9 @@ func (asLang) ForSite(code string) (string, []lang.Mistake) {
 // songmodel.FXNamer.
 func (asLang) FXNames() []string { return FXNames() }
 
+// lang.EffectTaker.
+func (asLang) TakesEffects(names []string) []lang.Taken { return TakesEffects(names) }
+
 // lang.SetWriter: a plan, or a song of notes, written as a set.
 func partsOf(parts map[string]*plan.Part) []lang.PartOf {
 	out := make([]lang.PartOf, 0, len(parts))
