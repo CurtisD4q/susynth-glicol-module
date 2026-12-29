@@ -32,7 +32,7 @@ with JavaScript is read.
 
 - **The module brings no samples any more.** Only sounds from Glicol's own source would be put in it, and
   those (`\808bd`, `\guitar` and the rest) come from Dirt-Samples, which states no licence. No other sound stands in
-  for one: a set that names one plays, is silent there, and says so (with susynth 2.1.0). To hear such a set, put a sound of
+  for one: a set that names one plays, is silent there, and says so (with susynth 2.1.0). `susynth check` still counts it as a mistake. To hear such a set, put a sound of
   your own, called what the set calls it, in susynth's samples folder. Or stay with 0.5.0, which has the old sounds
   and works with susynth 2.1.0 too: download it from
   [its release](https://github.com/CurtisD4q/susynth-glicol-module/releases/tag/v0.5.0), unpack it, and
@@ -53,7 +53,7 @@ with JavaScript is read.
   sound of its own. susynth plays a sample of yours by that name, and where there is none it says what to do.
 - **`s("word")` where no sample has the word in its name** gives a name that no sample has, so the set plays, silent there, and says so.
   It gave nothing, and the set was refused.
-- **A `##...#` block with chains in it that returns nothing** is said to give nothing. It was left out without a word.
+- **A `##...#` block that has code in it and returns nothing** is said to give nothing. It was left out without a word.
 
 A set that uses no samples plays as it did: the engine is the same file as in 0.5.0.
 
