@@ -3,6 +3,7 @@ package glicol
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -190,6 +191,26 @@ func TestGlicolsStarterSets(t *testing.T) {
 		}
 		if !strings.HasPrefix(s.Example, "// Template: ") || !strings.Contains(s.Example, "// bpm ") || !strings.HasPrefix(s.Desc, "Template: ") {
 			t.Errorf("%s: %q", s.Name, s.Desc)
+		}
+	}
+}
+
+// Which effects a set can name is answered by name, whether or not the module that
+// brings them is here, and with what to write instead.
+func TestWhichEffectsASetCanName(t *testing.T) {
+	want := []lang.Taken{{Name: "reverb", Taken: true}, {Name: "ixi_techno", Instead: "wobble does the same here"},
+		{Name: "nbpf", Instead: "bpf with res does the same here"}, {Name: "lpf", Instead: "lpf is Glicol's own node: put >> lpf 1000.0 1.0 on the chain"}}
+	if got := (asLang{}).TakesEffects([]string{"reverb", "ixi_techno", "nbpf", "lpf"}); !slices.Equal(got, want) {
+		t.Errorf("%+v", got)
+	}
+	for _, n := range FXNames() { // the two answers are one
+		if got := TakesEffects([]string{n}); !got[0].Taken {
+			t.Errorf("%s is among the names, and not taken", n)
+		}
+	}
+	for n := range notEffects {
+		if n != "record" && n != "sound_out" && n != "sound_out_stereo" && n != "scope_out" && TakesEffects([]string{n})[0].Instead == "" {
+			t.Errorf("%s is not taken, and nothing is said of what to write", n)
 		}
 	}
 }

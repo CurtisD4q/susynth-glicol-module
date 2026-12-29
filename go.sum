@@ -1,5 +1,7 @@
 github.com/CurtisD4q/susynth v1.5.3-0.20261228201104-09078e253928 h1:Ei8634W7theiIVmxgBtEhN5FBCSljhZ7LnR6DZ5tgwE=
 github.com/CurtisD4q/susynth v1.5.3-0.20261228201104-09078e253928/go.mod h1:VqHz9RiCIj0K4A8yKvFpa2m3Mvvjpf1c3tc2U/TSyuU=
+github.com/CurtisD4q/susynth v1.5.3-0.20261229045628-99e46d325bc4 h1:wHRh4i9CnuNSr1J4cQnYd7uRgtjXXiXNtO09T2qPb/Y=
+github.com/CurtisD4q/susynth v1.5.3-0.20261229045628-99e46d325bc4/go.mod h1:VqHz9RiCIj0K4A8yKvFpa2m3Mvvjpf1c3tc2U/TSyuU=
 github.com/Masterminds/semver/v3 v3.5.0 h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=
 github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
 github.com/dlclark/regexp2/v2 v2.15.1 h1:snM7tr9B5wX+NScqrQG3O6I0u55YOSmYEuTLpfKhRmQ=
