@@ -1,4 +1,0 @@
-// An 808 beat from Glicol's samples: kick, snare and hats.
-beat_kick: seq 60 _ _ 60 _ _ 60 _ >> sp \808bd >> mul 0.9
-beat_snare: seq _ 60 _ 60 >> sp \808sd >> mul 0.5
-beat_hat: seq 60 60 60 60 60 60 60 60 >> sp \808ch >> mul 0.3

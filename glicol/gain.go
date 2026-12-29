@@ -16,7 +16,7 @@ import (
 // GainLimit is the most a gain line can raise or lower a chain, in dB.
 const GainLimit = songmodel.GainLimit
 
-const howGain = "a gain reads // CHAIN gain DB, from -24 to +24 (// lead gain +6 dB): the chain's sound, an instrument's too, made louder or quieter"
+const howGain = "write // lead gain +6 dB (from -24 to +24)"
 
 // Gain is what a gain line says: its Part is the chain.
 type Gain = songmodel.Gain

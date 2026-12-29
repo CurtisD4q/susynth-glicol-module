@@ -4,9 +4,9 @@ Glicol as a module for [susynth](https://github.com/CurtisD4q/susynth): the lang
 folder you add to susynth and take away again, without building susynth.
 
 **susynth needs this module to play `.glicol` sets.** susynth comes with no language of its
-own: until this is added it plays nothing, and says so. This is version 0.4.2 and holds all of
-Glicol: its reader, what runs a set's JavaScript, its engine, its samples, and the source of
-each.
+own: until this is added it plays nothing, and says so. This is version 0.6.0 and holds all of
+Glicol: its reader, what runs a set's JavaScript, its engine, and the source of each. It brings no
+samples: see [Samples](#samples).
 
 If you have updated susynth from 1.5.2 or older, which had Glicol inside it, your sets play
 again once you have added this. A set that uses an effect in a comment line (`// keys through
@@ -18,7 +18,7 @@ well.
 ```sh
 git clone https://github.com/CurtisD4q/susynth-glicol-module
 susynth modules add susynth-glicol-module
-susynth modules                                # lists glicol 0.4.2
+susynth modules                                # lists glicol 0.6.0
 susynth modules check glicol my-set.glicol     # its parts and mistakes, read by the module
 susynth modules remove glicol                  # takes it away
 ```
@@ -31,8 +31,8 @@ Or without git, from [its releases](https://github.com/CurtisD4q/susynth-glicol-
 which hold the same as one archive with the licences beside it:
 
 ```sh
-curl -fLO https://github.com/CurtisD4q/susynth-glicol-module/releases/download/v0.4.1/glicol-0.4.1.tar.gz
-tar xzf glicol-0.4.1.tar.gz
+curl -fLO https://github.com/CurtisD4q/susynth-glicol-module/releases/download/v0.6.0/glicol-0.6.0.tar.gz
+tar xzf glicol-0.6.0.tar.gz
 susynth modules add glicol
 ```
 
@@ -45,13 +45,13 @@ susynth modules add glicol
 | `expander.wasm` | what runs a set's JavaScript (between `##` and `#`), as glicol.org does. It is apart from the reader because most of it is a JavaScript engine, and susynth loads it only for a set that has any |
 | `engine.wasm` | Glicol 0.13.4's engine, which makes the sound |
 | `engine-0-13-5.wasm` | Glicol 0.13.5's engine, for a set that asks for it (`// glicol: 0.13.5`) |
-| `samples.zip` | Glicol's 54 samples, the ones glicol.org loads, as FLAC files: `sp \808bd` plays what it plays there |
 | `glicol/`, `glicoljs/`, `reader/`, `expander/` | the Go source of the reader and of what runs JavaScript |
 | `engine/` | the Rust source of the engine: a plain C interface over Glicol (`engine/src`), Glicol 0.13.4 with the changes `engine/vendor/PATCHES.md` lists, and the crates for 0.13.5 and for Glicol's own repository |
 | `build.sh` | builds the four `.wasm` files from that source, and writes their sums into `module.json` |
 | `pack.sh` | packs the module as a release holds it, with the licences, into `dist/` |
 | `RELEASE-NOTES.md` | the text of the next release; its first line names the version, and `release-notes.sh` checks it |
-| `THIRD-PARTY.md` | the Rust crates Glicol's engine is built with, and their licences |
+| `THIRD-PARTY.md` | what others made that is in here, and its licences: the Rust crates of Glicol's engine, the Go code |
+| `addons/` | sounds by others, which are not in the module or its download: see [Samples](#samples) |
 
 susynth gives the reader and the expander no files, no network, no arguments and no
 environment, bounds their memory and the time they may take, and checks what they answer. The
@@ -128,26 +128,29 @@ in `engine/testdata/events` are kept with what `events` says of them, and `cargo
   with this module.
 - **The source's own tests** run here on every push: the Go tests, and the engine's tests on
   each of the three Glicols.
+- **Since the sound was compared the samples have gone.** Those of the 76 sets that name one of glicol.org's
+  samples do not have it now.
 - Not tested: any system but Linux on x86-64, and a build of these files on another system.
 
-## The samples
+## Samples
 
-`samples.zip` holds the samples glicol.org loads, with the names Glicol gives them, kept as
-FLAC, losslessly. They are from the Glicol repository (https://github.com/chaosprint/glicol,
-`js/assets`, at commit 36873c2), where they come from chaosprint's copy of the Dirt-Samples
-(https://github.com/chaosprint/Dirt-Samples).
+**The module brings no samples.** glicol.org's own (`\808bd`, `\guitar` and the other 52) come from
+Dirt-Samples, which states no licence for them. No other sound is put in the place of one: susynth says of a set
+that names one that there is no sample called that. Versions 0.4.2 and older had glicol.org's, and 0.5.0
+had other sounds under their names.
 
-**Their licence is not stated.** The Glicol repository is under the MIT licence
-(Copyright (c) 2020-present Qichao Lan), but the Dirt-Samples repository gives no licence of
-its own for the sounds. They are here because they are Glicol's own set and a Glicol set
-is written with them; the MIT licence below covers this repository's code, and does not
-settle what the sounds may be used for.
+A set plays:
 
-The archive is made so that it is the same file every time: the files in order of name,
-stored as they are, with one fixed date.
+- **Glicol's own drums**, which are synths and need no file: `bd`, `sn` and `hh`.
+- **Your own files**, from susynth's samples folder: `kick.wav` there is `sp \kick`. A folder of files called
+  `808bd` is `sp \808bd`.
+- **An add-on**, if you add it: [`addons/community-sounds/`](addons/community-sounds) has 25 sounds by four
+  makers outside Glicol, each under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and under a
+  name of its own. Its page says who made each, and how to add them.
 
 ## Licence
 
 MIT, the licence Glicol itself has: see `LICENSE`. Glicol is by its own authors, under
 their MIT licence. One table of figures in `reader.wasm`, the sung vowels' formants, is Sonic
-Pi's, under the Eclipse Public License 2.0: `THIRD-PARTY.md` says where it is from.
+Pi's, under the Eclipse Public License 2.0: `THIRD-PARTY.md` says where it is from. The sounds
+in `addons/` are others', under CC0 1.0: the page beside them names each maker.

@@ -31,6 +31,8 @@ import (
 )
 
 // piece is glicol.org's own pattern: /(##.*?#)/s
+var returns = regexp.MustCompile(`\breturn\b`)
+
 var piece = regexp.MustCompile(`(?s)##.*?#`)
 
 // Limit is how long one run's JavaScript may take, all pieces together.
@@ -184,6 +186,11 @@ func (r *runner) piece(p string) string {
 		return ""
 	}
 	if v == nil || goja.IsUndefined(v) {
+		// as on glicol.org, which says nothing of it: the chains it was to
+		// write are not there. A block that only sets things up has no code in it
+		if strings.Contains(body, ">>") && !returns.MatchString(body) {
+			r.say(true, "this ##...# has code in it and gives none, so nothing of it is heard: a block of several statements gives what it says to return")
+		}
 		return ""
 	}
 	if out := v.String(); len(out) <= maxValue {
@@ -370,7 +377,9 @@ type Want struct {
 
 // pickSample is glicol.org's s(): s() any sample, s(n) the nth (wrapping),
 // s(a, b) one from a to b, s("word") one whose name has it, s("a", "b") one
-// whose name has both.
+// whose name has both. Where there is none it is a name no sample has, so that
+// the set plays, silent there, and the person is told: nothing else is
+// picked in its place. (glicol.org gives undefined, and refuses the set.)
 func (r *runner) pickSample(c goja.FunctionCall) goja.Value {
 	// in the order given: Glicol's own first, as glicol.org has them, so
 	// s(42) is the sample it is there
@@ -401,6 +410,7 @@ func (r *runner) pickSample(c goja.FunctionCall) goja.Value {
 	}
 	var idx int
 	switch {
+	case len(names) == 0:
 	case n1 && second == nil:
 		idx = jsMod(int(f1), len(names))
 	case n1 && n2:
@@ -415,11 +425,35 @@ func (r *runner) pickSample(c goja.FunctionCall) goja.Value {
 		idx = int(random() * float64(len(names)))
 	}
 	if idx < 0 || idx >= len(names) {
-		r.say(true, "s(): no sample matches")
-		return goja.Undefined() // String(undefined) on glicol.org: nothing plays
+		none, what := "no_sample", "there is no sample for s() to pick"
+		if str1 {
+			words := []string{s1}
+			if str2 {
+				words = append(words, s2)
+			}
+			what = fmt.Sprintf("there is no sample with %s in its name for s() to pick", strings.Join(quoted(words), " and "))
+			for _, w := range words {
+				if w = notInName.ReplaceAllString(strings.ToLower(w), ""); w != "" && len(w) <= 20 {
+					none += "_" + w
+				}
+			}
+		}
+		r.say(true, what+": it is silent there")
+		return r.vm.ToValue(none)
 	}
 	r.say(false, names[idx])
 	return r.vm.ToValue(names[idx])
+}
+
+// notInName is what a sample's name in Glicol cannot have.
+var notInName = regexp.MustCompile(`[^a-z0-9_]`)
+
+func quoted(words []string) []string {
+	out := make([]string, len(words))
+	for i, w := range words {
+		out[i] = strconv.Quote(w)
+	}
+	return out
 }
 
 func toFloat(v any) (float64, bool) {

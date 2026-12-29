@@ -3,10 +3,10 @@
 
 // --- the beat: 16 steps to the bar. Kick on 1 and the "and" of 3,
 // snare on 2 and 4 ---
-kick: seq 60 _ _ _ _ _ _ _ _ _ 60 _ _ _ _ _ >> sp \kick2 >> mul 1.7
-snare: seq _ _ _ _ 60 _ _ _ _ _ _ _ 60 _ _ _ >> sp \snare1 >> mul 1.6
-ghost: seq _ _ _ _ _ _ _ 60 _ 60 _ _ _ _ _ 60 >> sp \snare2 >> mul 0.5
-hat: seq 60 _ 60 60 60 _ 60 _ 60 _ 60 60 60 _ 60 ~h~h >> sp \closedhh >> mul 0.8
+kick: seq 60 _ _ _ _ _ _ _ _ _ 60 _ _ _ _ _ >> bd 0.15 >> mul 0.5
+snare: seq _ _ _ _ 60 _ _ _ _ _ _ _ 60 _ _ _ >> sn 0.15 >> mul 0.22
+ghost: seq _ _ _ _ _ _ _ 60 _ 60 _ _ _ _ _ 60 >> sn 0.06 >> mul 0.08
+hat: seq 60 _ 60 60 60 _ 60 _ 60 _ 60 60 60 _ 60 ~h~h >> hh 0.03 >> mul 0.2
 ~h: choose 60
 
 // --- the sub: long low notes. speed 0.5 makes the line last two bars ---
@@ -20,4 +20,4 @@ growl: mix ~r1 ~r2 >> lpf ~growl 2.0 >> mul 0.5
 ~growl: sin 0.2 >> mul 300 >> add 600
 
 // --- a stab with an echo, once every two bars ---
-stab: speed 0.5 >> seq _ _ _ _ _ _ _ _ _ _ _ _ _ _ 60 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ >> sp \stab >> mul 0.6 >> plate 0.2
+stab: speed 0.5 >> seq _ _ _ _ _ _ _ _ _ _ _ _ _ _ 65 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ >> squsynth 0.003 0.2 >> lpf 1800.0 1.0 >> mul 0.2 >> plate 0.2

@@ -12,8 +12,8 @@ const eighths = "hat: seq 60 61 62 63 64 65 66 67 >> hh 0.03\n"
 func TestWhatASetSaysOfItsGroove(t *testing.T) {
 	s := Parse("// swing 60\n// hat swing 66.7 16\n// humanise 8 level 20\n// pad humanize 0\n// kick swing 50\n" +
 		"// lead vel 127 - 64\n// lead len 0.5 - 2\n" + eighths + "pad: seq 60 >> sawsynth 0.1 0.1\nkick: seq 60 60 >> bd 0.1\nlead: seq 60 62 64 65 >> sawsynth 0.1 0.1\n")
-	if len(s.Mistakes) != 0 {
-		t.Fatalf("mistakes: %+v", s.Mistakes)
+	if len(s.Mistakes()) != 0 {
+		t.Fatalf("mistakes: %+v", s.Mistakes())
 	}
 	for name, want := range map[string]Groove{
 		"hat":  {Swing: 66.7, Unit: 16, Human: 8, HumanLevel: 20},
@@ -38,26 +38,26 @@ func TestWhatASetSaysOfItsGroove(t *testing.T) {
 	for line, why := range map[string]string{
 		"// swing 40":                   "swing is from 50",
 		"// swing 80":                   "swing is from 50",
-		"// swing 60 12":                "swing reads // swing 58",
+		"// swing 60 12":                "write // swing 58",
 		"// nope swing 60":              "swing: the code has no chain called nope",
 		"// humanise 80":                "up to 50 ms off",
 		"// humanise 8 level 90":        "up to 50% quieter",
 		"// hat vel 127 200":            "a level is from 1 to 127",
 		"// hat vel 0":                  "a level is from 1 to 127",
 		"// hat vel loud":               "", // only words
-		"// hat vel 12o":                "a chain's levels read",
+		"// hat vel 12o":                "write // lead vel 127",
 		"// hat len 0":                  "a length is from 1/64",
 		"// hat len 100":                "a length is from 1/64",
 		"// nope vel 100":               "vel: the code has no chain called nope",
 		"// ~lfo vel 100":               "is not heard by itself",
-		"// pad vel 100":                "pad has no one seq",
+		"// pad vel 100":                "one seq of its own, and pad has none",
 		"// hat swign 60":               "did you mean // hat swing 60?",
 		"// swnig 60":                   "did you mean // swing 60?",
 		"// Humanise 5":                 "did you mean // humanise 5?",
 		"// hat swing gently, as it is": "",
 		"// swing low, sweet chariot":   "",
 	} {
-		ms := Parse(line + "\n" + eighths + "pad: saw 110\n~lfo: sin 1\n").Mistakes
+		ms := Parse(line + "\n" + eighths + "pad: saw 110\n~lfo: sin 1\n").Mistakes()
 		if why == "" && len(ms) != 0 || why != "" && (len(ms) != 1 || !strings.Contains(ms[0].Text, why)) {
 			t.Errorf("%q: %+v, want %q", line, ms, why)
 		}
@@ -113,13 +113,13 @@ func TestSwingMovesTheOffBeats(t *testing.T) {
 	}
 	// what cannot be swung plays straight, and says why
 	for code, why := range map[string]string{
-		"// swing 60\nhat: speed 8.0 >> seq 60 61 >> hh 0.03\n":             "does not hold a whole number of pairs of 8ths",
-		"// swing 60\nhat: speed 3.0 >> seq 60 61 >> hh 0.03\n":             "does not hold a whole number",
-		"// swing 60\nhat: speed ~s >> seq 60 61 >> hh 0.03\n~s: sig 1.0\n": "a speed that is not a number",
+		"// swing 60\nhat: speed 8.0 >> seq 60 61 >> hh 0.03\n":             "no whole number of pairs of 8ths",
+		"// swing 60\nhat: speed 3.0 >> seq 60 61 >> hh 0.03\n":             "no whole number",
+		"// swing 60\nhat: speed ~s >> seq 60 61 >> hh 0.03\n~s: sig 1.0\n": "its speed has to be a number",
 	} {
 		s := Parse(code)
-		if len(s.Mistakes) != 1 || !strings.Contains(s.Mistakes[0].Text, why) || Grooved(code, 120) != code {
-			t.Errorf("%q: %+v", code, s.Mistakes)
+		if len(s.Mistakes()) != 1 || !strings.Contains(s.Mistakes()[0].Text, why) || Grooved(code, 120) != code {
+			t.Errorf("%q: %+v", code, s.Mistakes())
 		}
 	}
 }
@@ -163,7 +163,7 @@ func TestTheSeqGivenToGlicolIsTheStepsPlayed(t *testing.T) {
 					}
 				}
 			}
-			if ms := Parse(given).Mistakes; len(ms) != 0 {
+			if ms := Parse(given).Mistakes(); len(ms) != 0 {
 				t.Errorf("%q: what is given has mistakes: %+v", code, ms)
 			}
 		}
@@ -263,5 +263,33 @@ func TestASetGoingOutKeepsItsGrooveAndKey(t *testing.T) {
 	k, why := Keyed(both, 3)
 	if why != "" || oldLine(k) != before || !strings.Contains(k, "bass: seq 39") {
 		t.Errorf("keyed: %s\n%s", why, k)
+	}
+}
+
+// In a song the first note of a seq is played no earlier than its bar: the
+// end of the time round before it can be another section's, with other
+// chords, or with the chain left out. A set with no sections is as it was.
+func TestTheFirstNoteOfASongIsNotEarly(t *testing.T) {
+	const chains = "// humanise 40\nkick: seq 60 60 60 60 >> bd 0.1\nhat: seq 60 60 60 60 >> hh 0.1\nsnare: seq 60 60 60 60 >> sn 0.1\nbass: seq 36 40 43 48 >> sawsynth 0.01 0.1\n"
+	first := func(code string) (early, others int) {
+		s := Parse(code)
+		for _, q := range s.seqs() {
+			at := s.moved(q, 120)
+			if at[0] > 0.5 {
+				early++
+			}
+			for i := range at[1:] {
+				if at[i+1] < q.steps[i+1].At {
+					others++
+				}
+			}
+		}
+		return early, others
+	}
+	if early, others := first(chains); early == 0 || others == 0 {
+		t.Fatalf("no sections: %d of four first notes are early, and %d others, which shows nothing", early, others)
+	}
+	if early, others := first("// section a 2 bars: all\n" + chains); early != 0 || others == 0 {
+		t.Errorf("a song: %d of four first notes are early, and %d others", early, others)
 	}
 }

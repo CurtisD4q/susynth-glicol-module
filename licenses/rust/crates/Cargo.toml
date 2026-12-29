@@ -1,0 +1,27 @@
+# Not a program: nothing is built from this. It names the crates that Rust's own standard
+# library is built with for wasm32-wasip1, at the versions its library/Cargo.lock has at the
+# commit the engines were built with (../SOURCES.txt), so that license-texts.sh can fetch them,
+# checked against Cargo.lock here, and take their licence files.
+[package]
+name = "rust-library-crates"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "none.rs"
+
+[dependencies]
+addr2line = { version = "=0.25.1", default-features = false }
+adler2 = { version = "=2.0.1", default-features = false }
+cfg-if = "=1.0.4"
+gimli = { version = "=0.32.3", default-features = false }
+hashbrown = { version = "=0.17.1", default-features = false }
+libc = { version = "=0.2.185", default-features = false }
+memchr = { version = "=2.7.6", default-features = false }
+miniz_oxide = { version = "=0.8.9", default-features = false }
+object = { version = "=0.37.3", default-features = false }
+rustc-demangle = "=0.1.27"
+wasip1 = { version = "=1.0.0", default-features = false }
+
+[workspace]

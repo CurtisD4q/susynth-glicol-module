@@ -19,7 +19,9 @@ func (s *Set) Uses(name string) []string {
 			continue
 		}
 		for _, line := range s.Lines[c.First-1 : c.Last] {
-			for _, ref := range chainRef.FindAllString(stripComment(line), -1) {
+			line = stripComment(line)
+			for _, at := range chainRefs(line, func(n string) bool { _, ok := s.Chain(n); return ok }) {
+				ref := line[at[0]:at[1]]
 				prefix, all := strings.CutSuffix(ref, "..")
 				for _, o := range s.Chains {
 					if !seen[o.Name] && (o.Name == ref || all && strings.HasPrefix(o.Name, prefix)) {

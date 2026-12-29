@@ -44,8 +44,8 @@ var sounds = []songmodel.Sound{
 	{Group: "Mixing", Name: "pan", Desc: "stereo place, -1 left to 1 right: a number (pan 0.3) or a ~chain that moves it", Example: "wide: sin 330 >> mul 0.2 >> pan ~p\n~p: sin 0.3"},
 	{Group: "Mixing", Name: "sig", Desc: "a steady number, as a chain", Example: "left: sin 330 >> mul 0.2 >> pan ~p\n~p: sig -0.7"},
 	{Group: "Mixing", Name: "mix", Desc: "adds ~chains together", Example: "both: mix ~a ~b >> mul 0.1\n~a: sin 220\n~b: sin 330"},
-	{Group: "Sequences", Name: "sp", Desc: "plays a sample for each step of a seq: \\name (the Samples group lists them)", Example: "beat: seq 60 _ 60 60 >> sp \\808bd >> mul 0.8"},
-	{Group: "Sequences", Name: "psampler", Desc: "samples at times in the bar: \\name@0.5 is halfway through; the number after is the bars it takes", Example: "pat: psampler \"\\808bd@0 \\808sd@0.5 \\808bd@0.75\"(1) >> mul 0.6"},
+	{Group: "Sequences", Name: "sp", Desc: "plays a sample for each step of a seq: \\name, a file in your samples folder by its name", Example: "beat: seq 60 _ 60 60 >> sp \\my_kick >> mul 0.8"},
+	{Group: "Sequences", Name: "psampler", Desc: "your samples at times in the bar: \\name@0.5 is halfway through; the number after is the bars it takes", Example: "pat: psampler \"\\my_kick@0 \\my_snare@0.5 \\my_kick@0.75\"(1) >> mul 0.6"},
 	{Group: "Sequences", Name: "pattern", Desc: "a number that changes at times in the bar, for any node that takes a number: \"220@0 330@0.5\"(1)", Example: "steps: sin ~f >> mul 0.2\n~f: sig \"220@0 330@0.25 440@0.5 330@0.75\"(1)"},
 	{Group: "Sequences", Name: "arrange", Desc: "plays chains in turn, so many bars each, then from the top", Example: "parts: arrange ~a 1 ~b 1 >> mul 0.2 >> pan ~p\n~p: sig 0\n~a: sin 220\n~b: sin 330"},
 	{Group: "Effects", Name: "onepole", Desc: "a gentle low-pass: near 1 is darker", Example: "dark: noise 7 >> onepole 0.98 >> mul 0.4"},
@@ -57,7 +57,7 @@ var sounds = []songmodel.Sound{
 	{Group: "Built-in effects", Name: "echo", Desc: "repeats: phase (beats between them), decay, mix", Example: "// lead through echo phase 0.375 decay 4 mix 0.4\nlead: seq 72 _ _ _ 79 _ _ _ >> squsynth 0.005 0.1 >> mul 0.15"},
 	{Group: "Built-in effects", Name: "ping_pong", Desc: "an echo that goes left and right: phase, feedback", Example: "// pluck through ping_pong phase 0.25 feedback 0.6\npluck: seq 67 _ _ _ _ _ _ _ >> sawsynth 0.005 0.15 >> lpf 1500.0 1.0 >> mul 0.2"},
 	{Group: "Built-in effects", Name: "distortion", Desc: "grit: distort, 0 to 1", Example: "// bass through distortion distort 0.8\nbass: seq 36 _ 36 _ 39 _ 34 _ >> sawsynth 0.01 0.2 >> mul 0.25"},
-	{Group: "Built-in effects", Name: "bitcrusher", Desc: "fewer bits and a lower sample rate: bits, sample_rate", Example: "// beat through bitcrusher bits 6 sample_rate 8000\nbeat: seq 60 _ 60 60 >> sp \\808bd >> mul 0.6"},
+	{Group: "Built-in effects", Name: "bitcrusher", Desc: "fewer bits and a lower sample rate: bits, sample_rate", Example: "// beat through bitcrusher bits 6 sample_rate 8000\nbeat: seq 60 _ 60 60 >> bd 0.2 >> mul 0.5"},
 	{Group: "Built-in effects", Name: "flanger", Desc: "a sweeping comb: phase, depth, feedback", Example: "// pad through flanger phase 4 depth 5\npad: saw 110 >> lpf 1200.0 1.0 >> mul 0.12"},
 	{Group: "Built-in effects", Name: "filter", Desc: "a low cut and a high cut for any sound, after its other effects too: low_cut and high_cut in Hz, res from 0 to 1", Example: "// bass through filter low_cut 40 high_cut 400 res 0.3\nbass: saw 55 >> mul 0.2"},
 	{Group: "Built-in effects", Name: "pan", Desc: "where a chain sits, whatever plays it: pan from -1 (left) to 1 (right)", Example: "// keys through pan pan -0.4\nkeys: seq 60 _ 67 _ >> trisynth 0.01 0.3 >> mul 0.3"},
@@ -66,7 +66,7 @@ var sounds = []songmodel.Sound{
 	{Group: "Built-in effects", Name: "tremolo", Desc: "the level rising and falling: phase, depth", Example: "// organ through tremolo phase 0.5 depth 0.8\norgan: sin 330 >> mul 0.25"},
 	{Group: "Built-in effects", Name: "compressor", Desc: "evens the level out: threshold, slope_above, clamp_time, relax_time; sidechain CHAIN listens to another chain", Example: "// pad through compressor sidechain kick threshold 0.02 slope_above 0.1\nkick: seq 60 60 60 60 >> bd 0.2 >> mul 0.6\npad: saw 110 >> lpf 800.0 1.0 >> mul 0.2"},
 	{Group: "Built-in effects", Name: "ring_mod", Desc: "a metallic tone: freq in Hz", Example: "// bell through ring_mod freq 600\nbell: seq 72 _ _ _ >> trisynth 0.01 0.5 >> mul 0.2"},
-	{Group: "Built-in effects", Name: "krush", Desc: "a squashed, filtered drive: gain, cutoff in Hz", Example: "// beat through krush gain 5 cutoff 2000\nbeat: seq 60 _ 60 _ >> sp \\808bd >> mul 0.5"},
+	{Group: "Built-in effects", Name: "krush", Desc: "a squashed, filtered drive: gain, cutoff in Hz", Example: "// beat through krush gain 5 cutoff 2000\nbeat: seq 60 _ 60 _ >> bd 0.2 >> mul 0.4"},
 	{Group: "Built-in effects", Name: "octaver", Desc: "adds octaves below the sound", Example: "// lead through octaver\nlead: seq 72 _ 74 _ >> squsynth 0.01 0.15 >> mul 0.15"},
 	{Group: "Built-in effects", Name: "gverb", Desc: "a large hall: room size in metres, release (beats), damp", Example: "// pad through gverb room 20 release 3 mix 0.4\npad: seq 60 _ _ _ 67 _ _ _ >> trisynth 0.01 0.3 >> mul 0.25"},
 	{Group: "Built-in effects", Name: "bpf", Desc: "keeps a band around centre (Hz); res narrows it", Example: "// noise through bpf centre 1200 res 0.8\nnoise: noise 3 >> mul 0.3"},
@@ -74,12 +74,12 @@ var sounds = []songmodel.Sound{
 	{Group: "Built-in effects", Name: "eq", Desc: "five bands: low_shelf, low, mid, high, high_shelf (-1 to 1), each at its _freq in Hz", Example: "// mix through eq low 0.4 mid -0.3 mid_freq 1000\nmix: saw 110 >> mul 0.12"},
 	{Group: "Built-in effects", Name: "panslicer", Desc: "chops the sound from side to side in time: phase", Example: "// keys through panslicer phase 0.25\nkeys: saw 220 >> lpf 1500.0 1.0 >> mul 0.12"},
 	{Group: "Built-in effects", Name: "tanh", Desc: "soft, warm clipping: krunch", Example: "// bass through tanh krunch 8\nbass: seq 36 _ 36 _ >> sawsynth 0.01 0.3 >> mul 0.3"},
-	{Group: "Built-in effects", Name: "vowel", Desc: "a voice's formants on any sound: vowel_sound 1 to 5 (a e i o u), voice 0 to 4 (soprano, alto, counter-tenor, tenor, bass)", Example: "// pad through vowel vowel_sound 3\npad: saw 110 >> mul 0.2"},
+	{Group: "Built-in effects", Name: "vowel", Desc: "a sung vowel's formants on any sound: vowel_sound 1 to 5 (a e i o u); voice 1 to 4 goes on by so many vowels", Example: "// pad through vowel vowel_sound 3\npad: saw 110 >> mul 0.2"},
 	{Group: "Built-in effects", Name: "whammy", Desc: "a rough, quick pitch shifter: transpose in semitones", Example: "// lead through whammy transpose 12\nlead: seq 60 _ 64 _ >> squsynth 0.01 0.2 >> mul 0.15"},
 	{Group: "Built-in effects", Name: "autotuner", Desc: "pulls the pitch to note (a MIDI note, as in a seq)", Example: "// voice through autotuner note 60\nvoice: saw 255 >> lpf 1500.0 1.0 >> mul 0.15"},
 	{Group: "Built-in effects", Name: "normaliser", Desc: "brings the sound to level (0 to 1)", Example: "// quiet through normaliser level 0.5\nquiet: sin 330 >> mul 0.05"},
 	{Group: "Built-in effects", Name: "pitch_shift", Desc: "moves the pitch: pitch in semitones", Example: "// voice through pitch_shift pitch 7\nvoice: seq 60 _ 62 _ >> trisynth 0.01 0.3 >> mul 0.2"},
-	{Group: "Buses and ducking", Name: "bus", Desc: "an effect chains share, on a track of its own: // bus NAME EFFECT [options], or // bus NAME through PLUG-IN", Example: "// bus space reverb room 0.9\n// keys sends 0.4 to space\n// beat sends 0.2 to space\nkeys: seq 60 _ 67 _ _ _ 64 _ >> trisynth 0.01 0.3 >> mul 0.25\nbeat: seq 60 _ _ 60 >> sp \\808bd >> mul 0.5"},
+	{Group: "Buses and ducking", Name: "bus", Desc: "an effect chains share, on a track of its own: // bus NAME EFFECT [options], or // bus NAME through PLUG-IN", Example: "// bus space reverb room 0.9\n// keys sends 0.4 to space\n// beat sends 0.2 to space\nkeys: seq 60 _ 67 _ _ _ 64 _ >> trisynth 0.01 0.3 >> mul 0.25\nbeat: seq 60 _ _ 60 >> bd 0.2 >> mul 0.4"},
 	{Group: "Buses and ducking", Name: "sends", Desc: "// CHAIN sends LEVEL to BUS: a share of the chain's sound, as its fader leaves it, goes to the bus", Example: "// bus hall reverb room 1\n// lead sends 0.5 to hall\nlead: seq 72 _ _ 76 _ _ 79 _ >> squsynth 0.005 0.1 >> mul 0.15"},
 	{Group: "Buses and ducking", Name: "ducks", Desc: "// CHAIN ducks under OTHER [amount] [release SECONDS]: turned down each time the other plays", Example: "// pad ducks under kick 0.8 release 0.3\nkick: seq 60 60 60 60 >> bd 0.2 >> mul 0.6\npad: saw 110 >> lpf 900.0 1.0 >> mul 0.2"},
 }
@@ -189,7 +189,7 @@ func (asLang) Example(kind, name string) string {
 // guideSet and guideTraps are what the guide to making a song says that
 // is Glicol's.
 const (
-	guideSet = `  kick: seq 60 60 60 60 >> sp \808bd >> mul 0.8
+	guideSet = `  kick: seq 60 60 60 60 >> bd 0.2 >> mul 0.6
   bass: seq 33 _ 45 33 >> sawsynth 0.005 0.15 >> mul 0.4
 
   The synth after seq is what a chain sounds like with no instrument, and its

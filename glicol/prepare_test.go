@@ -29,7 +29,7 @@ func TestPrepareLeavesOutWhatGlicolRefuses(t *testing.T) {
 		}
 		return nil
 	}, say)
-	if none.Scored.Key != 0 || len(said) != 1 || !strings.Contains(said[0], "the section's key could not be given to Glicol") {
+	if none.Scored.Key != 0 || len(said) != 1 || !strings.Contains(said[0], "the section plays in the key it is written in") {
 		t.Errorf("the key refused: key %d, said %v", none.Scored.Key, said)
 	}
 
@@ -40,7 +40,7 @@ func TestPrepareLeavesOutWhatGlicolRefuses(t *testing.T) {
 		}
 		return nil
 	}, say)
-	if straight.Played != set || len(said) != 1 || !strings.HasSuffix(said[0], "so the set plays straight: refused") {
+	if straight.Played != set || len(said) != 1 || !strings.HasSuffix(said[0], "refuses its swing and humanise: refused") {
 		t.Errorf("the groove refused: said %v, played:\n%s", said, straight.Played)
 	}
 }

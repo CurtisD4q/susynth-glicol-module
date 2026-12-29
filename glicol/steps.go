@@ -48,6 +48,7 @@ func (s *Set) steps(bpm float64) map[string]Steps {
 		name  Span
 	}
 	bodies := map[string]*body{}
+	var words []word
 	var order []string
 	for _, c := range s.Chains {
 		b := &body{speed: 1}
@@ -63,7 +64,7 @@ func (s *Set) steps(bpm float64) map[string]Steps {
 				start = i + 1
 			}
 			for _, node := range splitNodes(line, start) {
-				words := fieldsAt(line, node.from, node.to)
+				words = appendFields(words[:0], line, node.from, node.to)
 				if len(words) == 0 {
 					continue
 				}
@@ -172,8 +173,11 @@ func splitNodes(line string, start int) []nodeRange {
 	}
 }
 
-func fieldsAt(line string, from, to int) []word {
-	var out []word
+func fieldsAt(line string, from, to int) []word { return appendFields(nil, line, from, to) }
+
+// appendFields is fieldsAt, put after out: what goes through a set's nodes
+// one after another uses one list for them all.
+func appendFields(out []word, line string, from, to int) []word {
 	i := from
 	for i < to {
 		for i < to && (line[i] == ' ' || line[i] == '\t') {
@@ -193,7 +197,7 @@ func fieldsAt(line string, from, to int) []word {
 
 // seqSteps times the words of a seq as Glicol does.
 func seqSteps(line string, ln int, words []word) []Step {
-	var out []Step
+	out := make([]Step, 0, len(words))
 	n := float64(len(words))
 	// how many characters are before a byte of the line, counted on from
 	// the last one asked for: the words come in order
@@ -206,8 +210,12 @@ func seqSteps(line string, ln int, words []word) []Step {
 		atByte = byteAt
 		return atRune
 	}
+	var parts []word
 	for i, w := range words {
-		parts := splitCompound(w.text)
+		if w.text == "_" {
+			continue
+		}
+		parts = appendCompound(parts[:0], w.text)
 		for j, p := range parts {
 			if p.text == "_" {
 				continue
@@ -227,13 +235,17 @@ func seqSteps(line string, ln int, words []word) []Step {
 			}})
 		}
 	}
+	if len(out) == 0 {
+		return nil
+	}
 	return out
 }
 
 // splitCompound cuts a seq word into its notes: "_60" is _ and 60, "~a~b"
 // is ~a and ~b, "60_62" is 60, _ and 62.
-func splitCompound(s string) []word {
-	var out []word
+func splitCompound(s string) []word { return appendCompound(nil, s) }
+
+func appendCompound(out []word, s string) []word {
 	i := 0
 	for i < len(s) {
 		switch {

@@ -27,6 +27,25 @@ type Chain struct {
 // belong to neither.
 func Chains(code string) []Chain { return slices.Clone(Parse(code).Chains) }
 
+// chainsIn is Chains, for code of which nothing else will be asked.
+func chainsIn(code string) []Chain {
+	if s := parsedBefore(code); s != nil {
+		return slices.Clone(s.Chains)
+	}
+	s := &Set{}
+	s.Lines = linesOf(code)
+	s.readChains()
+	return s.Chains
+}
+
+func linesOf(code string) []string {
+	lines := strings.Split(code, "\n")
+	for i, l := range lines {
+		lines[i] = strings.TrimSuffix(l, "\r")
+	}
+	return lines
+}
+
 func (s *Set) readChains() {
 	for i, line := range s.Lines {
 		if m := chainStart.FindStringSubmatch(stripComment(line)); m != nil {

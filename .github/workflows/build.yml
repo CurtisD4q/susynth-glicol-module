@@ -2,8 +2,8 @@ name: build
 
 # Builds the module's files from the source in this repository (build.sh)
 # and, when what it builds is not what is here, commits it: reader.wasm,
-# expander.wasm, engine.wasm, engine-0-13-5.wasm and the sums in
-# module.json. So the files are always the ones this workflow built from
+# expander.wasm, engine.wasm, engine-0-13-5.wasm
+# and the sums in module.json. So the files are always the ones this workflow built from
 # the source beside them, and anyone can build them again and get the same
 # bytes (ci.yml does, on every push). It runs on a branch, when the source
 # changes; main takes the files through a pull request.

@@ -85,15 +85,15 @@ func (s *Set) midiAimless() []Mistake {
 		switch {
 		case m.Bad != "":
 		case m.Do == "plugin" && !named[strings.ToLower(strings.TrimSpace(m.Plug))]:
-			text := fmt.Sprintf("midi: no line in the set plays or goes through a plug-in called %q, so this %s moves nothing", m.Plug, m.What())
+			text := fmt.Sprintf("midi: the set has no plug-in called %q", m.Plug)
 			if near := nearestName(m.Plug, names); near != "" {
 				text += fmt.Sprintf("; did you mean %q?", near)
 			} else if len(names) > 0 {
-				text += "; the set's plug-ins are " + strings.Join(names, ", ")
+				text += "; it has " + strings.Join(names, ", ")
 			}
 			out = append(out, Mistake{m.Line, text})
 		case (m.Do == "next" || m.Do == "previous" || m.Do == "hold") && len(s.Song.Sections) == 0:
-			out = append(out, Mistake{m.Line, fmt.Sprintf("midi: the set has no sections (// section NAME 4 bars: CHAINS), so this %s (%s) does nothing", m.What(), m.Text())})
+			out = append(out, Mistake{m.Line, fmt.Sprintf("midi: %s does nothing without sections: write // section verse 8 bars: all", m.Text())})
 		}
 	}
 	return out

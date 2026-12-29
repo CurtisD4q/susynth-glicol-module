@@ -2,6 +2,7 @@ package glicol
 
 import (
 	"strings"
+	"unicode/utf8"
 
 	"github.com/CurtisD4q/susynth/kit/songmodel"
 )
@@ -39,6 +40,39 @@ func (r *Rewrite) Set() *Set { return r.set }
 // line, under the comments already there. It reports whether the set has
 // the chain.
 func (r *Rewrite) AboveChain(name, line string) bool { return r.AbovePart(name, line) }
+
+// setSpans puts the text of each of spans in its place, as SetSpan does one:
+// in the order they are written, and none over another. A line's are put
+// all at once, as a long seq has many.
+func (r *Rewrite) setSpans(spans []Span) {
+	for len(spans) > 0 {
+		n := 1
+		for n < len(spans) && spans[n].Line == spans[0].Line {
+			n++
+		}
+		line, at := r.set.Lines[spans[0].Line-1], 0
+		var b strings.Builder
+		rune := 0 // at is this many characters in
+		to := func(col int) int {
+			i := at
+			for ; rune < col && i < len(line); rune++ {
+				_, size := utf8.DecodeRuneInString(line[i:])
+				i += size
+			}
+			return i
+		}
+		for _, sp := range spans[:n] {
+			from := to(sp.From)
+			b.WriteString(line[at:from])
+			b.WriteString(sp.Text)
+			at = from
+			at = to(sp.To)
+		}
+		b.WriteString(line[at:])
+		r.SetLine(spans[0].Line, b.String())
+		spans = spans[n:]
+	}
+}
 
 // after puts lines under line n of the set.
 func (r *Rewrite) after(n int, lines ...string) { r.After(n, lines...) }

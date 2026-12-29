@@ -114,8 +114,8 @@ func TestChordsAndScalesAsCode(t *testing.T) {
 	}
 	for _, code := range []string{one, three, ScaleCode("scale", "D dorian: D E F G A B C", []int{62, 64, 65, 67, 69, 71, 72, 74})} {
 		p := Parse(code)
-		if len(p.Heard) != 1 || len(p.Mistakes) != 0 {
-			t.Errorf("heard %v, mistakes %+v in\n%s", p.Heard, p.Mistakes, code)
+		if len(p.Heard) != 1 || len(p.Mistakes()) != 0 {
+			t.Errorf("heard %v, mistakes %+v in\n%s", p.Heard, p.Mistakes(), code)
 		}
 	}
 	if ChordsCode("x", "none", nil) != "" {

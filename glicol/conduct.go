@@ -8,7 +8,6 @@ import (
 	"strings"
 
 	"github.com/CurtisD4q/susynth/kit/lang"
-	"github.com/CurtisD4q/susynth/kit/score"
 )
 
 // Glicol's road from the code a person wrote to the code its engine
@@ -24,16 +23,27 @@ var Conductor lang.Conductor = conductor{}
 // Abilities are what Glicol answers with a value of its own.
 func (asLang) Abilities() []any { return []any{Conductor, teller{}} }
 
-// scoredState is what a Scored keeps of its chains, as it crosses.
+// scoredState is what a Scored keeps of its chains, as it crosses: not
+// their notes, which are worked out again from the set, or are still at
+// hand (scoreds).
 type scoredState struct {
-	Chain string     `json:"chain"`
-	Fresh int        `json:"fresh,omitempty"`
-	Born  float64    `json:"born,omitempty"`
-	Names []string   `json:"names,omitempty"`
-	Seqs  []string   `json:"seqs,omitempty"`
-	Still bool       `json:"still,omitempty"`
-	Part  score.Part `json:"part"`
+	Set    string        `json:"set"`
+	BPM    float64       `json:"bpm"`
+	Chains []chainsState `json:"chains"`
 }
+
+type chainsState struct {
+	Chain string   `json:"chain"`
+	Fresh int      `json:"fresh,omitempty"`
+	Born  float64  `json:"born,omitempty"`
+	Turn  float64  `json:"turn,omitempty"`
+	Names []string `json:"names,omitempty"`
+	Seqs  []string `json:"seqs,omitempty"`
+	Still bool     `json:"still,omitempty"`
+}
+
+// scoreds are the scored sets given last, by the data they were given as.
+var scoreds = memo[lang.Readied, *Scored]{most: 6}
 
 // Readied is a scored set as plain data, and ScoredOf the scored set of
 // that data (nil for the zero Readied: none).
@@ -43,13 +53,16 @@ func Readied(c *Scored) lang.Readied {
 	}
 	out := lang.Readied{Made: true, Code: c.Code, Section: c.Section, At: c.At, Key: c.Key}
 	if len(c.chains) > 0 {
-		state := make([]scoredState, 0, len(c.chains))
+		state := scoredState{Set: c.set, BPM: c.bpm}
 		for name, sc := range c.chains {
-			state = append(state, scoredState{Chain: name, Fresh: sc.fresh, Born: sc.born, Names: sc.names, Seqs: sc.seqs, Still: sc.still, Part: sc.part})
+			state.Chains = append(state.Chains, chainsState{Chain: name, Fresh: sc.fresh, Born: sc.born, Turn: sc.turn, Names: sc.names, Seqs: sc.seqs, Still: sc.still})
 		}
-		sort.Slice(state, func(i, j int) bool { return state[i].Chain < state[j].Chain })
+		sort.Slice(state.Chains, func(i, j int) bool { return state.Chains[i].Chain < state.Chains[j].Chain })
 		b, _ := json.Marshal(state)
 		out.State = string(b)
+	}
+	if _, had := scoreds.had(out); !had {
+		scoreds.keep(out, c)
 	}
 	return out
 }
@@ -58,15 +71,23 @@ func ScoredOf(r lang.Readied) *Scored {
 	if !r.Made {
 		return nil
 	}
-	out := &Scored{Code: r.Code, Section: r.Section, At: r.At, Key: r.Key}
-	var state []scoredState
-	if r.State != "" && json.Unmarshal([]byte(r.State), &state) == nil && len(state) > 0 {
-		out.chains = map[string]scoredChain{}
-		for _, s := range state {
-			out.chains[s.Chain] = scoredChain{fresh: s.Fresh, born: s.Born, names: s.Names, seqs: s.Seqs, still: s.Still, part: s.Part}
+	return scoreds.of(r, func() *Scored {
+		out := &Scored{Code: r.Code, Section: r.Section, At: r.At, Key: r.Key}
+		var state scoredState
+		if r.State != "" && json.Unmarshal([]byte(r.State), &state) == nil && len(state.Chains) > 0 {
+			out.set, out.bpm, out.chains = state.Set, state.BPM, map[string]scoredChain{}
+			set := Parse(state.Set)
+			for _, c := range state.Chains {
+				sc := scoredChain{fresh: c.Fresh, born: c.Born, turn: c.Turn, names: c.Names, seqs: c.Seqs, still: c.Still}
+				if w, err := set.part(c.Chain); err == nil {
+					p, _ := set.playIn(c.Chain, w, r.Section, state.BPM)
+					sc.part = turned(p, c.Turn)
+				}
+				out.chains[c.Chain] = sc
+			}
 		}
-	}
-	return out
+		return out
+	})
 }
 
 func (conductor) VersionOf(code string) string { return Version(code) }
@@ -121,9 +142,9 @@ func (conductor) Ready(a lang.Asked, tried []lang.Tried) (out lang.Ready) {
 }
 
 func (conductor) Rescore(set, section string, key int, bpm, at float64, was lang.Readied, nextBar float64) lang.Readied {
-	s := ScoreFor(set, section, bpm, at, ScoredOf(was), nextBar)
+	s := *scoreFor(set, section, bpm, at, ScoredOf(was), nextBar)
 	s.Key = key
-	return Readied(s)
+	return Readied(&s)
 }
 
 func (conductor) Fresh(p, was lang.Readied) bool {

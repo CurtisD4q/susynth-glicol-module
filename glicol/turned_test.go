@@ -68,7 +68,7 @@ func TestASeqBegunInsideAWord(t *testing.T) {
 			want := s.At - math.Mod(float64(bars)*4, loop)/loop
 			want -= math.Floor(want)
 			off := math.Abs(now[s.Span.Text] - want)
-			if off = min(off, 1-off); off > 1.0/192/float64(len(q.words))+1e-9 {
+			if off = min(off, 1-off); off > 1.0/192/float64(q.words)+1e-9 {
 				t.Errorf("after %d bars %s is %.4f round, not %.4f\n%s", bars, s.Span.Text, now[s.Span.Text], want, out)
 			}
 		}

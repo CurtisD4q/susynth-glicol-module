@@ -3,9 +3,9 @@
 // bpm 82
 
 // --- the beat ---
-kick: seq 60 _ _ _60 _ _ 60 _ >> sp \kick1 >> lpf 2500.0 1.0 >> mul 1.9
-snare: seq _ 60 _ 60 >> sp \snare2 >> lpf 3500.0 1.0 >> mul 2.5
-hat: seq 60 _60 60 _60 60 _60 60 60 >> sp \closedhh >> lpf 6000.0 1.0 >> mul 0.8
+kick: seq 60 _ _ _60 _ _ 60 _ >> bd 0.2 >> lpf 2500.0 1.0 >> mul 0.5
+snare: seq _ 60 _ 60 >> sn 0.12 >> lpf 3500.0 1.0 >> mul 0.32
+hat: seq 60 _60 60 _60 60 _60 60 60 >> hh 0.03 >> lpf 6000.0 1.0 >> mul 0.9
 
 // --- chords: one chain a note. speed 0.5 makes each seq last two bars:
 // D minor 7 for a bar, then G 7 ---

@@ -24,12 +24,12 @@ func Turned(p *Scored, code string, parts []string, on []float64) (out string, t
 		i := slices.Index(parts, q.chain)
 		_, shaped := p.chains[q.chain]
 		x := 0.0
-		if i >= 0 && i < len(on) && !shaped && q.whole && q.speed > 0 && len(q.words) > 0 {
+		if i >= 0 && i < len(on) && !shaped && q.whole && q.speed > 0 && q.words > 0 {
 			x = on[i] / (s.Bar() / q.speed)
 			x -= math.Floor(x)
 		}
-		if words, ok := q.begun(x); ok {
-			line := s.Lines[q.line-1]
+		line := s.Lines[q.line-1]
+		if words, ok := q.begun(strings.Fields(line[q.from:q.to]), x); ok {
 			r.SetSpan(q.line, runeCol(line, q.from), runeCol(line, q.to), strings.Join(words, " "))
 		} else {
 			x = 0
@@ -54,12 +54,12 @@ func Turned(p *Scored, code string, parts []string, on []float64) (out string, t
 	return r.Text(), turned, by
 }
 
-// begun is the seq's words begun x, from 0 up to 1, of its time round
+// begun is the seq's words, was, begun x, from 0 up to 1, of its time round
 // after its first: the words themselves in another order where x is
 // between two, and else each with its notes as far into it as they then
 // are, as a swung one is written. Not ok: they are as they are.
-func (q seqNode) begun(x float64) (words []string, ok bool) {
-	n := len(q.words)
+func (q seqNode) begun(was []string, x float64) (words []string, ok bool) {
+	n := len(was)
 	at := x * float64(n)
 	k := int(math.Round(at))
 	switch {
@@ -68,7 +68,7 @@ func (q seqNode) begun(x float64) (words []string, ok bool) {
 		return nil, false
 	default:
 		for i := range n {
-			words = append(words, q.words[(i+k)%n].text)
+			words = append(words, was[(i+k)%n])
 		}
 		return words, true
 	}

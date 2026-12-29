@@ -7,10 +7,9 @@
 #   engine.wasm            Glicol 0.13.4's engine (engine/), Rust
 #   engine-0-13-5.wasm     Glicol 0.13.5's engine (engine/v0135), Rust
 #
-# and writes the SHA-256 of each, and of samples.zip, into module.json.
-# samples.zip is not built: it is kept as it is.
+# and writes the SHA-256 of each into module.json.
 #
-#   ./build.sh          build all four
+#   ./build.sh          build all of them
 #   ./build.sh go       only the two Go files
 #   ./build.sh engine   only the two engines
 #
